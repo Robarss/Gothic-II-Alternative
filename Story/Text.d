@@ -4,7 +4,7 @@ const string MOBNAME_TREEFALL_1 = "Mladý strom";
 const string MOBNAME_BOWCR = "Dílna na luky";
 const string MOBNAME_SKINCR = "Dílna na kožešiny";
 const string MOBNAME_WOODCR = "Truhlářský stůl";
-const string MOBNAME_ORER = "Růdná žila";
+const string MOBNAME_ORER = "Rudná žíla";
 const string MOBNAME_WATERS = "Sud s vodou";
 const string MOBNAME_CRYPTO = "Sarkofág";
 const string MOBNAME_FARMS = "Seno";
@@ -14,12 +14,12 @@ const string MOBNAME_PEE = "Pec";
 const string MOBNAME_CHEST = "Truhla";
 const string MOBNAME_BED = "Postel";
 const string MOBNAME_DOOR = "Dveře";
-const string MOBNAME_CAMPFIRE = "";
-const string MOBNAME_TORCH = "";
-const string MOBNAME_TORCHHOLDER = "";
-const string MOBNAME_BARBQ_SCAV = "";
-const string MOBNAME_BARBQ_SHEEP = "";
-const string MOBNAME_BENCH = "";
+const string MOBNAME_CAMPFIRE = "";//Ohniště
+const string MOBNAME_TORCH = "";//Pochodeň
+const string MOBNAME_TORCHHOLDER = "";//Držák na pochodeň
+const string MOBNAME_BARBQ_SCAV = "";//Rožeň se mrchožroutem
+const string MOBNAME_BARBQ_SHEEP = "";//Rožeň s ovcí
+const string MOBNAME_BENCH = "";//Lavice
 const string MOBNAME_ANVIL = "Kovadlina";
 const string MOBNAME_BUCKET = "Vědro vody";
 const string MOBNAME_FORGE = "Výheň";
@@ -28,17 +28,17 @@ const string MOBNAME_WHEEL = "Rumpál";
 const string MOBNAME_LAB = "Alchymistická kolona";
 const string MOBNAME_BOOKSTAND = "Pulpit";
 const string MOBNAME_BOOKSBOARD = "Pulpit";
-const string MOBNAME_CHAIR = "";
+const string MOBNAME_CHAIR = "";//Židle
 const string MOBNAME_CAULDRON = "Kotel";
-const string MOBNAME_SEAT = "";
-const string MOBNAME_THRONE = "";
+const string MOBNAME_SEAT = "";//Sedadlo
+const string MOBNAME_THRONE = "";//Trůn
 const string MOBNAME_PAN = "Pánev";
-const string MOBNAME_REPAIR = "";
+const string MOBNAME_REPAIR = "";//Oprava
 const string MOBNAME_WATERPIPE = "Vodní dýmka";
 const string MOBNAME_SWITCH = "Spínač";
 const string MOBNAME_ORE = "Hrouda rudy";
-const string MOBNAME_WINEMAKER = "";
-const string MOBNAME_ORCDRUM = "";
+const string MOBNAME_WINEMAKER = "";//Lis na víno
+const string MOBNAME_ORCDRUM = "";//Skřetí buben
 const string MOBNAME_STOVE = "Kamna";
 const string MOBNAME_INNOS = "Innosova socha";
 const string MOBNAME_RUNEMAKER = "Runový stůl";
@@ -76,6 +76,9 @@ const string MOBNAME_Hotel_01 = "Hostinec 'U Ospalého měšce'";
 const string MOBNAME_Hotel_02 = "Červená lucerna";
 const string MOBNAME_TAVERN_01 = "U Mrtvé harpyje";
 const string MOBNAME_SALANDRIL = "Salandrilovy lektvary";
+const string MOBNAME_MAGIC_01 = "Magické potřeby u Horase";
+const string MOBNAME_BOOKS_01 = "Knihy všeho druhu";
+const string MOBNAME_NOname = ""; //BEZ názvu
 const string MOBNAME_GRAVETEAM_01 = "Snoelk - 'Hele , koukni, spínač'";
 const string MOBNAME_GRAVETEAM_02 = "Oelk - 'NEEEEEEEE'";
 const string MOBNAME_GRAVETEAM_03 = "Hodges - 'Všechno dobře dopadne'";
@@ -90,6 +93,8 @@ const string MOBNAME_GRAVETEAM_11 = "Sascha - 'Ten hráč neví, proč tam jde..
 const string MOBNAME_GRAVETEAM_12 = "Andre - 'Padají ty plachty rychle, nebo pomalu?'";
 const string MOBNAME_GRAVETEAM_13 = "Mihai - 'Jo, něco ti ukázat nemůžu...'";
 const string MOBNAME_GRAVETEAM_14 = "Uwe - 'Na jaké úrovni s tím paladinem jsi?'";
+const string MOBNAME_GRAVETEAM_15 = "Uss - 'Neznámý'";
+const string MOBNAME_GRAVETEAM_16 = "SASI - 'Byl dobrým člověkem'";
 const string MOBNAME_GRAVE_01 = "Milhaus 461 - 491";
 const string MOBNAME_GRAVE_02 = "Bertran 465 - 480";
 const string MOBNAME_GRAVE_03 = "Top9 553 - 596";
@@ -424,7 +429,7 @@ const string TXT_TALENTS[22] =
 	"Dva meče",
 	"Magie",
 	"Plížení",
-	"Boj ze štítem",
+	"Boj se štítem",
 	"Tavení",
 	"Akrobacie",
 	"Kapsářství",
@@ -434,22 +439,23 @@ const string TXT_TALENTS[22] =
 	"Získávání trofejí",
 	"Výroba luků/kuší",
 	"Výroba střeliva",
-	"Volná pozice 2",
-	"Znalost cizých jazyků",
-	"Dovednosti bludičky"
+	"Cizí jazyky",
+	"Dovednosti bludičky", //Volná pozice
+	"Prospektor"
 };
 
 const string TXT_TALENTS_SKILLS[22] =
 {
 	"",
-	"Rekrut|Bojovník|Mistr",
-	"Rekrut|Bojovník|Mistr",
-	"Rekrut|Střelec|Mistr",
-	"Rekrut|Střelec|Mistr",
+	"Rekrut|Bojovník|Mistr|Velmistr",
+	"Rekrut|Bojovník|Mistr|Velmistr",
+	"Rekrut|Střelec|Mistr|Velmistr",
+	"Rekrut|Střelec|Mistr|Velmistr",
 	"-|Naučeno|-",
 	"-|Naučeno",
 	"0|1|2|3|4|5|6",
 	"-|Naučeno",
+	"-|Bojovník|Mistr|Velmistr",
 	"-|Naučeno",
 	"-|Naučeno",
 	"-|Naučeno",
@@ -459,10 +465,9 @@ const string TXT_TALENTS_SKILLS[22] =
 	"-|Naučeno",
 	"-|Naučeno",
 	"-|Naučeno",
+	"-|I. stupeň|II. stupeň|III. stupeň",
 	"-|Naučeno",
-	"-|Naučeno",
-	"-|Naučeno",
-	"-|Naučeno"
+	"-|5%|10%|15%|20%|25%|30%|35%|40%|45%|50%|55%|60%|65%|70%|75%|80%|85%|90%|95%|100%"
 };
 
 const string TXT_INV_CAT[9] =
@@ -562,7 +567,7 @@ const string NAME_Damage = "Zranění";
 const string NAME_Damage_Max = "Maximální zranění ";
 const string NAME_PerMana = " (za manu)";
 const string NAME_DamagePerSec = "Zranění za sekundu.";
-const string NAME_Prot_Ultimate = "Odolnost vůči všemu:";
+const string NAME_PROT_ULTIMATE = "Odolnost vůči všemu:";
 const string NAME_Prot_Edge = "Odolnost vůči zbraním:";
 const string NAME_Prot_Point = "Odolnost vůči střelám:";
 const string NAME_Prot_Fire = "Odolnost vůči ohni:";
@@ -684,7 +689,7 @@ const string PRINT_SleepOver = "Dobře ses vyspal a výborně sis odpočinul!";
 const string PRINT_SleepOverObsessed = "Noční můra ti zabránila v odpočinku!";
 const string PRINT_SmithSuccess = "Vyrobil jsi zbraň!";
 const string PRINT_RuneSuccess = "Vytvořil jsi runu!";
-const string PRINT_AlchemySuccess = "Připravil jsi lekvar!";
+const string PRINT_AlchemySuccess = "Připravil jsi lektvar!";
 const string PRINT_AlchemySuccessInnoseye = "V Innosově oku pulzuje energie!";
 const string PRINT_ProdItemsMissing = "Nemáš dostatek surovin!";
 const string PRINT_TabakSuccess = "Udělal jsi nový tabák!";
@@ -754,14 +759,14 @@ const string PRINT_NumberLeft = "  zbývá";
 const string PRINT_NovizenLeft = "  ještě zbývá";
 const string PRINT_Addon_CanyonRazorsLeft = "  břitev zbývá";
 const string PRINT_DragKillCount = "Nepřítel je mrtev. Nehodlám tady shnít pod skalami. Je čas na návrat k lodi.";
-const string PRINT_Smith_1H_Special_01 = " (1x ruda)";
-const string PRINT_Smith_2H_Special_01 = " (2x ruda)";
-const string PRINT_Smith_1H_Special_02 = " (2x ruda)";
-const string PRINT_Smith_2H_Special_02 = " (3x ruda)";
-const string PRINT_Smith_1H_Special_03 = " (3x ruda)";
-const string PRINT_Smith_2H_Special_03 = " (4x ruda)";
-const string PRINT_Smith_1H_Special_04 = " (4x ruda, 5x dračí krev)";
-const string PRINT_Smith_2H_Special_04 = " (5x ruda, 5x dračí krev)";
+const string PRINT_Smith_1H_Special_01 = " (2x ocel, 5x ruda)";
+const string PRINT_Smith_2H_Special_01 = " (2x ocel, 10x ruda)";
+const string PRINT_Smith_1H_Special_02 = " (4x ocel, 15x ruda)";
+const string PRINT_Smith_2H_Special_02 = " (4x ocel, 20x ruda)";
+const string PRINT_Smith_1H_Special_03 = " (4x ocel, 25x ruda)";
+const string PRINT_Smith_2H_Special_03 = " (5x ocel, 30x ruda)";
+const string PRINT_Smith_1H_Special_04 = " (5x ocel, 35x ruda, 5x dračí krev)";
+const string PRINT_Smith_2H_Special_04 = " (10x ocel, 40x ruda, 5x dračí krev)";
 const string NAME_MageScroll = "Svitek";
 const string PRINT_FoundRing = "Nalezl jsi prsten";
 const string PRINT_FoundAmulett = "Nalezl jsi amulet";

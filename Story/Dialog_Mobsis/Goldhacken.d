@@ -138,7 +138,6 @@ func int PC_Goldhacken_End_Condition()
 
 func void PC_Goldhacken_End_Info()
 {
-	Truemmer_Count = 0;
 	b_endproductiondialog();
 	PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 };
@@ -187,33 +186,30 @@ func void PC_Goldhacken_Addon_Hour_Info()
 	MultiNugget = Hlp_Random(10);
 	if(B_GoldMob_Bestimmung() == TRUE)
 	{
+		Truemmer_Count = Truemmer_Count + 1;
 		if(CurrentChance <= Hero_HackChance)
 		{
 			if((GoldCounter >= 20) && (MultiNugget >= 8))
 			{
 				CreateInvItems(hero,ItMi_GoldNugget_Addon,3);
 				PrintScreen("Vykopal si 3 nugety zlata.",-1,-1,FONT_ScreenSmall,2);
-				Truemmer_Count = 0;
 			}
 			else if((GoldCounter >= 7) && (MultiNugget >= 5))
 			{
 				CreateInvItems(hero,ItMi_GoldNugget_Addon,2);
 				PrintScreen("Vykopal si 2 nugety zlata.",-1,-1,FONT_ScreenSmall,2);
-				Truemmer_Count = 0;
 				GoldCounter = GoldCounter + 1;
 			}
 			else
 			{
 				CreateInvItems(hero,ItMi_GoldNugget_Addon,1);
 				PrintScreen("Vykopal si 1 nugety zlata.",-1,-1,FONT_ScreenSmall,2);
-				Truemmer_Count = 0;
 				GoldCounter = GoldCounter + 1;
 			};
 		}
 		else
 		{
 			PrintScreen("Nevykopal si žádný nuget.",-1,-1,FONT_ScreenSmall,2);
-			Truemmer_Count = Truemmer_Count + 1;
 		};
 	}
 	else
@@ -237,7 +233,7 @@ instance PC_Goldhacken_Addon_TSchlag(C_Info)
 
 func int PC_Goldhacken_Addon_TSchlag_Condition()
 {
-	if((PLAYER_MOBSI_PRODUCTION == MOBSI_GOLDHACKEN) && (Truemmer_Count >= 2) && (Knows_Truemmerschlag == TRUE))
+	if((PLAYER_MOBSI_PRODUCTION == MOBSI_GOLDHACKEN) && (Hero_HackChance >= 80) && (Truemmer_Count >= 12) && (Knows_Truemmerschlag == TRUE))
 	{
 		return TRUE;
 	};

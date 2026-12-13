@@ -331,7 +331,7 @@ instance DIA_Till_BRONKOWIEDERANARBEIT(C_Info)
 
 func int DIA_Till_BRONKOWIEDERANARBEIT_Condition()
 {
-	if((MIS_Sekob_Bronko_eingeschuechtert == LOG_SUCCESS) && (DIA_Till_BRONKOZURARBEIT_noPerm == TRUE) && (Kapitel < 5) || (DIA_Till_BRONKOZURARBEIT_noPerm == TRUE) && (DIA_Bronko_FLEISSIG_FIX == true)) 
+	if(((MIS_Sekob_Bronko_eingeschuechtert == LOG_SUCCESS) && (DIA_Till_BRONKOZURARBEIT_noPerm == TRUE) && (Kapitel < 5)) || ((DIA_Till_BRONKOZURARBEIT_noPerm == TRUE) && (DIA_BRONKO_FLEISSIG_FIX == TRUE)))
 	{
 		return TRUE;
 	};

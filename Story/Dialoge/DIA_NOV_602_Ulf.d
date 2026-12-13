@@ -353,7 +353,7 @@ instance DIA_Ulf_Abrechnung(C_Info)
 
 func int DIA_Ulf_Abrechnung_Condition()
 {
-	if((MIS_SCHNITZELJAGD == LOG_Running) && (other.guild == GIL_NOV) && (Npc_HasItems(other,ItMi_RuneBlank) >= 1))
+	if((MIS_SCHNITZELJAGD == LOG_Running) && (other.guild == GIL_NOV) && (Npc_HasItems(other,itmi_fireruneblank) >= 1))
 	{
 		return TRUE;
 	};
@@ -425,6 +425,31 @@ func void DIA_Ulf_Troll_Info()
 	AI_Output(self,other,"DIA_Ulf_Troll_03_01");	//Myslím, že bychom se radši měli vydat jiným směrem.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self,"WAIT");
+};
+
+instance DIA_Ulf_Magier(C_Info)
+{
+	npc = NOV_602_Ulf;
+	nr = 1;
+	condition = DIA_Ulf_Magier_Condition;
+	information = DIA_Ulf_Magier_Info;
+	permanent = TRUE;
+	description = "Co tady děláš?";
+};
+
+func int DIA_Ulf_Magier_Condition()
+{
+	if (other.guild == GIL_KDF)
+	{
+		return TRUE;
+	};
+};
+
+func void DIA_Ulf_Magier_Info()
+{
+	AI_Output(other,self,"DIA_Ulf_Magier_15_00");	//Co tady děláš?
+	AI_Output(self,other,"DIA_Ulf_Magier_03_01");	//Ahh, náš velký podvodník! Beze mě bys to nikdy nedokázal. Nech mě být.
+	AI_StopProcessInfos(self);
 };
 
 

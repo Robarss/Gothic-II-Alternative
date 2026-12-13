@@ -144,8 +144,8 @@ func int dia_alrik_sellwhat_condition()
 
 func void dia_alrik_sellwhat_info()
 {
-	AI_Output(other,self,"DIA_Alrik_SellWhat_15_00");	//Nevíš kde bych mohl koupit takoví oblek jako máš ty ?
-	AI_Output(self,other,"DIA_Alrik_SellWhat_09_01");	//Ano a to přímo u mě.
+	AI_Output(other,self,"DIA_Alrik_SellWhat_15_00");	//Nevíš, kde bych mohl koupit takový oblek, jako máš ty?
+	AI_Output(self,other,"DIA_Alrik_SellWhat_09_01");	//Ano, a to přímo u mě.
 };
 
 
@@ -158,7 +158,7 @@ instance DIA_ALRIK_LEATHER(C_Info)
 	condition = dia_alrik_leather_condition;
 	information = dia_alrik_leather_info;
 	permanent = TRUE;
-	description = "Koupit Vystuženou tuniku. (500 zlaťáků)";
+	description = "Vyztužená tunika. (500 zlaťáků)";
 };
 
 
@@ -182,7 +182,7 @@ func void dia_alrik_leather_info()
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Alrik_LEATHER_09_02");	//Oděv má svou cenu - a opravdu za to stojí. Takže se vrať, až dáš dohromady dost zlata.
+		AI_Output(self,other,"DIA_Alrik_LEATHER_09_02");	//Oděv má svou cenu – a opravdu za to stojí. Takže se vrať, až dáš dohromady dost zlata.
 	};
 };
 

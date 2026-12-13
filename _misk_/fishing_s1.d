@@ -47,7 +47,7 @@ instance PC_FISHING_N(C_Info)
 	information = pc_fishing_n_info;
 	important = 0;
 	permanent = 1;
-	description = "Začít Rybařit.";
+	description = "Začít rybařit.";
 };
 
 

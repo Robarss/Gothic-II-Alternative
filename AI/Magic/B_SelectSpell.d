@@ -6,6 +6,10 @@ func int B_SelectSpell(var C_Npc slf,var C_Npc oth)
 	var int amortenrage_onetime;
 	var int amortdwave_onetime;
 	var int amortbolt_onetime;
+    if(!Hlp_IsValidNpc(oth))
+	{
+		return FALSE;
+	};
 	if((slf.npcType == NPCTYPE_FRIEND) && Npc_IsPlayer(oth) && (oth.guild < GIL_SEPERATOR_HUM))
 	{
 		if((slf.guild == GIL_KDF) || (slf.aivar[AIV_MagicUser] == MAGIC_ALWAYS))
@@ -76,17 +80,17 @@ func int B_SelectSpell(var C_Npc slf,var C_Npc oth)
 			{
 				if(Kapitel <= 3)
 				{
-					B_ReadySpell(slf,SPL_Energyball,SPL_COST_Energyball);
+					B_ReadySpell(slf,SPL_Energyball,SPL_Cost_Energyball);
 					return TRUE;
 				}
 				else if(Kapitel <= 4)
 				{
-					B_ReadySpell(slf,SPL_BreathOfDeath,SPL_COST_BreathOfDeath);
+					B_ReadySpell(slf,SPL_BreathOfDeath,SPL_Cost_BreathOfDeath);
 					return TRUE;
 				}
-				else //5/6. kap.
+				else
 				{
-					B_ReadySpell(slf,SPL_BreathOfDeath,SPL_COST_BreathOfDeath);
+					B_ReadySpell(slf,SPL_BreathOfDeath,SPL_Cost_BreathOfDeath);
 					return TRUE;
 				};
 			}
@@ -228,8 +232,10 @@ func int B_SelectSpell(var C_Npc slf,var C_Npc oth)
 		if((RVN_START == FALSE) && (slf.attribute[ATR_HITPOINTS] <= ((slf.attribute[ATR_HITPOINTS_MAX] * 95) / 100)))
 		{
 			RVN_REGEN = 1;
-			Wld_PlayEffect("SPELLFX_FEAR_GROUND",slf,slf,0,0,0,FALSE);
-			Snd_Play("SFX_INNOSEYE");
+			Wld_PlayEffect("spellFX_LIGHTSTAR_RED",slf,slf,0,0,0,FALSE);
+			Snd_Play("MFX_FEAR_CAST");
+			AI_PlayAni(slf,"T_MAGRUN_2_HEASHOOT");
+			Wld_PlayEffect("FX_EarthQuake",self,self,0,0,0,FALSE);
 			Npc_ChangeAttribute(self,ATR_HITPOINTS,SPL_Heal_FullHeal);
 			Wld_SpawnNpcRange(slf,raven_demon,2,400);
 			RVN_START = TRUE;
@@ -238,9 +244,7 @@ func int B_SelectSpell(var C_Npc slf,var C_Npc oth)
 		{
 			RVN_REGEN = 2;
 			Wld_PlayEffect("spellFX_LIGHTSTAR_RED",slf,slf,0,0,0,FALSE);
-			Snd_Play("SFX_INNOSEYE");
-			Wld_PlayEffect("SPELLFX_RAVEN_WINGS",slf,slf,0,0,0,FALSE);
-			Wld_PlayEffect("SPELLFX_RAVEN_WINGS2",slf,slf,0,0,0,FALSE);
+			Snd_Play("MFX_FEAR_CAST");
 			AI_PlayAni(slf,"T_MAGRUN_2_HEASHOOT");
 			Wld_PlayEffect("FX_EarthQuake",self,self,0,0,0,FALSE);
 			Npc_ChangeAttribute(self,ATR_HITPOINTS,SPL_Heal_FullHeal);
@@ -251,20 +255,16 @@ func int B_SelectSpell(var C_Npc slf,var C_Npc oth)
 		};
 		if((RVN_75 == TRUE) && (RVN_TIMER == 0) && (RVN_55 == FALSE))
 		{
-			Wld_StopEffect("SPELLFX_FEAR_GROUND");
-			Wld_StopEffect("SPELLFX_RAVEN_WINGS");
-			Wld_StopEffect("SPELLFX_RAVEN_WINGS2");
 			slf.flags = 0;
 			slf.bodyStateInterruptableOverride = FALSE;
 		};
 		if((RVN_55 == FALSE) && (slf.attribute[ATR_HITPOINTS] <= ((slf.attribute[ATR_HITPOINTS_MAX] * 55) / 100)))
 		{
 			RVN_REGEN = 3;
-			Wld_PlayEffect("SPELLFX_RAVEN_WINGS",slf,slf,0,0,0,FALSE);
-			Wld_PlayEffect("SPELLFX_RAVEN_WINGS2",slf,slf,0,0,0,FALSE);
 			Wld_PlayEffect("spellFX_LIGHTSTAR_RED",slf,slf,0,0,0,FALSE);
+			Snd_Play("MFX_FEAR_CAST");
 			AI_PlayAni(slf,"T_MAGRUN_2_HEASHOOT");
-			Wld_PlayEffect("FX_EarthQuake",oth,oth,0,0,0,FALSE);
+			Wld_PlayEffect("FX_EarthQuake",self,self,0,0,0,FALSE);
 			Npc_ChangeAttribute(self,ATR_HITPOINTS,SPL_Heal_FullHeal);
 			slf.flags = NPC_FLAG_IMMORTAL;
 			slf.bodyStateInterruptableOverride = TRUE;
@@ -273,9 +273,6 @@ func int B_SelectSpell(var C_Npc slf,var C_Npc oth)
 		};
 		if((RVN_55 == TRUE) && (RVN_TIMER == 0) && (RVN_40 == FALSE))
 		{
-			Wld_StopEffect("SPELLFX_FEAR_GROUND");
-			Wld_StopEffect("SPELLFX_RAVEN_WINGS");
-			Wld_StopEffect("SPELLFX_RAVEN_WINGS2");
 			slf.flags = 0;
 			slf.bodyStateInterruptableOverride = FALSE;
 		};
@@ -283,49 +280,45 @@ func int B_SelectSpell(var C_Npc slf,var C_Npc oth)
 		{
 			RVN_REGEN = 2;
 			Wld_PlayEffect("spellFX_LIGHTSTAR_RED",slf,slf,0,0,0,FALSE);
-			Snd_Play("SFX_INNOSEYE");
-			Wld_PlayEffect("SPELLFX_RAVEN_WINGS",slf,slf,0,0,0,FALSE);
-			Wld_PlayEffect("SPELLFX_RAVEN_WINGS2",slf,slf,0,0,0,FALSE);
+			Snd_Play("MFX_FEAR_CAST");
 			AI_PlayAni(slf,"T_MAGRUN_2_HEASHOOT");
-			Wld_PlayEffect("FX_EarthQuake",oth,oth,0,0,0,FALSE);
+			Wld_PlayEffect("FX_EarthQuake",self,self,0,0,0,FALSE);
 			Npc_ChangeAttribute(self,ATR_HITPOINTS,SPL_Heal_FullHeal);
 			slf.flags = NPC_FLAG_IMMORTAL;
 			slf.bodyStateInterruptableOverride = TRUE;
+			Wld_PlayEffect("SPELLFX_SKULL", slf, hero, 1, 30, DAM_FLY, TRUE);
+			B_MagicHurtNpc(slf, hero, 30);
 			Wld_SpawnNpcRange(slf,raven_demonlord_1,1,400);
 			RVN_40 = TRUE;
 		};
 		if((RVN_40 == TRUE) && (RVN_TIMER == 0) && (RVN_20 == FALSE))
 		{
-			Wld_StopEffect("SPELLFX_LIGHTSTAR_RED");
-			Wld_StopEffect("SPELLFX_RAVEN_WINGS");
-			Wld_StopEffect("SPELLFX_RAVEN_WINGS2");
 			slf.flags = 0;
 			slf.bodyStateInterruptableOverride = FALSE;
 		};
 		if((RVN_20 == FALSE) && (slf.attribute[ATR_HITPOINTS] <= ((slf.attribute[ATR_HITPOINTS_MAX] * 10) / 100)))
 		{
 			RVN_REGEN = 1;
-			slf.attribute[ATR_STRENGTH] = 300;
+			slf.attribute[ATR_STRENGTH] = 150;
 			Wld_PlayEffect("SPELLFX_INCOVATION_WHITE",slf,slf,0,0,0,FALSE);
-			AI_PlayAni(slf,"T_2HSFINISH");
 			Snd_Play("MFX_BARRIERE_SHOOT");
-			Npc_ChangeAttribute(self,ATR_HITPOINTS,SPL_Heal_FullHeal);
+			AI_PlayAni(slf,"T_2HSFINISH");
+            Wld_PlayEffect("FX_EarthQuake",self,self,0,0,0,FALSE);
+			slf.attribute[ATR_HITPOINTS] = ((slf.attribute[ATR_HITPOINTS_MAX] * 20) / 100);			
 			slf.bodyStateInterruptableOverride = TRUE;
 			RVN_20 = TRUE;
 			RVN_TIMER = 1;
+		};		
+		if((RVN_20 == TRUE) && (RVN_TIMER > 0))
+		{
+			RVN_TIMER = RVN_TIMER - 1;
 		};
 		if((RVN_20 == TRUE) && (RVN_TIMER == 0) && (RVN_END == FALSE))
 		{
-			Wld_StopEffect("SPELLFX_DRAGON_EXPLOSION_THUNDER");
-			Wld_PlayEffect("SPELLFX_EXPLOSION_RAVEN",slf,slf,0,0,0,FALSE);
-			Snd_Play("SFX_THUNDER_00");
-			Snd_Play("MFX_BARRIERE_SHOOT");
-			Wld_PlayEffect("SPELLFX_THUNDERGROUND",oth,oth,0,0,0,FALSE);
-			Wld_PlayEffect("FX_EarthQuake",oth,oth,0,0,0,FALSE);
-			if(Npc_GetDistToNpc(slf,hero) < 500)
+			AI_PlayAni(hero, "T_DEADB");
+			if(Npc_GetDistToNpc(slf,hero) < 1000)
 			{
-				B_MagicHurtNpc(slf,hero,500);
-				Npc_ChangeAttribute(self,ATR_HITPOINTS,SPL_Heal_FullHeal);
+				B_MagicHurtNpc(slf,hero,100);
 			};
 			slf.bodyStateInterruptableOverride = FALSE;
 			RVN_END = TRUE;
@@ -398,26 +391,35 @@ func int B_SelectSpell(var C_Npc slf,var C_Npc oth)
 		{
 			CreateInvItems(slf,ItRu_IceCube,1);
 		};
-		if((slf.aivar[AIV_MM_REAL_ID] == ID_WOODGOLEM) && (Npc_HasItems(slf, ItRu_GreenTentacle) == 0))
-        {
-        CreateInvItems(slf, ItRu_GreenTentacle, 1);
-        };
-		if((Npc_GetDistToNpc(slf,oth) < FIGHT_DIST_MELEE) || Npc_IsInState(oth,ZS_MagicFreeze))   
+		if((slf.aivar[AIV_MM_REAL_ID] == ID_WOODGOLEM) && (Npc_HasItems(slf,ItRu_GreenTentacle) == 0))
+		{
+			CreateInvItems(slf,ItRu_GreenTentacle,1);
+		};
+		if((Npc_GetDistToNpc(slf,oth) < FIGHT_DIST_MELEE) || Npc_IsInState(oth,ZS_MagicFreeze))
 		{
 			return FALSE;
 		}
+		else if((Npc_GetDistToNpc(slf,oth) > (FIGHT_DIST_MELEE + 200)) || Npc_IsInFightMode(slf,FMODE_MAGIC))
+		{
+			if(Npc_IsInFightMode(slf,FMODE_FIST))
+			{
+				Npc_ClearAIQueue(slf);
+				AI_RemoveWeapon(slf);
+			};
+			if(slf.aivar[AIV_MM_REAL_ID] == ID_WOODGOLEM)
+			{
+				B_ReadySpell(slf,SPL_GreenTentacle,SPL_Cost_Greententacle);
+			}
+			else
+			{
+				B_ReadySpell(slf,SPL_IceCube,SPL_Cost_IceCube);
+			};
+			return TRUE;
+		}
 		else
 		{
-        if(slf.aivar[AIV_MM_REAL_ID] == ID_WOODGOLEM)
-        {
-            B_ReadySpell(slf, SPL_GreenTentacle, SPL_Cost_Greententacle);
-        }
-        else
-        {
-            B_ReadySpell(slf, SPL_IceCube, SPL_Cost_IceCube);
-        };
-		return TRUE;
-		};				
+			return FALSE;
+		};
 	};
 	if(slf.guild == GIL_FIREGOLEM)
 	{
@@ -425,8 +427,13 @@ func int B_SelectSpell(var C_Npc slf,var C_Npc oth)
 		{
 			CreateInvItems(slf,ItRu_InstantFireball,1);
 		};
-		if(Npc_GetDistToNpc(slf,oth) > FIGHT_DIST_MELEE)
+		if((Npc_GetDistToNpc(slf,oth) > (FIGHT_DIST_MELEE + 200)) || (Npc_IsInFightMode(slf,FMODE_MAGIC) && (Npc_GetDistToNpc(slf,oth) > FIGHT_DIST_MELEE)))
 		{
+			if(Npc_IsInFightMode(slf,FMODE_FIST))
+			{
+				Npc_ClearAIQueue(slf);
+				AI_RemoveWeapon(slf);
+			};
 			B_ReadySpell(slf,SPL_InstantFireball,SPL_COST_InstantFireball);
 			return TRUE;
 		}
@@ -435,46 +442,19 @@ func int B_SelectSpell(var C_Npc slf,var C_Npc oth)
 			return FALSE;
 		};
 	};
-	if(slf.aivar[AIV_MM_REAL_ID] == ID_DRAGON_SWAMP)
+	if((slf.aivar[AIV_MM_REAL_ID] == ID_DRAGON_SWAMP) || (slf.aivar[AIV_MM_REAL_ID] == ID_DRAGON_ROCK) || (slf.aivar[AIV_MM_REAL_ID] == ID_DRAGON_FIRE) || (slf.aivar[AIV_MM_REAL_ID] == ID_DRAGON_UNDEAD))
 	{
 		if(Npc_HasItems(slf,ItRu_Deathball) == 0)
 		{
 			CreateInvItems(slf,ItRu_Deathball,1);
 		};
-		if(Npc_GetDistToNpc(slf,oth) > FIGHT_DIST_DRAGON_MAGIC)
+		if((Npc_GetDistToNpc(slf,oth) > (FIGHT_DIST_DRAGON_MAGIC + 250)) || (Npc_IsInFightMode(slf,FMODE_MAGIC) && (Npc_GetDistToNpc(slf,oth) > FIGHT_DIST_DRAGON_MAGIC)))
 		{
-			B_ReadySpell(slf,SPL_Deathball,SPL_COST_Deathball);
-			return TRUE;
-		}
-		else
-		{
-			return FALSE;
-		};
-	};
-	if(slf.aivar[AIV_MM_REAL_ID] == ID_DRAGON_ROCK)
-	{
-		if(Npc_HasItems(slf,ItRu_Deathball) == 0)
-		{
-			CreateInvItems(slf,ItRu_Deathball,1);
-		};
-		if(Npc_GetDistToNpc(slf,oth) > FIGHT_DIST_DRAGON_MAGIC)
-		{
-			B_ReadySpell(slf,SPL_Deathball,SPL_COST_Deathball);
-			return TRUE;
-		}
-		else
-		{
-			return FALSE;
-		};
-	};
-	if(slf.aivar[AIV_MM_REAL_ID] == ID_DRAGON_FIRE)
-	{
-		if(Npc_HasItems(slf,ItRu_Deathball) == 0)
-		{
-			CreateInvItems(slf,ItRu_Deathball,1);
-		};
-		if(Npc_GetDistToNpc(slf,oth) > FIGHT_DIST_DRAGON_MAGIC)
-		{
+			if(Npc_IsInFightMode(slf,FMODE_FIST))
+			{
+				Npc_ClearAIQueue(slf);
+				AI_RemoveWeapon(slf);
+			};
 			B_ReadySpell(slf,SPL_Deathball,SPL_COST_Deathball);
 			return TRUE;
 		}
@@ -489,26 +469,14 @@ func int B_SelectSpell(var C_Npc slf,var C_Npc oth)
 		{
 			CreateInvItems(slf,ItRu_Icelance,1);
 		};
-		if(Npc_GetDistToNpc(slf,oth) > FIGHT_DIST_DRAGON_MAGIC)
+		if((Npc_GetDistToNpc(slf,oth) > (FIGHT_DIST_DRAGON_MAGIC + 250)) || (Npc_IsInFightMode(slf,FMODE_MAGIC) && (Npc_GetDistToNpc(slf,oth) > FIGHT_DIST_DRAGON_MAGIC)))
 		{
-			B_ReadySpell(slf,SPL_Icelance,SPL_COST_Icelance);
-			return TRUE;
-		}
-		else
-		{
-			return FALSE;
-		};
-	};
-	if(slf.aivar[AIV_MM_REAL_ID] == ID_DRAGON_UNDEAD)
-	{
-		Npc_ClearAIQueue(self);
-		if(Npc_HasItems(slf,ItRu_Deathball) == 0)
-		{
-			CreateInvItems(slf,ItRu_Deathball,1);
-		};
-		if(Npc_GetDistToNpc(slf,oth) > FIGHT_DIST_DRAGON_MAGIC)
-		{
-			B_ReadySpell(slf,SPL_Deathball,SPL_COST_Deathball);
+			if(Npc_IsInFightMode(slf,FMODE_FIST))
+			{
+				Npc_ClearAIQueue(slf);
+				AI_RemoveWeapon(slf);
+			};
+			B_ReadySpell(slf,SPL_IceLance,SPL_Cost_Icelance);
 			return TRUE;
 		}
 		else
@@ -522,8 +490,12 @@ func int B_SelectSpell(var C_Npc slf,var C_Npc oth)
 		{
 			CreateInvItems(slf,ItRu_InstantFireball,1);
 		};
-		if(Npc_GetDistToNpc(slf,oth) > FIGHT_DIST_MELEE)
+		if((Npc_GetDistToNpc(slf,oth) > (FIGHT_DIST_MELEE + 200)) || (Npc_IsInFightMode(slf,FMODE_MAGIC) && (Npc_GetDistToNpc(slf,oth) > FIGHT_DIST_MELEE)))
 		{
+			if(!Npc_IsInFightMode(slf,FMODE_MAGIC))
+			{
+				Npc_ClearAIQueue(slf);
+			};
 			B_ReadySpell(slf,SPL_InstantFireball,SPL_COST_InstantFireball);
 			return TRUE;
 		}

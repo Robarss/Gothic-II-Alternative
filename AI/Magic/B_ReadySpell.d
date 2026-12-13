@@ -16,8 +16,13 @@ func void B_ReadySpell(var C_Npc slf,var int spell,var int mana)
 	if(Npc_GetActiveSpell(slf) == spell)
 	{
 		return;
-	}
-	else if(Npc_GetActiveSpell(slf) != -1)
+	};
+	// NOVÉ: Pokud je monstrum v magickém módu a kouzlo už má připravené/nabíjí ho, nerestartuj frontu
+	if((slf.guild > GIL_SEPERATOR_HUM) && Npc_IsInFightMode(slf, FMODE_MAGIC) && (Npc_GetActiveSpell(slf) != -1))
+	{
+		return;
+	};
+	if(Npc_GetActiveSpell(slf) != -1)
 	{
 		AI_RemoveWeapon(slf);
 	};

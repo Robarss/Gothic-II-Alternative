@@ -1,13 +1,13 @@
 
 func void B_ENTER_NEWWORLD_Kapitel_1()
 {
-    if (RavenIsDead == TRUE)
-    {
-        if (!Hlp_IsValidNpc(KDW_140300_Addon_Myxir_CITY))
-        {
-            Wld_InsertNpc(KDW_140300_Addon_Myxir_CITY,"CITY1");
-        };
-    };
+	if(RavenIsDead == TRUE)
+	{
+		if(!Hlp_IsValidNpc(KDW_140300_Addon_Myxir_CITY))
+		{
+			Wld_InsertNpc(KDW_140300_Addon_Myxir_CITY,"CITY1");
+		};
+	};
 	if(ENTERED_ADDONWORLD == TRUE)
 	{
 		B_RemoveNpc(KDW_1400_Addon_Saturas_NW);
@@ -229,7 +229,6 @@ func void B_ENTER_NEWWORLD_Kapitel_3()
 		Wld_InsertNpc(DMT_DementorAmbient,"FP_STAND_DEMENTOR_16");
 		Wld_InsertNpc(DMT_DementorAmbient,"FP_STAND_DEMENTOR_17");
 		Wld_InsertNpc(DMT_DementorAmbientSpeaker,"FP_STAND_DEMENTOR_18");
-		//NEW
 		Wld_InsertNpc(DMT_DementorAmbient,"NW_CASTLEMINE_TOWER_01");
 		Wld_InsertNpc(DMT_DementorAmbient,"NW_CASTLEMINE_TOWER_STAND_01");
 		Wld_InsertNpc(DMT_DementorAmbient,"NW_CASTLEMINE_PATH_HUT_02");
@@ -238,11 +237,10 @@ func void B_ENTER_NEWWORLD_Kapitel_3()
 		Wld_InsertNpc(DMT_DementorAmbient,"NW_CASTLEMINE_TOWER_CAMPFIRE_03");
 		Wld_InsertNpc(DMT_DementorAmbient,"NW_CASTLEMINE_TOWER_CAMPFIRE_02");
 		Wld_InsertNpc(DMT_DementorAmbient,"NW_CASTLEMINE_HUT_01");
-	    Wld_InsertNpc(DMT_DementorAmbient,"NW_CASTLEMINE_01");
+		Wld_InsertNpc(DMT_DementorAmbient,"NW_CASTLEMINE_01");
 		Wld_InsertNpc(DMT_DementorAmbient,"NW_CASTLEMINE_TOWER_C");
 		Wld_InsertNpc(DMT_DementorAmbient,"NW_CASTLEMINE_TOWER_B");
 		Wld_InsertNpc(DMT_DementorAmbient,"NW_CASTLEMINE_TOWER_D");
-		//
 		Wld_InsertNpc(DMT_DementorAmbientWalker11,"CITY1");
 		Wld_InsertNpc(DMT_DementorAmbientWalker9,"CITY1");
 		Wld_InsertNpc(DMT_DementorAmbientWalker6,"CITY1");
@@ -346,7 +344,6 @@ func void B_ENTER_NEWWORLD_Kapitel_4()
 {
 	if(EnterNW_Kapitel4 == FALSE)
 	{
-		//NEW
 		Wld_InsertNpc(DMT_DementorAmbientSpeaker,"NW_CITY_TO_FARM2_03");
 		Wld_InsertNpc(DMT_DementorAmbient,"FP_ROAM_NW_BIGFARM_FELDREUBER11");
 		Wld_InsertNpc(DMT_DementorAmbient,"FP_STAND_DEMENTOR_02");
@@ -368,7 +365,6 @@ func void B_ENTER_NEWWORLD_Kapitel_4()
 		Wld_InsertNpc(DMT_DementorAmbient,"FP_STAND_DEMENTOR_16");
 		Wld_InsertNpc(DMT_DementorAmbient,"FP_STAND_DEMENTOR_17");
 		Wld_InsertNpc(DMT_DementorAmbientSpeaker,"FP_STAND_DEMENTOR_18");
-	    //
 		if(Npc_GetDistToWP(Salandril,"ALTAR") < 10000)
 		{
 			B_StartOtherRoutine(Salandril,"Start");

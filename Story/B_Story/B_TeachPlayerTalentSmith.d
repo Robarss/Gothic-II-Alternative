@@ -20,7 +20,7 @@ func int B_TeachPlayerTalentSmith(var C_Npc slf,var C_Npc oth,var int waffe)
 	if(waffe == WEAPON_1H_Special_01)
 	{
 		PLAYER_TALENT_SMITH[WEAPON_1H_Special_01] = TRUE;
-		B_LogEntry(TOPIC_TalentSmith,"Přidám-li 5x hrudku rudy, mohu vykovat DLOUHÝ MEČ Z RUDY.");
+		B_LogEntry(TOPIC_TalentSmith,"Přidám-li 2x Rozžhavenou ocel, 5x hrudku rudy, mohu vykovat DLOUHÝ MEČ Z RUDY.");
 	};
 	if(waffe == WEAPON_2H_Special_01)
 	{

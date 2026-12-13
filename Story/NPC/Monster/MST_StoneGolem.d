@@ -107,11 +107,14 @@ instance Shattered_Golem(Mst_Default_StoneGolem)
 	start_aistate = ZS_GolemDown;
 	aivar[AIV_MM_RestStart] = OnlyRoutine;
 };
-func void B_SetVisuals_MagicGolem()
+
+
+func void b_setvisuals_magicgolem()
 {
 	Mdl_SetVisual(self,"Golem.mds");
 	Mdl_SetVisualBody(self,"Crystalgolem_Body",DEFAULT,DEFAULT,"",DEFAULT,DEFAULT,-1);
 };
+
 
 instance MagicGolem(Mst_Default_StoneGolem)
 {
@@ -123,18 +126,19 @@ instance MagicGolem(Mst_Default_StoneGolem)
 	protection[PROT_FIRE] = IMMUNE;
 	protection[PROT_FLY] = IMMUNE;
 	protection[PROT_MAGIC] = IMMUNE;
-	B_SetVisuals_MagicGolem();
+	b_setvisuals_magicgolem();
 	Npc_SetToFistMode(self);
 };
 
-func void B_SetVisuals_CrystalGolem()
+
+func void b_setvisuals_crystalgolem()
 {
-	Mdl_SetVisual			(self,	"Golem.mds");
-	//								Body-Mesh		Body-Tex	Skin-Color	Head-MMS	Head-Tex	Teeth-Tex	ARMOR
-	Mdl_SetVisualBody		(self,	"Crystalgolem_Body",		DEFAULT,	DEFAULT,	"",			DEFAULT,  	DEFAULT,	-1);
+	Mdl_SetVisual(self,"Golem.mds");
+	Mdl_SetVisualBody(self,"Crystalgolem_Body",DEFAULT,DEFAULT,"",DEFAULT,DEFAULT,-1);
 };
 
-INSTANCE CrystalGolem	(Mst_Default_StoneGolem)
+
+instance CRYSTALGOLEM(Mst_Default_StoneGolem)
 {
 	name[0] = "Kristalový golem";
 	guild = GIL_STONEGOLEM;
@@ -160,16 +164,9 @@ INSTANCE CrystalGolem	(Mst_Default_StoneGolem)
 	aivar[AIV_MM_FollowInWater] = TRUE;
 	start_aistate = ZS_MM_AllScheduler;
 	aivar[AIV_MM_RestStart] = OnlyRoutine;
-	
-	
 	damagetype = DAM_FLY;
-
-	B_SetVisuals_CrystalGolem();
+	b_setvisuals_crystalgolem();
 	Npc_SetToFistMode(self);
-
-	CreateInvItems (self, ItMi_Rockcrystal, 5);		
+	CreateInvItems(self,ItMi_Rockcrystal,5);
 };
-
-
-
 

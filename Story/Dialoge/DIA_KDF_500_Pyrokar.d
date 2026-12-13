@@ -290,7 +290,7 @@ instance DIA_Pyrokar_RUNNING(C_Info)
 
 func int DIA_Pyrokar_RUNNING_Condition()
 {
-	if((MIS_SCHNITZELJAGD == LOG_Running) && Npc_IsInState(self,ZS_Talk) && (other.guild == GIL_NOV) && Mob_HasItems("MAGICCHEST",ItMi_FireRuneBlank))
+	if((MIS_SCHNITZELJAGD == LOG_Running) && Npc_IsInState(self,ZS_Talk) && (other.guild == GIL_NOV) && Mob_HasItems("MAGICCHEST",itmi_fireruneblank))
 	{
 		return TRUE;
 	};
@@ -329,7 +329,7 @@ instance DIA_Pyrokar_SUCCESS(C_Info)
 
 func int DIA_Pyrokar_SUCCESS_Condition()
 {
-	if((MIS_SCHNITZELJAGD == LOG_Running) && (hero.guild == GIL_NOV) && !Mob_HasItems("MAGICCHEST",ItMi_FireRuneBlank) && ((Npc_HasItems(other,ItMi_FireRuneBlank) >= 1) || (Npc_HasItems(other,ItRu_FireBolt) >= 1)))
+	if((MIS_SCHNITZELJAGD == LOG_Running) && (hero.guild == GIL_NOV) && !Mob_HasItems("MAGICCHEST",itmi_fireruneblank) && ((Npc_HasItems(other,itmi_fireruneblank) >= 1) || (Npc_HasItems(other,ItRu_FireBolt) >= 1)))
 	{
 		return TRUE;
 	};
@@ -418,7 +418,7 @@ instance DIA_Pyrokar_OATH(C_Info)
 	condition = DIA_Pyrokar_OATH_Condition;
 	information = DIA_Pyrokar_OATH_Info;
 	permanent = FALSE;
-	description = "Jsem připraven vstoupit to Kruhu ohně.";
+	description = "Jsem připraven vstoupit do Kruhu ohně.";
 };
 
 
@@ -432,7 +432,7 @@ func int DIA_Pyrokar_OATH_Condition()
 
 func void DIA_Pyrokar_OATH_Info()
 {
-	AI_Output(other,self,"DIA_Pyrokar_OATH_15_00");	//Jsem připraven vstoupit to Kruhu ohně.
+	AI_Output(other,self,"DIA_Pyrokar_OATH_15_00");	//Jsem připraven vstoupit do Kruhu ohně.
 	AI_Output(self,other,"DIA_Pyrokar_OATH_11_01");	//Dobrá, tak slož svatou Přísahu ohně.
 	AI_Output(self,other,"DIA_Pyrokar_OATH_11_02");	//(vážně) Přísaháš před Innosem, který je naším Všemohoucím, jeho služebníky a Svatým plamenem...
 	AI_Output(self,other,"DIA_Pyrokar_OATH_11_03");	//... že od nynějška navždy bude celý tvůj život zasvěcen ohni...
@@ -445,6 +445,10 @@ func void DIA_Pyrokar_OATH_Info()
 	other.guild = GIL_KDF;
 	Npc_ExchangeRoutine(Lothar,"START");
 	Npc_SetTrueGuild(other,GIL_KDF);
+	if(Npc_IsDead(NOV_602_Ulf) == FALSE)
+	{
+		Npc_ExchangeRoutine(NOV_602_Ulf,"Taverne");
+	};
 	Fire_Contest = TRUE;
 	Snd_Play("LEVELUP");
 	KDF_Aufnahme = LOG_SUCCESS;

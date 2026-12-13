@@ -1045,9 +1045,9 @@ func int dia_bosper_teach_condition()
 func void dia_bosper_teach_info()
 {
 	AI_Output(other,self,"DIA_Bosper_teach_15_00");	//Můžeš mě naučit vyrobit zbroj?
-	AI_Output(self,other,"DIA_Bosper_teach_01_01");	//Můžu tě naučit jak udělat Silnější koženou zbroj.
+	AI_Output(self,other,"DIA_Bosper_teach_01_01");	//Můžu tě naučit, jak udělat silnější koženou zbroj.
 	Log_CreateTopic(TOPIC_SKINHUN,LOG_NOTE);
-	B_LogEntry(TOPIC_SKINHUN,"Bospr mě může naučit jak vyrobit silnější koženou zbroj.");
+	B_LogEntry(TOPIC_SKINHUN,"Bosper mě může naučit, jak vyrobit silnější koženou zbroj.");
 };
 
 
@@ -1076,12 +1076,12 @@ func void dia_bosper_learn_info()
 	if(hero.lp >= 2)
 	{
 		hero.lp = hero.lp - 2;
-		AI_Output(self,other,"DIA_Bosper_Learn_12_01");	//Začni tím, že si na dílně na kůže připravíš věci na výrobu.
-		AI_Output(self,other,"DIA_Bosper_Learn_12_02");	//Potom si připrav kůže ze kterých budeš vyrábět zbroj a očisti ji.
-		AI_Output(self,other,"DIA_Bosper_Learn_12_04");	//Natáhni je a sešívej přesně aby byla pevná tak jak ti to ukazuji.
+		AI_Output(self,other,"DIA_Bosper_Learn_12_01");	//Začni tím, že si v dílně na kůže připravíš věci na výrobu.
+		AI_Output(self,other,"DIA_Bosper_Learn_12_02");	//Potom si připrav kůže, ze kterých budeš vyrábět zbroj, a očisti je.
+		AI_Output(self,other,"DIA_Bosper_Learn_12_04");	//Natáhni je a sešívej přesně, aby byla pevná tak, jak ti to ukazuji.
 		Log_CreateTopic(TOPIC_SKINHUN,LOG_NOTE);
-		B_LogEntry(TOPIC_SKINHUN,"Umim vyrobit: Koženou zbroj.");
-		B_LogEntry(TOPIC_SKINHUN,"Material na výrobu: 5x vlčí kůže, 3x drápy.");
+		B_LogEntry(TOPIC_SKINHUN,"Umím vyrobit: Koženou zbroj");
+		B_LogEntry(TOPIC_SKINHUN,"Materiál na výrobu: 5x Vlčí kůže, 3x Drápy");
 		KNOWS_SKINARM = TRUE;
 		PrintScreen("Umím vyrobit: Koženou zbroj",-1,-1,"FONT_OLD_20_WHITE.TGA",1);
 	}
@@ -1100,7 +1100,7 @@ instance DIA_BOSPER_TEACHBOW(C_Info)
 	condition = dia_bosper_teachbow_condition;
 	information = dia_bosper_teachbow_info;
 	permanent = 0;
-	description = "Můžeš mě naučit jak na výrobu luků?";
+	description = "Můžeš mě naučit, jak na výrobu luků?";
 };
 
 
@@ -1114,10 +1114,10 @@ func int dia_bosper_teachbow_condition()
 
 func void dia_bosper_teachbow_info()
 {
-	AI_Output(other,self,"DIA_Bosper_bow_15_00");	//Můžeš mě naučit jak na výrobu luků?
-	AI_Output(self,other,"DIA_Bosper_bow_01_01");	//Ano, můžu tě naučit jak na výrobu luků.
+	AI_Output(other,self,"DIA_Bosper_bow_15_00");	//Můžeš mě naučit, jak na výrobu luků?
+	AI_Output(self,other,"DIA_Bosper_bow_01_01");	//Ano, můžu tě naučit, jak na výrobu luků.
 	Log_CreateTopic(TOPIC_BOWHUNT,LOG_NOTE);
-	B_LogEntry(TOPIC_BOWHUNT,"Bospr mě může naučit jak vyrobit luky a kuše.");
+	B_LogEntry(TOPIC_BOWHUNT,"Bosper mě může naučit, jak vyrobit luky a kuše.");
 };
 
 
@@ -1128,7 +1128,7 @@ instance DIA_BOSPER_LEARNBOW1(C_Info)
 	condition = dia_bosper_learnbow1_condition;
 	information = dia_bosper_learnbow1_info;
 	permanent = TRUE;
-	description = "Zakladní výroba  (cena: 2 VB)";
+	description = "Základní výroba (cena: 2 VB)";
 };
 
 
@@ -1142,16 +1142,16 @@ func int dia_bosper_learnbow1_condition()
 
 func void dia_bosper_learnbow1_info()
 {
-	AI_Output(other,self,"DIA_Bosper_Learnbow1_15_00");	//Nauč mě zakladní výrobu.
+	AI_Output(other,self,"DIA_Bosper_Learnbow1_15_00");	//Nauč mě základní výrobu.
 	if(hero.lp >= 2)
 	{
 		hero.lp = hero.lp - 2;
 		B_TeachThiefTalent(self,other,NPC_TALENT_BOW_MAKER);
-		AI_Output(self,other,"DIA_Bosper_Learnbow1_12_01");	//Začni tím, že si na dílně na luky připravíš věci na výrobu.
-		AI_Output(self,other,"DIA_Bosper_Learnbow1_12_02");	//Potom uděláš tohle a tam to, zbytek pochopíš z nákresu a dílna je přímo za mnou.
+		AI_Output(self,other,"DIA_Bosper_Learnbow1_12_01");	//Začni tím, že si v dílně na luky připravíš věci na výrobu.
+		AI_Output(self,other,"DIA_Bosper_Learnbow1_12_02");	//Potom uděláš tohle a tamto, zbytek pochopíš z nákresu. A dílna je přímo za mnou.
 		AI_Output(self,other,"DIA_Bosper_Learnbow1_12_04");	//Nákresy můžeš zakoupit i u mě a lze ten samý postup použít i na kuše.
 		Log_CreateTopic(TOPIC_BOWHUNT,LOG_NOTE);
-		B_LogEntry(TOPIC_BOWHUNT,"Umím vyrobit luky a kuše.");
+		B_LogEntry(TOPIC_BOWHUNT,"Umím vyrobit luky a kuše");
 		KNOWS_BOWSCROLLSI = TRUE;
 		PrintScreen("Umím vyrobit luky a kuše",-1,-1,"FONT_OLD_20_WHITE.TGA",1);
 	}
@@ -1188,7 +1188,7 @@ func void dia_bosper_learnbow2_info()
 	if(hero.lp >= 4)
 	{
 		hero.lp = hero.lp - 4;
-		AI_Output(self,other,"DIA_Bosper_Learnbow2_12_01");	//Je to jen o trochu složitější ale stojí to za to, podívej.
+		AI_Output(self,other,"DIA_Bosper_Learnbow2_12_01");	//Je to jen o trochu složitější, ale stojí to za to. Podívej.
 		Log_CreateTopic(TOPIC_BOWHUNT,LOG_NOTE);
 		KNOWS_BOWSCROLLSII = TRUE;
 		PrintScreen("Umím vyrobit pokročilé luky a kuše",-1,-1,"FONT_OLD_20_WHITE.TGA",1);
@@ -1222,11 +1222,11 @@ func int dia_bosper_learnbow3_condition()
 
 func void dia_bosper_learnbow3_info()
 {
-	AI_Output(other,self,"DIA_Bosper_Learnbow3_15_00");	//Nauč mě Mistrovskou výrobu.
+	AI_Output(other,self,"DIA_Bosper_Learnbow3_15_00");	//Nauč mě mistrovskou výrobu.
 	if(hero.lp >= 8)
 	{
 		hero.lp = hero.lp - 8;
-		AI_Output(self,other,"DIA_Bosper_Learnbow3_12_01");	//Tady už to chce trochu umění a trpělivost, podívej.
+		AI_Output(self,other,"DIA_Bosper_Learnbow3_12_01");	//Tady už to chce trochu umění a trpělivosti. Podívej.
 		Log_CreateTopic(TOPIC_BOWHUNT,LOG_NOTE);
 		KNOWS_BOWSCROLLSIII = TRUE;
 		PrintScreen("Umím vyrobit mistrovské luky a kuše",-1,-1,"FONT_OLD_20_WHITE.TGA",1);
@@ -1246,7 +1246,7 @@ instance DIA_BOSPER_TEACHNOBOSPER(C_Info)
 	condition = dia_bosper_teachnobosper_condition;
 	information = dia_bosper_teachnobosper_info;
 	permanent = 0;
-	description = "Můžeš mě naučit Mistrovskou výrobu luků?";
+	description = "Můžeš mě naučit mistrovskou výrobu luků?";
 };
 
 
@@ -1260,16 +1260,16 @@ func int dia_bosper_teachnobosper_condition()
 
 func void dia_bosper_teachnobosper_info()
 {
-	AI_Output(other,self,"DIA_teachNoBosper_15_00");	//Můžeš mě naučit Mistrovskou výrobu luků?
-	AI_Output(self,other,"DIA_teachNoBosper_15_01");	//Ne učím jen lovce, měl ses ke mě přidat do učení.
+	AI_Output(other,self,"DIA_teachNoBosper_15_00");	//Můžeš mě naučit mistrovskou výrobu luků?
+	AI_Output(self,other,"DIA_teachNoBosper_15_01");	//Ne, učím jen lovce. Měl ses ke mně přidat do učení.
 	AI_Output(other,self,"DIA_teachNoBosper_15_02");	//Nemohli bychom se nějak dohodnout za rozumnou cenu?
-	AI_Output(self,other,"DIA_teachNoBosper_15_03");	//Chceš se učit mistrovskou úroveň? jenže to není jen tak, rozumíš tomu aspoň trochu?
-	AI_Output(other,self,"DIA_teachNoBosper_15_04");	//Ano ovládám už pokorčilou výrobu, tak co dohodnem se?
-	AI_Output(self,other,"DIA_teachNoBosper_15_05");	//Hmmm.. v takovém případě bych to mohl udělat, ale nebude to levný.
+	AI_Output(self,other,"DIA_teachNoBosper_15_03");	//Chceš se učit mistrovskou úroveň? Jenže to není jen tak. Rozumíš tomu aspoň trochu?
+	AI_Output(other,self,"DIA_teachNoBosper_15_04");	//Ano, ovládám už pokročilou výrobu. Tak co, dohodneme se?
+	AI_Output(self,other,"DIA_teachNoBosper_15_05");	//Hmmm... V takovém případě bych to mohl udělat, ale nebude to levné.
 	AI_Output(other,self,"DIA_teachNoBosper_15_06");	//Kolik za to chceš?
 	AI_Output(self,other,"DIA_teachNoBosper_15_07");	//3000 zlatých a nehodlám smlouvat, takže je to na tobě.
 	Log_CreateTopic(TOPIC_BOWHUNT,LOG_NOTE);
-	B_LogEntry(TOPIC_BOWHUNT,"Bospr mě může naučit Mistrovskou výrobu luků.");
+	B_LogEntry(TOPIC_BOWHUNT,"Bosper mě může naučit mistrovskou výrobu luků.");
 };
 
 
@@ -1294,12 +1294,12 @@ func int dia_bosper_bownobosper_condition()
 
 func void dia_bosper_bownobosper_info()
 {
-	AI_Output(other,self,"DIA_Bosper_BowNoBosper_15_00");	//Nauč mě Mistrovskou výrobu.
-	if((hero.lp >= 15) && (Npc_HasItems(other,ItMi_Gold) > 3000))
+	AI_Output(other,self,"DIA_Bosper_BowNoBosper_15_00");	//Nauč mě mistrovskou výrobu.
+	if((hero.lp >= 15) && (Npc_HasItems(other,ItMi_Gold) >= 3000))
 	{
 		hero.lp = hero.lp - 15;
 		Npc_RemoveInvItems(hero,ItMi_Gold,3000);
-		AI_Output(self,other,"DIA_Bosper_BowNoBosper_12_01");	//Tady už to chce trochu umění a trpělivost, podívej.
+		AI_Output(self,other,"DIA_Bosper_BowNoBosper_12_01");	//Tady už to chce trochu umění a trpělivosti. Podívej.
 		Log_CreateTopic(TOPIC_BOWHUNT,LOG_NOTE);
 		KNOWS_BOWSCROLLSIII = TRUE;
 		PrintScreen("Umím vyrobit mistrovské luky a kuše",-1,-1,"FONT_OLD_20_WHITE.TGA",1);

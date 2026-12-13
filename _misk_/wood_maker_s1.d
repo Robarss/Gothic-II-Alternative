@@ -74,7 +74,7 @@ func void pc_torch_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -113,7 +113,7 @@ func void pc_pickloc_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -152,7 +152,7 @@ func void pc_arrowmaker_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -168,7 +168,7 @@ instance PC_ARROWMAKERFIRE(C_Info)
 	condition = pc_arrowmakerfire_condition;
 	information = pc_arrowmakerfire_info;
 	permanent = 1;
-	description = "Ohnivé šípy (1x Dřevo na výrobu, 1x Surová ocel 1x Pryskyřice)";
+	description = "Ohnivé šípy (1x Dřevo na výrobu, 1x Surová ocel, 1x Pryskyřice)";
 };
 
 
@@ -192,7 +192,7 @@ func void pc_arrowmakerfire_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -208,7 +208,7 @@ instance PC_ARROWMAKERMAGIC(C_Info)
 	condition = pc_arrowmakermagic_condition;
 	information = pc_arrowmakermagic_info;
 	permanent = 1;
-	description = "Magické šípy (1x Dřevo na výrobu, 1x Surová ocel 1x Magický nugget)";
+	description = "Magické šípy (1x Dřevo na výrobu, 1x Surová ocel, 1x Magický nugget)";
 };
 
 
@@ -232,7 +232,7 @@ func void pc_arrowmakermagic_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -248,7 +248,7 @@ instance PC_BOLTMAKER(C_Info)
 	condition = pc_boltmaker_condition;
 	information = pc_boltmaker_info;
 	permanent = 1;
-	description = "Střela (1x Dřevo na výrobu, 1x Surová ocel)";
+	description = "Šipky (1x Dřevo na výrobu, 1x Surová ocel)";
 };
 
 
@@ -267,11 +267,11 @@ func void pc_boltmaker_info()
 		Npc_RemoveInvItems(hero,itmi_woodmaker01,1);
 		Npc_RemoveInvItems(hero,ItMiSwordraw,1);
 		CreateInvItems(hero,ItRw_Bolt,50);
-		PrintScreen("Vyrobil jsi: Střeli!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Vyrobil jsi: Šipky!",-1,-1,FONT_ScreenSmall,2);
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -287,7 +287,7 @@ instance PC_BOLTMAKERMAGIC(C_Info)
 	condition = pc_boltmakermagic_condition;
 	information = pc_boltmakermagic_info;
 	permanent = 1;
-	description = "Magická střela (1x Dřevo na výrobu, 1x Surová ocel, 1x Magický nugget)";
+	description = "Magické šipky (1x Dřevo na výrobu, 1x Surová ocel, 1x Magický nugget)";
 };
 
 
@@ -307,11 +307,11 @@ func void pc_boltmakermagic_info()
 		Npc_RemoveInvItems(hero,ItMiSwordraw,1);
 		Npc_RemoveInvItems(hero,ItMi_Nugget,1);
 		CreateInvItems(hero,ItRw_Addon_MagicBolt,10);
-		PrintScreen("Vyrobil jsi: Magické střeli!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Vyrobil jsi: Magické šipky!",-1,-1,FONT_ScreenSmall,2);
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -349,7 +349,7 @@ func void pc_woodmak_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -387,7 +387,7 @@ func void pc_lianmaker_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;

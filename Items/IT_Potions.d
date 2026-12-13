@@ -26,32 +26,6 @@ const int Time_Speed = 300000;
 const int Value_ManaTrunk = 200;
 const int Value_HpTrunk = 150;
 
-instance ItPo_Perm_Ancient(C_Item)
-{
-	name = NAME_Trank;
-	mainflag = ITEM_KAT_POTIONS;
-	flags = ITEM_MULTI;
-	value = Value_StrElixier;
-	visual = "ItPo_Speed.3ds";
-	material = MAT_GLAS;
-	on_state[0] = UseItPo_Perm_Ancient;
-	scemeName = "POTIONFAST";
-	wear = WEAR_EFFECT;
-	effect = "SPELLFX_WEAKGLIMMER_YELLOW";
-	description = "Prastarý lektvar (doufám že mě to nezabije)";
-};
-
-
-func void UseItPo_Perm_Ancient()
-{
-	B_RaiseAttribute(self,ATR_STRENGTH,STR_Elixier);
-	B_RaiseAttribute(self,ATR_DEXTERITY,DEX_Elixier);
-	B_RaiseAttribute(self,ATR_MANA_MAX,ManaMax_Elixier);
-	Npc_ChangeAttribute(self,ATR_MANA,ManaMax_Elixier);
-	B_RaiseAttribute(self,ATR_HITPOINTS_MAX,HPMax_Elixier);
-	Npc_ChangeAttribute(self,ATR_HITPOINTS,HPMax_Elixier);
-};
-
 instance ItPo_Mana_01(C_Item)
 {
 	name = NAME_Trank;
@@ -337,7 +311,7 @@ instance ItPo_Speed(C_Item)
 
 func void UseItPo_Speed()
 {
-	Mdl_ApplyOverlayMdsTimed(self,"HUMSPRINT_REMASTER.MDS",Time_Speed);//HUMANS_SPRINT.MDS
+	Mdl_ApplyOverlayMdsTimed(self,"HUMSPRINT_REMASTER.MDS",Time_Speed);
 };
 
 
@@ -372,5 +346,31 @@ func void UseItPo_MegaDrink()
 	};
 	Npc_ChangeAttribute(self,ATR_MANA,-ATR_MANA);
 	Snd_Play("DEM_Warn");
+};
+
+instance ITPO_PERM_ANCIENT(C_Item)
+{
+	name = NAME_Trank;
+	mainflag = ITEM_KAT_POTIONS;
+	flags = ITEM_MULTI;
+	value = Value_StrElixier;
+	visual = "ItPo_Speed.3ds";
+	material = MAT_GLAS;
+	on_state[0] = useitpo_perm_ancient;
+	scemeName = "POTIONFAST";
+	wear = WEAR_EFFECT;
+	effect = "SPELLFX_WEAKGLIMMER_YELLOW";
+	description = "Prastarý lektvar (doufám že mě to nezabije)";
+};
+
+
+func void useitpo_perm_ancient()
+{
+	B_RaiseAttribute(self,ATR_STRENGTH,STR_Elixier);
+	B_RaiseAttribute(self,ATR_DEXTERITY,DEX_Elixier);
+	B_RaiseAttribute(self,ATR_MANA_MAX,ManaMax_Elixier);
+	Npc_ChangeAttribute(self,ATR_MANA,ManaMax_Elixier);
+	B_RaiseAttribute(self,ATR_HITPOINTS_MAX,HPMax_Elixier);
+	Npc_ChangeAttribute(self,ATR_HITPOINTS,HPMax_Elixier);
 };
 

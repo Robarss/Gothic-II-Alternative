@@ -249,7 +249,7 @@ instance PC_TP_XARDAS(C_Info)
 	condition = pc_tp_xardas_condition;
 	information = pc_tp_xardas_info;
 	permanent = TRUE;
-	description = "Věž Xardase";
+	description = "Xardasova věž";
 };
 
 
@@ -325,7 +325,7 @@ instance PC_TP_TELEPORTPASSOW(C_Info)
 	condition = pc_tp_teleportpassow_condition;
 	information = pc_tp_teleportpassow_info;
 	permanent = TRUE;
-	description = "Průsmyk u hornického udolí";
+	description = "Průsmyk u hornického údolí";
 };
 
 
@@ -363,7 +363,7 @@ instance PC_TP_OLDCAMP(C_Info)
 	condition = pc_tp_oldcamp_condition;
 	information = pc_tp_oldcamp_info;
 	permanent = TRUE;
-	description = "Hrad v hornickém udolí";
+	description = "Hrad v hornickém údolí";
 };
 
 

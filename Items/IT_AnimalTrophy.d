@@ -28,7 +28,7 @@ const int Value_DemonHeart = 300;
 const int Value_StoneGolemHeart = 300;
 const int Value_FireGolemHeart = 300;
 const int Value_IceGolemHeart = 300;
-const int Value_SwampGolemHeart = 300;
+const int VALUE_SWAMPGOLEMHEART = 300;
 const int Value_UndeadDragonSoulStone = 400;
 const int Value_IcedragonHeart = 400;
 const int Value_FiredragonHeart = 400;
@@ -98,7 +98,7 @@ instance ItAt_SheepFur(C_Item)
 	count[5] = value;
 };
 
-instance ItAt_RabbitFur(C_Item)
+instance ITAT_RABBITFUR(C_Item)
 {
 	name = "Králičí kůže";
 	mainflag = ITEM_KAT_NONE;
@@ -587,12 +587,12 @@ instance ItAt_IceGolemHeart(C_Item)
 	count[5] = value;
 };
 
-instance ItAt_SwampGolemHeart(C_Item) 
+instance ITAT_SWAMPGOLEMHEART(C_Item)
 {
 	name = "Srdce bažiného golema";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI | ITEM_MISSION;
-	value = Value_SwampGolemHeart;
+	value = VALUE_SWAMPGOLEMHEART;
 	visual = "ItAt_SwampGolemHeart.3DS";
 	material = MAT_STONE;
 	description = name;

@@ -508,39 +508,23 @@ func void b_enter_oldworld()
 	};
 	CurrentLevel = OldWorld_Zen;
 	B_InitNpcGlobals();
-    if (DJG_BiffParty == TRUE)
-    {
-       if (Hlp_IsValidNpc(Biff) && (Npc_IsDead(Biff) == FALSE))
-       {
-            if (DJG_Biff_HalbeHalbe == TRUE)
-            {
-                Npc_SetRefuseTalk(Biff,500);
-            }
-            else
-            {
-                Npc_SetRefuseTalk(Biff,300);
-            };
-       };
-    };
-    if (Hlp_IsValidNpc(Bilgot) && (Npc_IsDead(Bilgot) == TRUE) && (MIS_RescueBilgot == LOG_Running))
-    {
-        MIS_RescueBilgot = LOG_FAILED;
-    };
+	if(DJG_BiffParty == TRUE)
+	{
+		if(Hlp_IsValidNpc(Biff) && (Npc_IsDead(Biff) == FALSE))
+		{
+			if(DJG_Biff_HalbeHalbe == TRUE)
+			{
+				Npc_SetRefuseTalk(Biff,500);
+			}
+			else
+			{
+				Npc_SetRefuseTalk(Biff,300);
+			};
+		};
+	};
+	if(Hlp_IsValidNpc(Bilgot) && (Npc_IsDead(Bilgot) == TRUE) && (MIS_RescueBilgot == LOG_Running))
+	{
+		MIS_RescueBilgot = LOG_FAILED;
+	};
 };
-//	CurrentLevel = OldWorld_Zen;
-//	B_InitNpcGlobals();
-//	if((DJG_BiffParty == TRUE) && (Npc_IsDead(Biff) == FALSE))
-//	{
-//		if(DJG_Biff_HalbeHalbe == TRUE)
-//		{
-//			Npc_SetRefuseTalk(Biff,500);
-//		}
-//		else
-//		{
-//			Npc_SetRefuseTalk(Biff,300);
-//		};
-//	};
-//	if((Npc_IsDead(Bilgot) == TRUE) && (MIS_RescueBilgot == LOG_Running))
-//	{
-//		MIS_RescueBilgot = LOG_FAILED;
-//	};
+

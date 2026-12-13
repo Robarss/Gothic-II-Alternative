@@ -230,7 +230,7 @@ func void DIA_Bronko_FLEISSIG_Info()
 	if((self.aivar[AIV_LastFightAgainstPlayer] == FIGHT_LOST) || (hero.guild == GIL_SLD) || (hero.guild == GIL_DJG))
 	{
 		AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_04");	//Nemlať mě, prosím.
-		DIA_Bronko_FLEISSIG_FIX = TRUE;
+		DIA_BRONKO_FLEISSIG_FIX = TRUE;
 	};
 	AI_Output(self,other,"DIA_Bronko_FLEISSIG_06_05");	//Vrátím se ke své práci, fajn?
 	MIS_Sekob_Bronko_eingeschuechtert = LOG_SUCCESS;

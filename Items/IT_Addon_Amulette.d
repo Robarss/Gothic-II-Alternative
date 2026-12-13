@@ -352,6 +352,7 @@ func void UnEquip_ItRi_Addon_MANA_02()
 	self.attribute[ATR_MANA_MAX] = self.attribute[ATR_MANA_MAX] + (NewValue - OldValue);
 };
 
+
 instance ItAm_Addon_STR(C_Item)
 {
 	name = NAME_Amulett;
@@ -413,7 +414,7 @@ instance ItRi_Addon_STR_01(C_Item)
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
 	description = "Prsten válečníků";
-	text[2] = NAME_Prot_Ultimate;
+	text[2] = NAME_PROT_ULTIMATE;
 	count[2] = STR_Ring_Solo_Bonus;
 	text[3] = PRINT_Addon_KUMU_01;
 	text[4] = PRINT_Addon_KUMU_02;
@@ -435,8 +436,8 @@ func void Equip_ItRi_Addon_STR_01()
 	self.protection[PROT_EDGE] += NewValue - OldValue;
 	self.protection[PROT_BLUNT] += NewValue - OldValue;
 	self.protection[PROT_POINT] += 5;
-    self.protection[PROT_FIRE]  += 5;
-    self.protection[PROT_MAGIC] += 5;
+	self.protection[PROT_FIRE] += 5;
+	self.protection[PROT_MAGIC] += 5;
 };
 
 func void UnEquip_ItRi_Addon_STR_01()
@@ -449,8 +450,8 @@ func void UnEquip_ItRi_Addon_STR_01()
 	self.protection[PROT_EDGE] += NewValue - OldValue;
 	self.protection[PROT_BLUNT] += NewValue - OldValue;
 	self.protection[PROT_POINT] -= 5;
-    self.protection[PROT_FIRE]  -= 5;
-    self.protection[PROT_MAGIC] -= 5;
+	self.protection[PROT_FIRE] -= 5;
+	self.protection[PROT_MAGIC] -= 5;
 };
 
 
@@ -468,7 +469,7 @@ instance ItRi_Addon_STR_02(C_Item)
 	wear = WEAR_EFFECT;
 	effect = "SPELLFX_ITEMGLIMMER";
 	description = "Prsten válečníků";
-	text[2] = NAME_Prot_Ultimate; 
+	text[2] = NAME_PROT_ULTIMATE;
 	count[2] = STR_Ring_Solo_Bonus;
 	text[3] = PRINT_Addon_KUMU_01;
 	text[4] = PRINT_Addon_KUMU_02;
@@ -489,9 +490,9 @@ func void Equip_ItRi_Addon_STR_02()
 	NewValue = C_STR_ArtefaktValue();
 	self.protection[PROT_EDGE] += NewValue - OldValue;
 	self.protection[PROT_BLUNT] += NewValue - OldValue;
-    self.protection[PROT_POINT] += 5;
-    self.protection[PROT_FIRE]  += 5;
-    self.protection[PROT_MAGIC] += 5;
+	self.protection[PROT_POINT] += 5;
+	self.protection[PROT_FIRE] += 5;
+	self.protection[PROT_MAGIC] += 5;
 };
 
 func void UnEquip_ItRi_Addon_STR_02()
@@ -504,7 +505,7 @@ func void UnEquip_ItRi_Addon_STR_02()
 	self.protection[PROT_EDGE] += NewValue - OldValue;
 	self.protection[PROT_BLUNT] += NewValue - OldValue;
 	self.protection[PROT_POINT] -= 5;
-    self.protection[PROT_FIRE]  -= 5;
-    self.protection[PROT_MAGIC] -= 5;
+	self.protection[PROT_FIRE] -= 5;
+	self.protection[PROT_MAGIC] -= 5;
 };
 

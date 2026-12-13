@@ -254,13 +254,13 @@ instance DIA_GIRION_DI_TEACH2(C_Info)
 	condition = dia_girion_di_teach2_condition;
 	information = dia_girion_di_teach2_info;
 	permanent = TRUE;
-	description = "(Boj ze štítem. Požadavek: 35% jednoručních zbraní, cena: 5 VB)";
+	description = "(Boj se štítem. Požadavek: 30% jednoručních zbraní, cena: 5 VB)";
 };
 
 
 func int dia_girion_di_teach2_condition()
 {
-	if(22992 && (SCATTY_TEACH_PERM1 == FALSE))
+	if(other.aivar[AIV_ShieldTactic] == 0)
 	{
 		return TRUE;
 	};
@@ -269,11 +269,11 @@ func int dia_girion_di_teach2_condition()
 func void dia_girion_di_teach2_info()
 {
 	AI_Output(other,self,"DIA_Cord_Teach_15_00");	//Nauč mě bojovat!
-	if((other.lp >= 5) && (hero.aivar[REAL_TALENT_1H] >= 35))
+	if((other.lp >= 5) && (other.HitChance[NPC_TALENT_1H] >= 30))
 	{
 		other.lp = other.lp - 5;
 		B_TeachThiefTalent(self,other,NPC_TALENT_SHIELDD);
-		SCATTY_TEACH_PERM1 = TRUE;
+		other.aivar[AIV_ShieldTactic] = 1;
 		PrintScreen("Naučil ses: Boj se štítem",-1,-1,FONT_Screen,3);
 	}
 	else
@@ -290,13 +290,13 @@ instance DIA_GIRION_DI_TEACH3(C_Info)
 	condition = dia_girion_di_teach3_condition;
 	information = dia_girion_di_teach3_info;
 	permanent = TRUE;
-	description = "(Boj ze štítem. Požadavek: 65% jednoručních zbraní, cena: 10 VB)";
+	description = "(Pokročilý boj se štítem. Požadavek: 60% jednoručních zbraní, cena: 10 VB)";
 };
 
 
 func int dia_girion_di_teach3_condition()
 {
-	if(22992 && (SCATTY_TEACH_PERM1 == TRUE) && (SCATTY_TEACH_PERM2 == FALSE))
+	if(other.aivar[AIV_ShieldTactic] == 1)
 	{
 		return TRUE;
 	};
@@ -305,10 +305,21 @@ func int dia_girion_di_teach3_condition()
 func void dia_girion_di_teach3_info()
 {
 	AI_Output(other,self,"DIA_Cord_Teach_15_00");	//Nauč mě bojovat!
-	if((other.lp >= 10) && (hero.aivar[REAL_TALENT_1H] >= 65))
+	if((other.lp >= 10) && (other.HitChance[NPC_TALENT_1H] >= 60))
 	{
 		other.lp = other.lp - 10;
-		SCATTY_TEACH_PERM2 = TRUE;
+		other.aivar[AIV_ShieldTactic] = 2;
+		Npc_SetTalentSkill(other,NPC_TALENT_SHIELDD,2);
+		if(other.aivar[AIV_ShieldEquipped] == 1)
+		{
+			Mdl_RemoveOverlayMds(other,"HUMANS_1HST1SH.MDS");
+			Mdl_ApplyOverlayMds(other,"HUMANS_1HST2SH.MDS");
+			if(other.aivar[AIV_AcrobaticsEquipped] == 1)
+			{
+				Mdl_RemoveOverlayMds(other,"Humans_Acrobatic2.MDS");
+				Mdl_ApplyOverlayMds(other,"Humans_Acrobatic2.MDS");
+			};
+		};
 		PrintScreen("Naučil ses: Pokročilý boj se štítem",-1,-1,FONT_Screen,3);
 	}
 	else
@@ -325,13 +336,13 @@ instance DIA_GIRION_DI_TEACH4(C_Info)
 	condition = dia_girion_di_teach4_condition;
 	information = dia_girion_di_teach4_info;
 	permanent = TRUE;
-	description = "(Boj ze štítem. Požadavek: 90% jednoručních zbraní, cena: 15 VB)";
+	description = "(Mistrovský boj se štítem. Požadavek: 90% jednoručních zbraní, cena: 15 VB)";
 };
 
 
 func int dia_girion_di_teach4_condition()
 {
-	if(22992 && (SCATTY_TEACH_PERM1 == TRUE) && (SCATTY_TEACH_PERM2 == TRUE) && (SCATTY_TEACH_PERM3 == FALSE))
+	if(other.aivar[AIV_ShieldTactic] == 2)
 	{
 		return TRUE;
 	};
@@ -340,17 +351,29 @@ func int dia_girion_di_teach4_condition()
 func void dia_girion_di_teach4_info()
 {
 	AI_Output(other,self,"DIA_Cord_Teach_15_00");	//Nauč mě bojovat!
-	if((other.lp >= 15) && (hero.aivar[REAL_TALENT_1H] >= 90))
+	if((other.lp >= 15) && (other.HitChance[NPC_TALENT_1H] >= 90))
 	{
 		other.lp = other.lp - 15;
-		SCATTY_TEACH_PERM3 = TRUE;
-		PrintScreen("Naučil ses: Mistrovsky boj se štítem",-1,-1,FONT_Screen,3);
+		other.aivar[AIV_ShieldTactic] = 3;
+		Npc_SetTalentSkill(other,NPC_TALENT_SHIELDD,3);
+		if(other.aivar[AIV_ShieldEquipped] == 1)
+		{
+			Mdl_RemoveOverlayMds(other,"HUMANS_1HST2SH.MDS");
+			Mdl_ApplyOverlayMds(other,"HUMANS_1HST3SH.MDS");
+			if(other.aivar[AIV_AcrobaticsEquipped] == 1)
+			{
+				Mdl_RemoveOverlayMds(other,"Humans_Acrobatic2.MDS");
+				Mdl_ApplyOverlayMds(other,"Humans_Acrobatic2.MDS");
+			};
+		};
+		PrintScreen("Naučil ses: Mistrovský boj se štítem",-1,-1,FONT_Screen,3);
 	}
 	else
 	{
 		B_Say(self,other,"$NOLEARNNOPOINTS");
 	};
 };
+
 
 
 instance DIA_Girion_DI_UndeadDragonDead(C_Info)
@@ -434,4 +457,3 @@ func void DIA_Girion_DI_PICKPOCKET_BACK()
 {
 	Info_ClearChoices(DIA_Girion_DI_PICKPOCKET);
 };
-

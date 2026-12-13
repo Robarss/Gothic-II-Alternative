@@ -119,7 +119,7 @@ func void pc_ignoth1_info()
 	{
 		Npc_RemoveInvItems(hero,ItMiSwordraw,1);
 		CreateInvItems(hero,ItMiSwordrawhot,1);
-		PrintScreen("Rozžhavil jsi ocel",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Rozžhavil jsi ocel!",-1,-1,FONT_ScreenSmall,2);
 	}
 	else
 	{
@@ -207,7 +207,7 @@ func void pc_ignoth3_info()
 			{
 				Npc_RemoveInvItems(hero,ItMiSwordraw,ilost_ocel);
 				CreateInvItems(hero,ItMiSwordrawhot,ilost_ocel);
-				napis_oceli = ConcatStrings(IntToString(ilost_ocel)," Kusu rozžhavených oceli.");
+				napis_oceli = ConcatStrings(IntToString(ilost_ocel)," kusů rozžhavené oceli.");
 				PrintScreen(napis_oceli,-1,70,FONT_ScreenSmall,2);
 			};
 		}

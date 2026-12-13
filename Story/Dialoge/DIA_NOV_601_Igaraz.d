@@ -262,7 +262,7 @@ func void DIA_Igaraz_METOO_TELL()
 {
 	AI_Output(other,self,"DIA_Igaraz_METOO_TELL_15_00");	//A už jsi něco objevil?
 	AI_Output(self,other,"DIA_Igaraz_METOO_TELL_13_01");	//Protože stejně nemáš žádnou šanci, klidně ti můžu říct tohle:
-	AI_Output(self,other,"DIA_Igaraz_METOO_TELL_13_02");	//Don't bother looking near the farms - there is nothing there that will get you anywhere.
+	AI_Output(self,other,"DIA_Igaraz_METOO_TELL_13_02");	//U farem vůbec nehledej – nic, co by ti pomohlo, tam nenajdeš.
 };
 
 func void DIA_Igaraz_METOO_HELP()
@@ -325,7 +325,7 @@ instance DIA_Igaraz_Pruefung(C_Info)
 
 func int DIA_Igaraz_Pruefung_Condition()
 {
-	if((other.guild == GIL_NOV) && (Npc_HasItems(other,ItMi_RuneBlank) < 1) && Npc_KnowsInfo(other,DIA_Igaraz_METOO))
+	if((other.guild == GIL_NOV) && (Npc_HasItems(other,itmi_fireruneblank) < 1) && Npc_KnowsInfo(other,DIA_Igaraz_METOO))
 	{
 		return TRUE;
 	};
@@ -358,7 +358,7 @@ instance DIA_Igaraz_Stein(C_Info)
 
 func int DIA_Igaraz_Stein_Condition()
 {
-	if((Npc_GetDistToWP(self,"NW_TAVERNE_TROLLAREA_66") <= 3500) && (other.guild == GIL_NOV) && (Npc_HasItems(other,ItMi_RuneBlank) >= 1))
+	if((Npc_GetDistToWP(self,"NW_TAVERNE_TROLLAREA_66") <= 3500) && (other.guild == GIL_NOV) && (Npc_HasItems(other,itmi_fireruneblank) >= 1))
 	{
 		return TRUE;
 	};

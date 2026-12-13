@@ -10,8 +10,8 @@ func void B_GiveTradeInv_Brian(var C_Npc slf)
 	if((Kapitel >= 1) && (Brian_ItemsGiven_Chapter_1 == FALSE))
 	{
 		CreateInvItems(slf,ItMi_Gold,20);
-		CreateInvItems(slf,ItMiSwordraw,2); 
-		CreateInvItems(slf,ItMw_1H_Mace_L_04,1); 
+		CreateInvItems(slf,ItMiSwordraw,2);
+		CreateInvItems(slf,ItMw_1H_Mace_L_04,1);
 		Brian_ItemsGiven_Chapter_1 = TRUE;
 	};
 	if((Kapitel >= 2) && (Brian_ItemsGiven_Chapter_2 == FALSE))

@@ -499,7 +499,16 @@ func void equip_itar_pal_m()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-55);
+		ARMOR_REGEN_HP = 5; // (čistá regenerace přes tick_tock_timer - vyžaduje trigger TICK_TOCK ve světě)
+		PalArmor_Equipped = TRUE;
+		if(PalBelt_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] += BA_Bonus01;
+			self.protection[PROT_BLUNT] += BA_Bonus01;
+			self.protection[PROT_POINT] += BA_Bonus01;
+			self.protection[PROT_MAGIC] += BA_Bonus01;
+			self.protection[PROT_FIRE] += BA_Bonus01;
+		};
 	};
 };
 
@@ -507,7 +516,16 @@ func void unequip_itar_pal_m()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEHP,55);
+		ARMOR_REGEN_HP = 0; // (čistá regenerace přes tick_tock_timer - vyžaduje trigger TICK_TOCK ve světě)
+		PalArmor_Equipped = FALSE;
+		if(PalBelt_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] -= BA_Bonus01;
+			self.protection[PROT_BLUNT] -= BA_Bonus01;
+			self.protection[PROT_POINT] -= BA_Bonus01;
+			self.protection[PROT_MAGIC] -= BA_Bonus01;
+			self.protection[PROT_FIRE] -= BA_Bonus01;
+		};
 	};
 };
 
@@ -549,7 +567,16 @@ func void equip_itar_pal_helm()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-55);
+		ARMOR_REGEN_HP = 5; // (čistá regenerace přes tick_tock_timer - vyžaduje trigger TICK_TOCK ve světě)
+		PalArmor_Equipped = TRUE;
+		if(PalBelt_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] += BA_Bonus01;
+			self.protection[PROT_BLUNT] += BA_Bonus01;
+			self.protection[PROT_POINT] += BA_Bonus01;
+			self.protection[PROT_MAGIC] += BA_Bonus01;
+			self.protection[PROT_FIRE] += BA_Bonus01;
+		};
 	};
 };
 
@@ -557,7 +584,16 @@ func void unequip_itar_pal_helm()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEHP,55);
+		ARMOR_REGEN_HP = 0; // (čistá regenerace přes tick_tock_timer - vyžaduje trigger TICK_TOCK ve světě)
+		PalArmor_Equipped = FALSE;
+		if(PalBelt_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] -= BA_Bonus01;
+			self.protection[PROT_BLUNT] -= BA_Bonus01;
+			self.protection[PROT_POINT] -= BA_Bonus01;
+			self.protection[PROT_MAGIC] -= BA_Bonus01;
+			self.protection[PROT_FIRE] -= BA_Bonus01;
+		};
 	};
 };
 
@@ -599,7 +635,16 @@ func void equip_itar_pal_h()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-57);
+		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-57); // (dvojitý bonus: engine + tick_tock_timer, na Irdorathu jen engine)
+		PalArmor_Equipped = TRUE;
+		if(PalBelt_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] += BA_Bonus01;
+			self.protection[PROT_BLUNT] += BA_Bonus01;
+			self.protection[PROT_POINT] += BA_Bonus01;
+			self.protection[PROT_MAGIC] += BA_Bonus01;
+			self.protection[PROT_FIRE] += BA_Bonus01;
+		};
 	};
 };
 
@@ -608,6 +653,15 @@ func void unequip_itar_pal_h()
 	if(Npc_IsPlayer(self))
 	{
 		Npc_ChangeAttribute(self,ATR_REGENERATEHP,57);
+		PalArmor_Equipped = FALSE;
+		if(PalBelt_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] -= BA_Bonus01;
+			self.protection[PROT_BLUNT] -= BA_Bonus01;
+			self.protection[PROT_POINT] -= BA_Bonus01;
+			self.protection[PROT_MAGIC] -= BA_Bonus01;
+			self.protection[PROT_FIRE] -= BA_Bonus01;
+		};
 	};
 };
 
@@ -649,7 +703,16 @@ func void equip_itar_pal_helm2()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-57);
+		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-57); // (dvojitý bonus: engine + tick_tock_timer, na Irdorathu jen engine)
+		PalArmor_Equipped = TRUE;
+		if(PalBelt_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] += BA_Bonus01;
+			self.protection[PROT_BLUNT] += BA_Bonus01;
+			self.protection[PROT_POINT] += BA_Bonus01;
+			self.protection[PROT_MAGIC] += BA_Bonus01;
+			self.protection[PROT_FIRE] += BA_Bonus01;
+		};
 	};
 };
 
@@ -658,6 +721,15 @@ func void unequip_itar_pal_helm2()
 	if(Npc_IsPlayer(self))
 	{
 		Npc_ChangeAttribute(self,ATR_REGENERATEHP,57);
+		PalArmor_Equipped = FALSE;
+		if(PalBelt_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] -= BA_Bonus01;
+			self.protection[PROT_BLUNT] -= BA_Bonus01;
+			self.protection[PROT_POINT] -= BA_Bonus01;
+			self.protection[PROT_MAGIC] -= BA_Bonus01;
+			self.protection[PROT_FIRE] -= BA_Bonus01;
+		};
 	};
 };
 
@@ -1249,10 +1321,7 @@ func void Equip_ITAR_NOV_L()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,-53);
-	};
-	if(Npc_IsPlayer(self))
-	{
+		ARMOR_REGEN_MANA = 7; // 1 Mana za 7 sek. (čistá regenerace přes tick_tock_timer - vyžaduje trigger TICK_TOCK ve světě)
 		NOVArmor_Equipped = TRUE;
 		if(NOV01_Equipped == TRUE)
 		{
@@ -1269,10 +1338,7 @@ func void UnEquip_ITAR_NOV_L()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,53);
-	};
-	if(Npc_IsPlayer(self))
-	{
+		ARMOR_REGEN_MANA = 0; // (čistá regenerace přes tick_tock_timer - vyžaduje trigger TICK_TOCK ve světě)
 		NOVArmor_Equipped = FALSE;
 		if(NOV01_Equipped == TRUE)
 		{
@@ -1323,10 +1389,7 @@ func void Equip_ITAR_KDF_L()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,-57);
-	};
-	if(Npc_IsPlayer(self))
-	{
+		ARMOR_REGEN_MANA = 3; // 1 Mana za 3 sek. (čistá regenerace přes tick_tock_timer - vyžaduje trigger TICK_TOCK ve světě)
 		KDFArmor_Equipped = TRUE;
 		if(KDF01_Equipped == TRUE)
 		{
@@ -1343,10 +1406,7 @@ func void UnEquip_ITAR_KDF_L()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,57);
-	};
-	if(Npc_IsPlayer(self))
-	{
+		ARMOR_REGEN_MANA = 0; // (čistá regenerace přes tick_tock_timer - vyžaduje trigger TICK_TOCK ve světě)
 		KDFArmor_Equipped = FALSE;
 		if(KDF01_Equipped == TRUE)
 		{
@@ -1358,7 +1418,6 @@ func void UnEquip_ITAR_KDF_L()
 		};
 	};
 };
-
 
 instance ItAr_KDF_H(C_Item)
 {
@@ -1397,7 +1456,7 @@ func void Equip_ITAR_KDF_H()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,-59);
+		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,-59); // (dvojitý bonus: engine + tick_tock_timer, na Irdorathu jen engine)
 	};
 	if(Npc_IsPlayer(self))
 	{
@@ -1596,11 +1655,11 @@ func void equip_itar_xardas()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,-59);
+		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,-59); // (dvojitý bonus: engine + tick_tock_timer, na Irdorathu jen engine)
 	};
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-59);
+		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-59); // (dvojitý bonus: engine + tick_tock_timer, na Irdorathu jen engine)
 	};
 };
 

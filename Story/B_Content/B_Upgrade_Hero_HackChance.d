@@ -6,6 +6,11 @@ func void B_Upgrade_Hero_HackChance(var int Wert)
 	concatText = ConcatStrings(concatText,")");
 	PrintScreen(concatText,-1,34,FONT_ScreenSmall,2);
 	Hero_HackChance = Hero_HackChance + Wert;
+	if(Hero_HackChance > 100)
+	{
+		Hero_HackChance = 100;
+	};
+	Npc_SetTalentSkill(hero, NPC_TALENT_C, Hero_HackChance / 5);
 	Snd_Play("Geldbeutel");
 };
 

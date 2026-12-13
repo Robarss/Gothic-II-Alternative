@@ -380,8 +380,8 @@ func void UnEquip_ItBE_Addon_MC()
 		self.protection[PROT_EDGE] -= BA_Bonus01;
 		self.protection[PROT_BLUNT] -= BA_Bonus01;
 		self.protection[PROT_POINT] -= BA_Bonus01;
-		self.protection[PROT_MAGIC] -= BA_Bonus02;
-		self.protection[PROT_FIRE] -= BA_Bonus02;
+		self.protection[PROT_MAGIC] -= BA_Bonus01;
+		self.protection[PROT_FIRE] -= BA_Bonus01;
 	};
 };
 
@@ -754,7 +754,6 @@ instance ITBE_PAL(C_Item)
 	inv_rotx = INVCAM_ENTF_MISC2_STANDARD;
 };
 
-
 func void equip_itbe_pal()
 {
 	self.protection[PROT_EDGE] += BELTBONUS_PROTPAL;
@@ -762,6 +761,19 @@ func void equip_itbe_pal()
 	self.protection[PROT_POINT] += BELTBONUS_PROTPAL;
 	self.protection[PROT_MAGIC] += BELTBONUS_PROTPAL;
 	self.protection[PROT_FIRE] += BELTBONUS_PROTPAL;
+
+	if(Npc_IsPlayer(self))
+	{
+		PalBelt_Equipped = TRUE;
+		if(PalArmor_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] += BA_Bonus01;
+			self.protection[PROT_BLUNT] += BA_Bonus01;
+			self.protection[PROT_POINT] += BA_Bonus01;
+			self.protection[PROT_MAGIC] += BA_Bonus01;
+			self.protection[PROT_FIRE] += BA_Bonus01;
+		};
+	};
 };
 
 func void unequip_itbe_pal()
@@ -771,6 +783,19 @@ func void unequip_itbe_pal()
 	self.protection[PROT_POINT] -= BELTBONUS_PROTPAL;
 	self.protection[PROT_MAGIC] -= BELTBONUS_PROTPAL;
 	self.protection[PROT_FIRE] -= BELTBONUS_PROTPAL;
+
+	if(Npc_IsPlayer(self))
+	{
+		PalBelt_Equipped = FALSE;
+		if(PalArmor_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] -= BA_Bonus01;
+			self.protection[PROT_BLUNT] -= BA_Bonus01;
+			self.protection[PROT_POINT] -= BA_Bonus01;
+			self.protection[PROT_MAGIC] -= BA_Bonus01;
+			self.protection[PROT_FIRE] -= BA_Bonus01;
+		};
+	};
 };
 
 
@@ -786,7 +811,7 @@ instance ITBE_AKRO(C_Item)
 	on_equip = equip_itbe_akro;
 	on_unequip = unequip_itbe_akro;
 	description = "Náramek neuvěřitelné ohebnosti";
-	text[1] = "Tento náramek my umožní se ještě líp pohybovat";
+	text[1] = "Tento náramek mi umožní se ještě líp pohybovat";
 	text[3] = "Nutná znalost Akrobacie!";
 	text[4] = NAME_Value;
 	count[4] = value;
@@ -794,20 +819,56 @@ instance ITBE_AKRO(C_Item)
 	inv_rotx = INVCAM_ENTF_MISC2_STANDARD;
 };
 
-
 func void equip_itbe_akro()
 {
 	if(Npc_GetTalentSkill(self,NPC_TALENT_ACROBAT) == TRUE)
 	{
+		self.aivar[AIV_AcrobaticsEquipped] = 1;
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
 		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
 	};
 };
 
 func void unequip_itbe_akro()
 {
-	if(Npc_IsPlayer(self))
+	self.aivar[AIV_AcrobaticsEquipped] = 0;
+	Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+
+	if(self.aivar[AIV_ShieldEquipped] == 1)
 	{
-		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		if(self.aivar[AIV_ShieldTactic] == 1)
+		{
+			Mdl_RemoveOverlayMds(self,"HUMANS_1HST1SH.MDS");
+			Mdl_ApplyOverlayMds(self,"HUMANS_1HST1SH.MDS");
+		}
+		else if(self.aivar[AIV_ShieldTactic] == 2)
+		{
+			Mdl_RemoveOverlayMds(self,"HUMANS_1HST2SH.MDS");
+			Mdl_ApplyOverlayMds(self,"HUMANS_1HST2SH.MDS");
+		}
+		else if(self.aivar[AIV_ShieldTactic] == 3)
+		{
+			Mdl_RemoveOverlayMds(self,"HUMANS_1HST3SH.MDS");
+			Mdl_ApplyOverlayMds(self,"HUMANS_1HST3SH.MDS");
+		};
+	}
+	else if(self.aivar[AIV_RapierEquipped] == 1)
+	{
+		if(self.HitChance[NPC_TALENT_1H] >= 90)
+		{
+			Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
+			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
+		}
+		else if(self.HitChance[NPC_TALENT_1H] >= 60)
+		{
+			Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
+			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
+		}
+		else if(self.HitChance[NPC_TALENT_1H] >= 30)
+		{
+			Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+		};
 	};
 };
 

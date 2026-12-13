@@ -1,4 +1,3 @@
-
 func void startup_global()
 {
 	Game_InitGerman();
@@ -7,36 +6,16 @@ func void startup_global()
 func void init_global()
 {
 	Game_InitGerman();
-	if(SHIELD_EQUIP == TRUE)
-	{
-		if(SCATTY_TEACH_PERM2 == TRUE)
-		{
-			if(SCATTY_TEACH_PERM3 == TRUE)
-			{
-				Mdl_RemoveOverlayMds(hero,"HUMANS_1HST3SH.MDS");
-				Mdl_ApplyOverlayMds(hero,"HUMANS_1HST3SH.MDS");
-			}
-			else if(SCATTY_TEACH_PERM2 == TRUE)
-			{
-				Mdl_RemoveOverlayMds(hero,"HUMANS_1HST2SH.MDS");
-				Mdl_ApplyOverlayMds(hero,"HUMANS_1HST2SH.MDS");
-			}
-			else if(SCATTY_TEACH_PERM1 == TRUE)
-			{
-				Mdl_RemoveOverlayMds(hero,"HUMANS_1HST1SH.MDS");
-				Mdl_ApplyOverlayMds(hero,"HUMANS_1HST1SH.MDS");
-			};
-		};
-	};
-	Mdl_RemoveOverlayMds(hero, "HUMANS_WALK.REMASTER.mds");
-    Mdl_RemoveOverlayMds(hero, "Humans_Militia.mds");
-    Mdl_RemoveOverlayMds(hero, "Humans_Relaxed.mds");
-    Mdl_RemoveOverlayMds(hero, "Humans_Mage.mds");
-    if((Player_IsApprentice == APP_Constantino || Player_IsApprentice == APP_Bosper || Player_IsApprentice == APP_Harad))
+
+	Mdl_RemoveOverlayMds(hero,"HUMANS_WALK.REMASTER.mds");
+	Mdl_RemoveOverlayMds(hero,"Humans_Militia.mds");
+	Mdl_RemoveOverlayMds(hero,"Humans_Relaxed.mds");
+	Mdl_RemoveOverlayMds(hero,"Humans_Mage.mds");
+	if((Player_IsApprentice == APP_Constantino) || (Player_IsApprentice == APP_Bosper) || (Player_IsApprentice == APP_Harad))
 	{
 		Mdl_ApplyOverlayMds(hero,"HUMANS_WALK.REMASTER.mds");
 	};
-	if((Npc_GetTrueGuild(hero) == GIL_MIL) || (Npc_GetTrueGuild(hero) == GIL_PAL))  
+	if((Npc_GetTrueGuild(hero) == GIL_MIL) || (Npc_GetTrueGuild(hero) == GIL_PAL))
 	{
 		Mdl_ApplyOverlayMds(hero,"Humans_Militia.mds");
 	};
@@ -52,6 +31,67 @@ func void init_global()
 	{
 		Mdl_ApplyOverlayMds(hero,"Humans_Mage.mds");
 	};
+	if(hero.aivar[AIV_ShieldEquipped] == 1)
+	{
+		if(hero.aivar[AIV_ShieldTactic] == 1)
+		{
+			Mdl_RemoveOverlayMds(hero,"HUMANS_1HST1SH.MDS");
+			Mdl_ApplyOverlayMds(hero,"HUMANS_1HST1SH.MDS");
+		}
+		else if(hero.aivar[AIV_ShieldTactic] == 2)
+		{
+			Mdl_RemoveOverlayMds(hero,"HUMANS_1HST2SH.MDS");
+			Mdl_ApplyOverlayMds(hero,"HUMANS_1HST2SH.MDS");
+		}
+		else if(hero.aivar[AIV_ShieldTactic] == 3)
+		{
+			Mdl_RemoveOverlayMds(hero,"HUMANS_1HST3SH.MDS");
+			Mdl_ApplyOverlayMds(hero,"HUMANS_1HST3SH.MDS");
+		};
+	}
+	else if(hero.aivar[AIV_RapierEquipped] == 1)
+	{
+		if(hero.HitChance[NPC_TALENT_1H] >= 90)
+		{
+			Mdl_RemoveOverlayMds(hero,"HUMANS_RAPIER_ST3.MDS");
+			Mdl_ApplyOverlayMds(hero,"HUMANS_RAPIER_ST3.MDS");
+		}
+		else if(hero.HitChance[NPC_TALENT_1H] >= 60)
+		{
+			Mdl_RemoveOverlayMds(hero,"HUMANS_RAPIER_ST2.MDS");
+			Mdl_ApplyOverlayMds(hero,"HUMANS_RAPIER_ST2.MDS");
+		}
+		else if(hero.HitChance[NPC_TALENT_1H] >= 30)
+		{
+			Mdl_RemoveOverlayMds(hero,"HUMANS_RAPIER_ST1.MDS");
+			Mdl_ApplyOverlayMds(hero,"HUMANS_RAPIER_ST1.MDS");
+		};
+	}
+	else if(hero.aivar[AIV_StaffEquipped] == 1)
+	{
+		if(hero.HitChance[NPC_TALENT_2H] >= 90)
+		{
+			Mdl_RemoveOverlayMds(hero,"HUMANS_SPST2.MDS");
+			Mdl_ApplyOverlayMds(hero,"HUMANS_SPST2.MDS");
+		}
+		else if(hero.HitChance[NPC_TALENT_2H] >= 60)
+		{
+			Mdl_RemoveOverlayMds(hero,"HUMANS_2HST3.MDS");
+			Mdl_ApplyOverlayMds(hero,"HUMANS_2HST3.MDS");
+		}
+		else if(hero.HitChance[NPC_TALENT_2H] >= 30)
+		{
+			Mdl_RemoveOverlayMds(hero,"HUMANS_SPST1.MDS");
+			Mdl_ApplyOverlayMds(hero,"HUMANS_SPST1.MDS");
+		};
+	};
+
+	if(hero.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(hero,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(hero,"Humans_Acrobatic2.MDS");
+	};
+	
 };
 
 func void STARTUP_Testlevel()
@@ -2740,13 +2780,6 @@ func void STARTUP_NewWorld_Part_Monastery_01()
 	Wld_InsertNpc(Sheep,"FP_ROAM_MONASTERY_02");
 	Wld_InsertNpc(Sheep,"FP_ROAM_MONASTERY_03");
 	Wld_InsertNpc(Scavenger,"NW_PATH_TO_MONASTER_AREA_11");
-	Wld_InsertNpc(Bloodfly,"NW_PTM_ADD_02");
-	Wld_InsertNpc(Bloodfly,"NW_PTM_ADD_02");
-	Wld_InsertNpc(Bloodfly,"NW_PTM_ADD_02");
-	Wld_InsertNpc(Bloodfly,"NW_PTM_ADD_02");
-	Wld_InsertNpc(Bloodfly,"NW_PTM_ADD_03");
-	Wld_InsertNpc(Bloodfly,"NW_PTM_ADD_03");
-	Wld_InsertNpc(Bloodfly,"NW_PTM_ADD_03");
 	Wld_InsertNpc(Scavenger,"NW_PATH_TO_MONASTER_AREA_11");
 	Wld_InsertNpc(Scavenger,"NW_PATH_TO_MONASTER_MONSTER22");
 	Wld_InsertItem(ItWr_BowStonePlate1_Addon,"FP_ROAM_NW_NW_PATH_TO_MONASTER_MONSTER22_03");
@@ -2755,7 +2788,6 @@ func void STARTUP_NewWorld_Part_Monastery_01()
 	Wld_InsertNpc(Giant_Rat,"NW_PATH_TO_MONASTER_AREA_02");
 	Wld_InsertNpc(Giant_Rat,"NW_PATH_TO_MONASTER_AREA_10");
 	Wld_InsertNpc(Giant_Rat,"NW_PATH_TO_MONASTER_AREA_10");
-	Wld_InsertNpc(Giant_Bug,"NW_PATH_TO_MONASTER_AREA_08");
 	Wld_InsertNpc(Giant_Rat,"NW_SHRINE_MONSTER");
 	Wld_InsertNpc(zaic,"NW_FOREST_CONNECT_MONSTER2");
 	Wld_InsertNpc(Scavenger,"NW_FOREST_CONNECT_MONSTER2");
@@ -3784,4 +3816,3 @@ func void INIT_AddonWorld()
 	B_InitNpcGlobals();
 	b_enter_addonworld();
 };
-

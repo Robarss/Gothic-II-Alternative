@@ -63,7 +63,7 @@ instance ITHL_HELM2(C_Item)
 
 instance ITHL_HELM3(C_Item)
 {
-	name = "Drakobicova helma";
+	name = "Drakobijcova helma";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 8;
@@ -77,7 +77,7 @@ instance ITHL_HELM3(C_Item)
 	visual_skin = 0;
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Drakobicova helma.";
+	text[0] = "Drakobijcova helma.";
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
 	text[2] = NAME_Prot_Point;
@@ -92,7 +92,7 @@ instance ITHL_HELM3(C_Item)
 
 instance ITHL_HELM4(C_Item)
 {
-	name = "Drakobicova silná helma";
+	name = "Drakobijcova silná helma";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 10;
@@ -106,7 +106,7 @@ instance ITHL_HELM4(C_Item)
 	visual_skin = 0;
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Drakobicova silná helma.";
+	text[0] = "Drakobijcova silná helma.";
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
 	text[2] = NAME_Prot_Point;
@@ -179,7 +179,7 @@ instance ITHL_HELM6(C_Item)
 
 instance ITHL_HELM7(C_Item)
 {
-	name = "paruka sonja";
+	name = "Paruka sonja";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 1;
@@ -193,7 +193,7 @@ instance ITHL_HELM7(C_Item)
 	visual_skin = 1;
 	material = MAT_METAL;
 	description = name;
-	text[0] = "paruka sonja.";
+	text[0] = "Paruka sonja.";
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
 	text[2] = NAME_Prot_Point;
@@ -266,7 +266,7 @@ instance ITHL_HELM9(C_Item)
 
 instance ITHL_HELM10(C_Item)
 {
-	name = "paruka nadja";
+	name = "Paruka nadja";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 1;
@@ -382,7 +382,7 @@ instance ITHL_HELM13(C_Item)
 
 instance ITHL_HELM14(C_Item)
 {
-	name = "Paladinská helma zavřená";
+	name = "Paladinská přilba s hledím";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 10;
@@ -396,7 +396,7 @@ instance ITHL_HELM14(C_Item)
 	visual_skin = 0;
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Paladinská helma zavřená.";
+	text[0] = "Paladinská přilba s hledím.";
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
 	text[2] = NAME_Prot_Point;
@@ -411,7 +411,7 @@ instance ITHL_HELM14(C_Item)
 
 instance ITHL_HELM15(C_Item)
 {
-	name = "Rohatá helma Válečníka";
+	name = "Rohatá helma válečníka";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 10;
@@ -425,7 +425,7 @@ instance ITHL_HELM15(C_Item)
 	visual_skin = 0;
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Rohatá helma Válečníka.";
+	text[0] = "Rohatá helma válečníka.";
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
 	text[2] = NAME_Prot_Point;
@@ -440,7 +440,7 @@ instance ITHL_HELM15(C_Item)
 
 instance ITHL_HELM16(C_Item)
 {
-	name = "Vystužená rytířská Helma";
+	name = "Vyztužená rytířská helma";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 8;
@@ -454,7 +454,7 @@ instance ITHL_HELM16(C_Item)
 	visual_skin = 0;
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Vystužená rytířská Helma.";
+	text[0] = "Vyztužená rytířská helma.";
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
 	text[2] = NAME_Prot_Point;
@@ -556,7 +556,7 @@ instance ITHL_HELM19(C_Item)
 
 instance ITHL_HELM20(C_Item)
 {
-	name = "Helma z Důlního červa";
+	name = "Helma z důlního červa";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 8;
@@ -570,7 +570,7 @@ instance ITHL_HELM20(C_Item)
 	visual_skin = 0;
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Vypadám jak Důlní červ.";
+	text[0] = "Vypadám jak důlní červ.";
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
 	text[2] = NAME_Prot_Point;
@@ -583,9 +583,9 @@ instance ITHL_HELM20(C_Item)
 	count[5] = value;
 };
 
-instance ITHL_HELMx21(C_Item)
+instance ITHL_HELMX21(C_Item)
 {
-	name = "Obřadní helma stráže";
+	name = "Obřadní přilba stráže";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 7;
@@ -612,9 +612,9 @@ instance ITHL_HELMx21(C_Item)
 	count[5] = value;
 };
 
-instance ITHL_HELMx22(C_Item)
+instance ITHL_HELMX22(C_Item)
 {
-	name = "Helma stráže";
+	name = "Přilba stráže";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 5;
@@ -641,7 +641,7 @@ instance ITHL_HELMx22(C_Item)
 	count[5] = value;
 };
 
-instance ITHL_HELMx23(C_Item)
+instance ITHL_HELMX23(C_Item)
 {
 	name = "Helma";
 	mainflag = ITEM_KAT_ARMOR;
@@ -672,7 +672,7 @@ instance ITHL_HELMx23(C_Item)
 
 instance ITHL_HELM21(C_Item)
 {
-	name = "Vznešená mágova kápě";
+	name = "Vznešená kápě mága";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 5;
@@ -686,7 +686,7 @@ instance ITHL_HELM21(C_Item)
 	visual_skin = 0;
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Vznešená mágova kápě.";
+	text[0] = "Vznešená kápě mága.";
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
 	text[2] = NAME_Prot_Point;
@@ -846,7 +846,7 @@ instance ITHL_T4(C_Item)
 
 instance ITHL_T5(C_Item)
 {
-	name = "Mistrův Toulec";
+	name = "Mistrův toulec";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 0;
@@ -860,7 +860,7 @@ instance ITHL_T5(C_Item)
 	visual_skin = 0;
 	material = MAT_METAL;
 	description = name;
-	text[0] = "Mistrův vak na šípy.";
+	text[0] = "Mistrův toulec.";
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
 	text[2] = NAME_Prot_Point;

@@ -7,7 +7,7 @@ prototype Mst_Default_Draconian(C_Npc)
 	level = 35;
 	attribute[ATR_STRENGTH] = 230;
 	attribute[ATR_DEXTERITY] = 230;
-	attribute[ATR_HITPOINTS_MAX] =660;
+	attribute[ATR_HITPOINTS_MAX] = 660;
 	attribute[ATR_HITPOINTS] = 660;
 	attribute[ATR_MANA_MAX] = 0;
 	attribute[ATR_MANA] = 0;
@@ -85,7 +85,7 @@ func void b_setvisuals_draconian2()
 instance DRACONIAN2(MST_DEFAULT_DRACONIAN2)
 {
 	b_setvisuals_draconian2();
-	EquipItem(self,ItMw_2H_OrcSword_01);
+	EquipItem(self,ItMw_2H_OrcSword_Ice_01);
 	start_aistate = ZS_MM_AllScheduler;
 	aivar[AIV_MM_RestStart] = OnlyRoutine;
 };

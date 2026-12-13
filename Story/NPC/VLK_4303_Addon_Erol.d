@@ -34,7 +34,10 @@ func void Rtn_Start_4303()
 
 func void Rtn_Home_4303()
 {
-	TA_Sit_Chair(8,0,22,0,"NW_BIGFARM_HUT_IN_01");
+	Ta_angeln(8,0,17,0,"NW_BIGFARM_HUT_004NEW");
+	TA_Sit_Chair(17,0,22,0,"NW_BIGFARM_HUT_IN_01");
 	TA_Sleep(22,0,8,0,"NW_BIGFARM_HUTINSIDE_BED");
 };
+
+
 

@@ -142,7 +142,7 @@ func void Use_Manarezept_04()
 };
 
 
-instance ITWr_New_Ancient(C_Item)
+instance ITWR_NEW_ANCIENT(C_Item)
 {
 	name = "Prastarý recept";
 	mainflag = ITEM_KAT_DOCS;
@@ -150,7 +150,7 @@ instance ITWr_New_Ancient(C_Item)
 	value = 1500;
 	visual = "ItMi_StonePlate_PowerUp_01.3DS";
 	material = MAT_LEATHER;
-	on_state[0] = Use_New_Ancient_01;
+	on_state[0] = use_new_ancient_01;
 	scemeName = "MAP";
 	description = "Mocný prastarý lektvar";
 	text[2] = "Pokud chci porozumět receptu, musím umět stáry jazyk";
@@ -160,14 +160,14 @@ instance ITWr_New_Ancient(C_Item)
 };
 
 
-func void Use_New_Ancient_01()
+func void use_new_ancient_01()
 {
 	var int nDocID;
 	if(Npc_IsPlayer(self) && (PLAYER_TALENT_FOREIGNLANGUAGE[LANGUAGE_3] == TRUE))
 	{
 		if((PLAYER_TALENT_ALCHEMY[POTION_Health_03] == TRUE) && (PLAYER_TALENT_FOREIGNLANGUAGE[LANGUAGE_3] == TRUE))
 		{
-			Knows_AncientLIXIER = TRUE;
+			KNOWS_ANCIENTLIXIER = TRUE;
 			Snd_Play("LevelUP");
 			B_LogEntry(TOPIC_TalentAlchemy,"PRASTARÝ LEKTVAR: 3x srdce bažineho golema a 15x hlava kudlanky.");
 		};
@@ -192,6 +192,7 @@ func void Use_New_Ancient_01()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_Show(nDocID);
 };
+
 
 instance ITWR_WINER(C_Item)
 {
@@ -218,7 +219,7 @@ func void use_winerrezept()
 	{
 		if(PLAYER_TALENT_ALCHEMY[POTION_Mana_03] == TRUE)
 		{
-			Knows_VINELIXIER = TRUE;
+			KNOWS_VINELIXIER = TRUE;
 			Snd_Play("LevelUP");
 			B_LogEntry(TOPIC_TalentAlchemy,"Na výrobu Vína poznání je potřeba 5x Hrozen a 1 Ohnivý kořen.");
 		};
@@ -716,7 +717,7 @@ func void use_bow1()
 		{
 			KNOWS_BOW1 = TRUE;
 			Snd_Play("LevelUP");
-			B_LogEntry(TOPIC_BOWHUNT,"Měsíc - 1x Dřevo na výrobu, 1x Tětiva, 2x priskyřice");
+			B_LogEntry(TOPIC_BOWHUNT,"Měsíc – 1x Dřevo na výrobu, 1x Tětiva, 2x Pryskyřice");
 		};
 	};
 	nDocID = Doc_Create();
@@ -729,9 +730,9 @@ func void use_bow1()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Výroba luku Měsíc:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Material: 1x Dřevo na výrobu, 1x Tětiva, 2x priskyřice");
-	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme material a postupujem podle nákresu. ");
-	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jde vyrobyt na truhlařské dílně");
+	Doc_PrintLines(nDocID,0,"Materiál: 1x dřevo na výrobu, 1x tětiva, 2x pryskyřice");
+	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme materiál a postupujeme podle nákresu.");
+	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jdou vyrobit v truhlářské dílně.");
 	Doc_PrintLines(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Je nutné se naučit ZÁKLADNÍ výrobu loveckých zbraní. ");
 	Doc_PrintLine(nDocID,0,"");
@@ -781,9 +782,9 @@ func void use_bow2()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Výroba luku Vítr:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Material: 1x Dřevo na výrobu, 1x Tětiva, 2x zuby");
-	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme material a postupujem podle nákresu. ");
-	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jde vyrobyt na truhlařské dílně");
+	Doc_PrintLines(nDocID,0,"Materiál: 1x Dřevo na výrobu, 1x Tětiva, 2x Zuby");
+	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme materiál a postupujeme podle nákresu.");
+	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jdou vyrobit v truhlářské dílně.");
 	Doc_PrintLines(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Je nutné se naučit ZÁKLADNÍ výrobu loveckých zbraní. ");
 	Doc_PrintLine(nDocID,0,"");
@@ -820,7 +821,7 @@ func void use_bow3()
 		{
 			KNOWS_BOW3 = TRUE;
 			Snd_Play("LevelUP");
-			B_LogEntry(TOPIC_BOWHUNT,"Ultimatum - 2x Dřevo na výrobu, 2x Tětiva, 3x Perla.");
+			B_LogEntry(TOPIC_BOWHUNT,"Ultimátum – 2x Dřevo na výrobu, 2x Tětiva, 3x Perla.");
 		};
 	};
 	nDocID = Doc_Create();
@@ -833,9 +834,9 @@ func void use_bow3()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Výroba luku Ultimátum:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Material: 2x Dřevo na výrobu, 2x Tětiva, 3x Perla");
-	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme material a postupujem podle nákresu. ");
-	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jde vyrobyt na truhlařské dílně");
+	Doc_PrintLines(nDocID,0,"Materiál: 2x Dřevo na výrobu, 2x Tětiva, 3x Perla");
+	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme materiál a postupujeme podle nákresu.");
+	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jdou vyrobit v truhlářské dílně.");
 	Doc_PrintLines(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Je nutné se naučit POKROČILOU výrobu loveckých zbraní. ");
 	Doc_PrintLine(nDocID,0,"");
@@ -885,9 +886,9 @@ func void use_bow4()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Výroba luku Úsvit:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Material: 2x Dřevo na výrobu, 2x Tětiva, 1x Černá perla");
-	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme material a postupujem podle nákresu. ");
-	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jde vyrobyt na truhlařské dílně");
+	Doc_PrintLines(nDocID,0,"Materiál: 2x Dřevo na výrobu, 2x Tětiva, 1x Černá perla");
+	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme materiál a postupujeme podle nákresu.");
+	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jdou vyrobit v truhlářské dílně.");
 	Doc_PrintLines(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Je nutné se naučit POKROČILOU výrobu loveckých zbraní. ");
 	Doc_PrintLine(nDocID,0,"");
@@ -937,9 +938,9 @@ func void use_bow5()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Výroba luku Tichá smrt:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Material: 3x Dřevo na výrobu, 3x Tětiva, 1x Smaragd");
-	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme material a postupujem podle nákresu. ");
-	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jde vyrobyt na truhlařské dílně");
+	Doc_PrintLines(nDocID,0,"Materiál: 3x Dřevo na výrobu, 3x Tětiva, 1x Smaragd");
+	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme materiál a postupujeme podle nákresu.");
+	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jdou vyrobit v truhlářské dílně.");
 	Doc_PrintLines(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Je nutné se naučit MISTROVSKOU výrobu loveckých zbraní. ");
 	Doc_PrintLine(nDocID,0,"");
@@ -989,9 +990,9 @@ func void use_bow6()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Výroba luku Soumrak:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Material: 3x Dřevo na výrobu, 3x Tětiva, 1x Rubín");
-	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme material a postupujem podle nákresu. ");
-	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jde vyrobyt na truhlařské dílně");
+	Doc_PrintLines(nDocID,0,"Materiál: 3x Dřevo na výrobu, 3x Tětiva, 1x Rubín");
+	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme materiál a postupujeme podle nákresu.");
+	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jdou vyrobit v truhlářské dílně.");
 	Doc_PrintLines(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Je nutné se naučit MISTROVSKOU výrobu loveckých zbraní. ");
 	Doc_PrintLine(nDocID,0,"");
@@ -1041,11 +1042,11 @@ func void use_crossbow1()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Výroba kuše Ochrana:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Material: 1x Dřevo na výrobu, 1x Tětiva, 2x Drápy");
-	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme material a postupujem podle nákresu. ");
-	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jde vyrobyt na truhlařské dílně");
+	Doc_PrintLines(nDocID,0,"Materiál: 1x Dřevo na výrobu, 1x Tětiva, 2x Drápy");
+	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme materiál a postupujeme podle nákresu.");
+	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jdou vyrobit v truhlářské dílně.");
 	Doc_PrintLines(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Je nutné se naučit ZÁKLADNÍ výrobu loveckých zbraní. ");
+	Doc_PrintLines(nDocID,0,"Je nutné se naučit ZÁKLADNÍ výrobu loveckých zbraní.");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLine(nDocID,0,"");
@@ -1093,9 +1094,9 @@ func void use_crossbow2()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Výroba kuše Záblesk:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Material: 2x Dřevo na výrobu, 2x Tětiva, 2x Černá perla");
-	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme material a postupujem podle nákresu. ");
-	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jde vyrobyt na truhlařské dílně");
+	Doc_PrintLines(nDocID,0,"Materiál: 2x Dřevo na výrobu, 2x Tětiva, 2x Černá perla");
+	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme materiál a postupujeme podle nákresu.");
+	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jdou vyrobit v truhlářské dílně.");
 	Doc_PrintLines(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Je nutné se naučit POKROČILOU výrobu loveckých zbraní. ");
 	Doc_PrintLine(nDocID,0,"");
@@ -1145,9 +1146,9 @@ func void use_crossbow3()
 	Doc_PrintLine(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Výroba kuše Ničitel:");
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"Material: 3x Dřevo na výrobu, 3x Tětiva, 2x Diamant");
-	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme material a postupujem podle nákresu. ");
-	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jde vyrobyt na truhlařské dílně");
+	Doc_PrintLines(nDocID,0,"Materiál: 3x Dřevo na výrobu, 3x Tětiva, 2x Diamant");
+	Doc_PrintLines(nDocID,0,"Na výrobně střelných zbraní použijeme materiál a postupujeme podle nákresu.");
+	Doc_PrintLines(nDocID,0,"Tětiva a dřevo na výrobu jdou vyrobit v truhlářské dílně.");
 	Doc_PrintLines(nDocID,0,"");
 	Doc_PrintLines(nDocID,0,"Je nutné se naučit MISTROVSKOU výrobu loveckých zbraní. ");
 	Doc_PrintLine(nDocID,0,"");

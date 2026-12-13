@@ -164,7 +164,7 @@ instance OrcElite_DIOberst3_Rest(Mst_Default_OrcElite)
 	aivar[AIV_MM_RestStart] = OnlyRoutine;
 };
 
-instance OrkElite_AntiPaladinOrkOberst_NEW(Mst_Default_OrcElite)
+instance ORKELITE_ANTIPALADINORKOBERST_NEW(Mst_Default_OrcElite)
 {
 	name[0] = "Skřetí elitní velitel";
 	attribute[ATR_STRENGTH] = 200;

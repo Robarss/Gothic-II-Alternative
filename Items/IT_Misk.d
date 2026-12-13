@@ -17,7 +17,7 @@ const int Value_Joint = 30;
 const int Value_Alarmhorn = 200;
 const int Value_Lute = 10;
 const int Value_Gold = 1;
-const int Value_RuneBlank = 100; 
+const int Value_RuneBlank = 100;
 const int Value_Sulfur = 20;
 const int Value_Quartz = 20;
 const int Value_Pitch = 10;
@@ -228,13 +228,13 @@ instance ItMi_RuneBlank(C_Item)
 	count[5] = value;
 };
 
-instance ItMi_FireRuneBlank(C_Item)
+instance ITMI_FIRERUNEBLANK(C_Item)
 {
 	name = "Runa zkoušky ohně";
 	mainflag = ITEM_KAT_NONE;
 	flags = ITEM_MULTI;
 	value = Value_RuneBlank;
-	visual = "ItMi_RuneBlank.3DS";
+	visual = "ItMi_FIRERUNEBLANK.3DS";
 	material = MAT_STONE;
 	description = name;
 	text[5] = "Tuhle runu jsem získal na znamení že jsem splnil zkoušku ohně.";

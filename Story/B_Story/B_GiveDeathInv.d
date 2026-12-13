@@ -6,10 +6,10 @@ func void B_GiveDeathInv(var C_Npc slf)
 		return;
 	};
 	if(slf.aivar[AIV_MM_REAL_ID] == ID_WOODGOLEM)
-    {
-	    CreateInvItems(slf,ItPl_Perm_Herb,1);
-	    CreateInvItems(slf,ItPl_Dex_Herb_01,1);
-    };	
+	{
+		CreateInvItems(slf,ItPl_Perm_Herb,1);
+		CreateInvItems(slf,ItPl_Dex_Herb_01,1);
+	};
 	if(PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Teeth] == TRUE)
 	{
 		if(slf.aivar[AIV_MM_REAL_ID] == ID_WOLF)
@@ -56,11 +56,11 @@ func void B_GiveDeathInv(var C_Npc slf)
 		{
 			CreateInvItems(slf,ItAt_TrollTooth,4);
 		};
-		if(slf.aivar[AIV_MM_REAL_ID] == ID_Gargoyle) 
+		if(slf.aivar[AIV_MM_REAL_ID] == ID_Gargoyle)
 		{
 			CreateInvItems(slf,ItAt_TrollTooth,2);
 		};
-		if(slf.aivar[AIV_MM_REAL_ID] == ID_Alligator) 
+		if(slf.aivar[AIV_MM_REAL_ID] == ID_Alligator)
 		{
 			CreateInvItems(slf,ItAt_TrollTooth,2);
 		};
@@ -103,7 +103,7 @@ func void B_GiveDeathInv(var C_Npc slf)
 		{
 			CreateInvItems(slf,ItAt_Claw,4);
 		};
-		if(slf.aivar[AIV_MM_REAL_ID] == ID_Alligator) 
+		if(slf.aivar[AIV_MM_REAL_ID] == ID_Alligator)
 		{
 			CreateInvItems(slf,ItAt_Claw,4);
 		};
@@ -116,7 +116,7 @@ func void B_GiveDeathInv(var C_Npc slf)
 		};
 		if(slf.aivar[AIV_MM_REAL_ID] == ID_RABBIT)
 		{
-			CreateInvItems(slf,ItAt_RabbitFur,1);
+			CreateInvItems(slf,itat_rabbitfur,1);
 		};
 		if(slf.aivar[AIV_MM_REAL_ID] == ID_WOLF)
 		{
@@ -177,12 +177,12 @@ func void B_GiveDeathInv(var C_Npc slf)
 		{
 			CreateInvItems(slf,ItAt_SharkSkin,1);
 		};
-		if(slf.aivar[AIV_MM_REAL_ID] == ID_Alligator) 
+		if(slf.aivar[AIV_MM_REAL_ID] == ID_Alligator)
 		{
 			CreateInvItems(slf,ItAt_SharkSkin,1);
 		};
 	};
-	if(PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Heart] == TRUE) 
+	if(PLAYER_TALENT_TAKEANIMALTROPHY[TROPHY_Heart] == TRUE)
 	{
 		if(slf.aivar[AIV_MM_REAL_ID] == ID_STONEGOLEM)
 		{
@@ -196,9 +196,9 @@ func void B_GiveDeathInv(var C_Npc slf)
 		{
 			CreateInvItems(slf,ItAt_IceGolemHeart,1);
 		};
-		if(slf.aivar[AIV_MM_REAL_ID] == ID_SWAMPGOLEM)
+		if(slf.aivar[AIV_MM_REAL_ID] == ID_Swampgolem)
 		{
-			CreateInvItems(slf,ItAt_SwampGolemHeart,1);
+			CreateInvItems(slf,itat_swampgolemheart,1);
 		};
 		if(slf.aivar[AIV_MM_REAL_ID] == ID_DEMON)
 		{

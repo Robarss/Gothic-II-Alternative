@@ -45,10 +45,10 @@ func void ZS_MagicFlee()
 
 func int ZS_MagicFlee_Loop()
 {
-	if (self.aivar[AIV_MM_REAL_ID] == ID_RAVEN)
-    {
-        return LOOP_END;
-    };
+	if(self.aivar[AIV_MM_REAL_ID] == ID_RAVEN)
+	{
+		return LOOP_END;
+	};
 	if(Npc_GetStateTime(self) > SPL_TIME_Fear)
 	{
 		Npc_ClearAIQueue(self);

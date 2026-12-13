@@ -36,10 +36,10 @@ func int ZS_MagicFreeze()
 
 func int ZS_MagicFreeze_Loop()
 {
-	if ((self.aivar[AIV_MM_REAL_ID] == ID_RAVEN) || (self.guild == GIL_DMT))
-    {
-        return LOOP_END;
-    };	
+	if((self.aivar[AIV_MM_REAL_ID] == ID_RAVEN) || (self.guild == GIL_DMT))
+	{
+		return LOOP_END;
+	};
 	if(Npc_GetStateTime(self) > SPL_TIME_FREEZE)
 	{
 		B_StopMagicFreeze();

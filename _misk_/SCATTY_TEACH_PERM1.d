@@ -2,11 +2,11 @@
 var int scatty_teach_perm1;
 var int scatty_teach_perm2;
 var int scatty_teach_perm3;
-var int teach_2x2_01; 
+var int teach_2x2_01;
 var int shield_equip;
-var int DIA_Bronko_FLEISSIG_FIX; 
-var int Knows_AncientLIXIER;  
-var int Knows_VINELIXIER; 
+var int dia_bronko_fleissig_fix;
+var int knows_ancientlixier;
+var int knows_vinelixier;
 const int T_MEGA = 300;
 const int T_MAX = 200;
 const int T_HIGH = 120;

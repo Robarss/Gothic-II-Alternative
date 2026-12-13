@@ -838,7 +838,7 @@ instance DIA_CASSIA_AKROBATI(C_Info)
 	condition = dia_cassia_akrobati_condition;
 	information = dia_cassia_akrobati_info;
 	permanent = TRUE;
-	description = "Ukaž mi, jak se lépe pohybovat (Akrobace). (10 LP, 500 zlatých, 60 obratonsti)";
+	description = "Ukaž mi, jak se lépe pohybovat (Akrobacie). (10 VB, 500 zlatých, 60 obratnosti)";
 };
 
 
@@ -852,19 +852,19 @@ func int dia_cassia_akrobati_condition()
 
 func void dia_cassia_akrobati_info()
 {
-	AI_Output(other,self,"DIA_Cassia_Akrobati_15_00");	//Ukaž mi, jak se lepe pohybovat.
-	if((Npc_HasItems(other,ItMi_Gold) > 500) && (other.attribute[ATR_DEXTERITY] > 59) && (hero.lp >= 10))
+	AI_Output(other,self,"DIA_Cassia_Akrobati_15_00");	//Ukaž mi, jak se lépe pohybovat.
+	if((Npc_HasItems(other,ItMi_Gold) >= 500) && (other.attribute[ATR_DEXTERITY] >= 60) && (hero.lp >= 10))
 	{
 		Npc_RemoveInvItems(hero,ItMi_Gold,500);
 		B_TeachThiefTalent(self,other,NPC_TALENT_ACROBAT);
 		AI_Output(self,other,"DIA_Cassia_Akrobati_12_01");	//Brzy získáš kontrolu nad svým tělem a budeš schopen skákat mnohem dál.
-		AI_Output(self,other,"DIA_Cassia_Akrobati_12_02");	//Naučil ses, jak se stočit a jak nejlépe při pádu dopadnout na zem. Ale nezapomeň - nejsi nesmrtelný!.
-		AI_Output(self,other,"DIA_Cassia_Akrobati_12_04");	//Akrobacie může být také velmi užitečná v boji. Můžeš velmi rychle měnit vzdálenost mezi tebou a tvým nepřítelem. Hodně štěstí!.
+		AI_Output(self,other,"DIA_Cassia_Akrobati_12_02");	//Naučil ses, jak se stočit a jak nejlépe při pádu dopadnout na zem. Ale nezapomeň – nejsi nesmrtelný!
+		AI_Output(self,other,"DIA_Cassia_Akrobati_12_04");	//Akrobacie může být také velmi užitečná v boji. Můžeš velmi rychle měnit vzdálenost mezi sebou a svým nepřítelem. Hodně štěstí!
 		PrintScreen("",-1,-1,"FONT_OLD_20_WHITE.TGA",1);
 	}
 	else
 	{
-		PrintScreen("Přijd až budeš připraven!",-1,-1,"FONT_OLD_20_WHITE.TGA",1);
+		PrintScreen("Přijď, až budeš připraven!",-1,-1,"FONT_OLD_20_WHITE.TGA",1);
 		B_Say(self,other,"$NOLEARNNOPOINTS");
 	};
 };

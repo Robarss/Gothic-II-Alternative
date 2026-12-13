@@ -138,7 +138,7 @@ func void Use_Map_NewWorld_Ornaments()
 	Doc_SetPages(Document,1);
 	Doc_SetPage(Document,0,"Map_NewWorld_Ornaments.tga",TRUE);
 	Doc_SetLevel(Document,"NewWorld\NewWorld.zen");
-	Doc_SetLevelCoords(Document,-28000,50500,95500,-42500);
+	Doc_SetLevelCoords(Document,-28000,50000,120000,-75000);
 	Doc_Show(Document);
 };
 
@@ -173,7 +173,7 @@ func void Use_Map_NewWorld_Dexter()
 	Doc_SetPages(Document,1);
 	Doc_SetPage(Document,0,"Map_NewWorld_Dexter.tga",TRUE);
 	Doc_SetLevel(Document,"NewWorld\NewWorld.zen");
-	Doc_SetLevelCoords(Document,-28000,50500,95500,-42500);
+	Doc_SetLevelCoords(Document,-28000,50000,120000,-75000);
 	Doc_Show(Document);
 };
 
@@ -689,7 +689,7 @@ instance ItRi_Addon_MorgansRing_Mission(C_Item)
 	description = name;
 	text[1] = "Prsten je zdoben velkým množstvím run.";
 	text[2] = NAME_ADDON_BONUS_1H;
-	count[2] = 10;
+	count[2] = 5;
 	text[5] = NAME_Value;
 	count[5] = value;
 	inv_zbias = INVCAM_ENTF_RING_STANDARD;
@@ -701,21 +701,11 @@ instance ItRi_Addon_MorgansRing_Mission(C_Item)
 func void Equip_MorgansRing()
 {
 	B_AddFightSkill(self,NPC_TALENT_1H,5);
-	if((SHIELD_EQUIP == TRUE) && (SCATTY_TEACH_PERM2 == FALSE))
-	{
-		Mdl_RemoveOverlayMds(hero,"HUMANS_1HST1SH.MDS");
-		Mdl_ApplyOverlayMds(hero,"HUMANS_1HST1SH.MDS");
-	};
 };
 
 func void UnEquip_MorgansRing()
 {
 	B_AddFightSkill(self,NPC_TALENT_1H,-5);
-	if((SHIELD_EQUIP == TRUE) && (SCATTY_TEACH_PERM2 == FALSE))
-	{
-		Mdl_RemoveOverlayMds(hero,"HUMANS_1HST1SH.MDS");
-		Mdl_ApplyOverlayMds(hero,"HUMANS_1HST1SH.MDS");
-	};
 };
 
 
@@ -1343,4 +1333,3 @@ instance itmi_erolskelch(C_Item)
 	text[5] = NAME_Value;
 	count[5] = value;
 };
-

@@ -672,7 +672,7 @@ func void Use_ShatteredGolem_Mis()
 	Doc_SetPages(Document,1);
 	Doc_SetPage(Document,0,"Map_NewWorld_ShatteredGolem.tga",TRUE);
 	Doc_SetLevel(Document,"NewWorld\NewWorld.zen");
-	Doc_SetLevelCoords(Document,-28000,50000,120000,-75000); //Originál: Doc_SetLevelCoords(Document,-28000,50500,95500,-42500);
+	Doc_SetLevelCoords(Document,-28000,50000,120000,-75000);
 	Doc_Show(Document);
 };
 
@@ -937,7 +937,7 @@ func void Use_Map_NewWorld_Shrine_MIS()
 	Doc_SetPages(Document,1);
 	Doc_SetPage(Document,0,"Map_NewWorld_Shrine.tga",TRUE);
 	Doc_SetLevel(Document,"NewWorld\NewWorld.zen");
-	Doc_SetLevelCoords(Document,-28000,50000,120000,-75000); //Originál: Doc_SetLevelCoords(Document,-28000,50500,95500,-42500);
+	Doc_SetLevelCoords(Document,-28000,50000,120000,-75000);
 	Doc_Show(Document);
 };
 

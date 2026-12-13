@@ -38,10 +38,10 @@ func int ZS_Whirlwind()
 
 func int ZS_Whirlwind_Loop()
 {
-	if ((self.aivar[AIV_MM_REAL_ID] == ID_RAVEN) || (self.guild == GIL_DMT))
-    {
-        return LOOP_END;
-    };
+	if((self.aivar[AIV_MM_REAL_ID] == ID_RAVEN) || (self.guild == GIL_DMT))
+	{
+		return LOOP_END;
+	};
 	if(Npc_GetStateTime(self) > SPL_TIME_WHIRLWIND)
 	{
 		B_StopWhirlwind();

@@ -203,7 +203,9 @@ instance DIA_Agon_GolemDead(C_Info)
 
 func int DIA_Agon_GolemDead_Condition()
 {
-	if((MIS_SCHNITZELJAGD == LOG_Running) && Npc_IsDead(Magic_Golem))
+	if ((MIS_SCHNITZELJAGD == LOG_Running) 
+	&& (Npc_IsDead(Magic_Golem))
+	&& (Npc_KnowsInfo(other, DIA_Agon_GolemLives) == FALSE))
 	{
 		return TRUE;
 	};

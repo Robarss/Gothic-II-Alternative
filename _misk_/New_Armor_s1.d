@@ -80,7 +80,7 @@ instance ITAR_HUNARM(C_Item)
 	protection[PROT_MAGIC] = 15;
 	value = 800;
 	wear = WEAR_TORSO;
-	visual = "ItAr_Leather_L.3ds";
+	visual = "ItAr_Bdt_H.3ds";
 	visual_change = "FER_M_BLACK_ARMOR_01.ASC";
 	visual_skin = 0;
 	material = MAT_LEATHER;
@@ -138,7 +138,7 @@ instance ITAR_HUNTROLL(C_Item)
 	protection[PROT_MAGIC] = 20;
 	value = 1500;
 	wear = WEAR_TORSO;
-	visual = "ItAr_Leather_L.3ds";
+	visual = "ItAr_Djg_Crawler.3ds";
 	visual_change = "FER_BLACKTROLL_ARMOR_H01.ASC";
 	visual_skin = 0;
 	material = MAT_LEATHER;
@@ -157,7 +157,7 @@ instance ITAR_HUNTROLL(C_Item)
 
 instance ITAR_SLD_H01(C_Item)
 {
-	name = "Těžká  žoldnéřská zbroj";
+	name = "Těžká žoldnéřská zbroj";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 85;
@@ -222,7 +222,7 @@ func void unequip_itar_sld_h01()
 
 instance ITAR_GERALT_ADDON(C_Item)
 {
-	name = "Vystužená tunika";
+	name = "Vyztužená tunika";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 25;
@@ -256,8 +256,8 @@ func void equip_itar_geralt_addon()
 {
 	if(Npc_IsPlayer(self))
 	{
-		SLDArmor_Equipped = TRUE;
-		if(SLD01_Equipped == TRUE)
+		LeatherArmor_Equipped = TRUE;
+		if(Leather01_Equipped == TRUE)
 		{
 			self.protection[PROT_EDGE] += BA_Bonus01;
 			self.protection[PROT_BLUNT] += BA_Bonus01;
@@ -272,8 +272,8 @@ func void unequip_itar_geralt_addon()
 {
 	if(Npc_IsPlayer(self))
 	{
-		SLDArmor_Equipped = FALSE;
-		if(SLD01_Equipped == TRUE)
+		LeatherArmor_Equipped = FALSE;
+		if(Leather01_Equipped == TRUE)
 		{
 			self.protection[PROT_EDGE] -= BA_Bonus01;
 			self.protection[PROT_BLUNT] -= BA_Bonus01;
@@ -381,13 +381,12 @@ instance ITAR_W2_VES(C_Item)
 	count[5] = value;
 };
 
-
 func void equip_itar_w2_ves()
 {
 	if(Npc_IsPlayer(self))
 	{
-		SLDArmor_Equipped = TRUE;
-		if(SLD01_Equipped == TRUE)
+		LeatherArmor_Equipped = TRUE;
+		if(Leather01_Equipped == TRUE)
 		{
 			self.protection[PROT_EDGE] += BA_Bonus01;
 			self.protection[PROT_BLUNT] += BA_Bonus01;
@@ -402,8 +401,8 @@ func void unequip_itar_w2_ves()
 {
 	if(Npc_IsPlayer(self))
 	{
-		SLDArmor_Equipped = FALSE;
-		if(SLD01_Equipped == TRUE)
+		LeatherArmor_Equipped = FALSE;
+		if(Leather01_Equipped == TRUE)
 		{
 			self.protection[PROT_EDGE] -= BA_Bonus01;
 			self.protection[PROT_BLUNT] -= BA_Bonus01;
@@ -427,12 +426,12 @@ instance ITAR_HUNTER_LIGHT(C_Item)
 	protection[PROT_MAGIC] = 15;
 	value = VALUE_ITAR_Leather_L;
 	wear = WEAR_TORSO;
-	visual = "ItAr_Leather_L.3ds";
+	visual = "ItAr_Bdt_M.3ds";
 	visual_change = "Armor_TROLL_ADDON.asc";
 	visual_skin = 0;
 	material = MAT_LEATHER;
-	on_equip = equip_itar_w2_ves;
-	on_unequip = unequip_itar_w2_ves;
+	on_equip = equip_itar_hunter_light;
+	on_unequip = unequip_itar_hunter_light;
 	description = name;
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
@@ -451,8 +450,8 @@ func void equip_itar_hunter_light()
 {
 	if(Npc_IsPlayer(self))
 	{
-		SLDArmor_Equipped = TRUE;
-		if(SLD01_Equipped == TRUE)
+		LeatherArmor_Equipped = TRUE;
+		if(Leather01_Equipped == TRUE)
 		{
 			self.protection[PROT_EDGE] += BA_Bonus01;
 			self.protection[PROT_BLUNT] += BA_Bonus01;
@@ -467,8 +466,8 @@ func void unequip_itar_hunter_light()
 {
 	if(Npc_IsPlayer(self))
 	{
-		SLDArmor_Equipped = FALSE;
-		if(SLD01_Equipped == TRUE)
+		LeatherArmor_Equipped = FALSE;
+		if(Leather01_Equipped == TRUE)
 		{
 			self.protection[PROT_EDGE] -= BA_Bonus01;
 			self.protection[PROT_BLUNT] -= BA_Bonus01;
@@ -482,7 +481,7 @@ func void unequip_itar_hunter_light()
 
 instance ITAR_NADJA_ADDON(C_Item)
 {
-	name = "Corset";
+	name = "Korzet";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 10;
@@ -496,8 +495,6 @@ instance ITAR_NADJA_ADDON(C_Item)
 	visual_change = "HUM_BODY_NADJA.asc";
 	visual_skin = 0;
 	material = MAT_LEATHER;
-	on_equip = equip_itar_w2_ves;
-	on_unequip = unequip_itar_w2_ves;
 	description = name;
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
@@ -509,39 +506,6 @@ instance ITAR_NADJA_ADDON(C_Item)
 	count[4] = protection[PROT_MAGIC];
 	text[5] = NAME_Value;
 	count[5] = value;
-};
-
-
-func void equip_itar_nadja_addon()
-{
-	if(Npc_IsPlayer(self))
-	{
-		SLDArmor_Equipped = TRUE;
-		if(SLD01_Equipped == TRUE)
-		{
-			self.protection[PROT_EDGE] += BA_Bonus01;
-			self.protection[PROT_BLUNT] += BA_Bonus01;
-			self.protection[PROT_POINT] += BA_Bonus01;
-			self.protection[PROT_MAGIC] += BA_Bonus01;
-			self.protection[PROT_FIRE] += BA_Bonus01;
-		};
-	};
-};
-
-func void unequip_itar_nadja_addon()
-{
-	if(Npc_IsPlayer(self))
-	{
-		SLDArmor_Equipped = FALSE;
-		if(SLD01_Equipped == TRUE)
-		{
-			self.protection[PROT_EDGE] -= BA_Bonus01;
-			self.protection[PROT_BLUNT] -= BA_Bonus01;
-			self.protection[PROT_POINT] -= BA_Bonus01;
-			self.protection[PROT_MAGIC] -= BA_Bonus01;
-			self.protection[PROT_FIRE] -= BA_Bonus01;
-		};
-	};
 };
 
 
@@ -581,8 +545,8 @@ func void equip_itar_noble_thief()
 {
 	if(Npc_IsPlayer(self))
 	{
-		SLDArmor_Equipped = TRUE;
-		if(SLD01_Equipped == TRUE)
+		LeatherArmor_Equipped = TRUE;
+		if(Leather01_Equipped == TRUE)
 		{
 			self.protection[PROT_EDGE] += BA_Bonus01;
 			self.protection[PROT_BLUNT] += BA_Bonus01;
@@ -597,8 +561,8 @@ func void unequip_itar_noble_thief()
 {
 	if(Npc_IsPlayer(self))
 	{
-		SLDArmor_Equipped = FALSE;
-		if(SLD01_Equipped == TRUE)
+		LeatherArmor_Equipped = FALSE;
+		if(Leather01_Equipped == TRUE)
 		{
 			self.protection[PROT_EDGE] -= BA_Bonus01;
 			self.protection[PROT_BLUNT] -= BA_Bonus01;
@@ -622,7 +586,7 @@ instance ITAR_PALS_ARMOR(C_Item)
 	protection[PROT_MAGIC] = 30;
 	value = value_itar_pals_armor;
 	wear = WEAR_TORSO;
-	visual = "ItAr_Leather_L.3ds";
+	visual = "ItAr_MIL_M.3DS";
 	visual_change = "HUM_PALS_ARMOR.asc";
 	visual_skin = 0;
 	material = MAT_LEATHER;
@@ -646,8 +610,8 @@ func void equip_itar_pals_armor()
 {
 	if(Npc_IsPlayer(self))
 	{
-		SLDArmor_Equipped = TRUE;
-		if(SLD01_Equipped == TRUE)
+		PalArmor_Equipped = TRUE;
+		if(PalBelt_Equipped == TRUE)
 		{
 			self.protection[PROT_EDGE] += BA_Bonus01;
 			self.protection[PROT_BLUNT] += BA_Bonus01;
@@ -662,8 +626,8 @@ func void unequip_itar_pals_armor()
 {
 	if(Npc_IsPlayer(self))
 	{
-		SLDArmor_Equipped = FALSE;
-		if(SLD01_Equipped == TRUE)
+		PalArmor_Equipped = FALSE;
+		if(PalBelt_Equipped == TRUE)
 		{
 			self.protection[PROT_EDGE] -= BA_Bonus01;
 			self.protection[PROT_BLUNT] -= BA_Bonus01;
@@ -687,12 +651,12 @@ instance ITAR_KNG_ARMOR(C_Item)
 	protection[PROT_MAGIC] = 40;
 	value = VALUE_ITAR_PALS_ARMOR;
 	wear = WEAR_TORSO;
-	visual = "ItAr_Leather_L.3ds";
+	visual = "ItAr_CHAOS_ADDON.3ds";
 	visual_change = "HUM_KNG_ARMOR.asc";
 	visual_skin = 0;
 	material = MAT_LEATHER;
-	on_equip = equip_itar_pals_armor;
-	on_unequip = unequip_itar_pals_armor;
+	on_equip = equip_itar_kng_armor;
+	on_unequip = unequip_itar_kng_armor;
 	description = name;
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
@@ -711,8 +675,8 @@ func void equip_itar_kng_armor()
 {
 	if(Npc_IsPlayer(self))
 	{
-		SLDArmor_Equipped = TRUE;
-		if(SLD01_Equipped == TRUE)
+		PalArmor_Equipped = TRUE;
+		if(PalBelt_Equipped == TRUE)
 		{
 			self.protection[PROT_EDGE] += BA_Bonus01;
 			self.protection[PROT_BLUNT] += BA_Bonus01;
@@ -727,8 +691,8 @@ func void unequip_itar_kng_armor()
 {
 	if(Npc_IsPlayer(self))
 	{
-		SLDArmor_Equipped = FALSE;
-		if(SLD01_Equipped == TRUE)
+		PalArmor_Equipped = FALSE;
+		if(PalBelt_Equipped == TRUE)
 		{
 			self.protection[PROT_EDGE] -= BA_Bonus01;
 			self.protection[PROT_BLUNT] -= BA_Bonus01;
@@ -742,7 +706,7 @@ func void unequip_itar_kng_armor()
 
 instance ITAR_W2_TKNIGHT_GRD7(C_Item)
 {
-	name = "Masivní zbroj stráže ";
+	name = "Masivní zbroj stráže";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 75;
@@ -753,7 +717,7 @@ instance ITAR_W2_TKNIGHT_GRD7(C_Item)
 	value = VALUE_ITAR_PALS_ARMOR;
 	wear = WEAR_TORSO;
 	visual = "ItAr_Pal_M.3ds";
-	visual_change = "ARMOR_W2_TKNIGHT_GRD7";
+	visual_change = "ARMOR_W2_TKNIGHT_GRD7.asc";
 	visual_skin = 0;
 	material = MAT_LEATHER;
 	on_equip = equip_itar_w2_tknight_grd7;
@@ -775,9 +739,9 @@ instance ITAR_W2_TKNIGHT_GRD7(C_Item)
 
 func void equip_itar_w2_tknight_grd7()
 {
-	Npc_ChangeAttribute(self,ATR_REGENERATEHP,-53);
 	if(Npc_IsPlayer(self))
 	{
+		ARMOR_REGEN_HP = 7; // 1 HP za 7 sek. (čistá regenerace přes tick_tock_timer - vyžaduje trigger TICK_TOCK ve světě)
 		MILArmor_Equipped = TRUE;
 		if(MIL01_Equipped == TRUE)
 		{
@@ -792,9 +756,9 @@ func void equip_itar_w2_tknight_grd7()
 
 func void unequip_itar_w2_tknight_grd7()
 {
-	Npc_ChangeAttribute(self,ATR_REGENERATEHP,53);
 	if(Npc_IsPlayer(self))
 	{
+		ARMOR_REGEN_HP = 0;
 		MILArmor_Equipped = FALSE;
 		if(MIL01_Equipped == TRUE)
 		{
@@ -808,7 +772,7 @@ func void unequip_itar_w2_tknight_grd7()
 };
 
 
-const int VALUE_ITAR_MAGICFIGHTER = 120;
+const int VALUE_ITAR_MAGICFIGHTER = 2500;
 
 instance ITAR_MAGICFIGHTER(C_Item)
 {
@@ -820,7 +784,7 @@ instance ITAR_MAGICFIGHTER(C_Item)
 	protection[PROT_POINT] = 100;
 	protection[PROT_FIRE] = 100;
 	protection[PROT_MAGIC] = 120;
-	value = 120;
+	value = VALUE_ITAR_MAGICFIGHTER;
 	wear = WEAR_TORSO;
 	visual = "ItAr_KdF_L.3ds";
 	visual_change = "Itar_Magicfighter.asc";
@@ -838,7 +802,7 @@ instance ITAR_MAGICFIGHTER(C_Item)
 	count[3] = protection[PROT_FIRE];
 	text[4] = NAME_Prot_Magic;
 	count[4] = protection[PROT_MAGIC];
-	text[5] = "Cena";
+	text[5] = NAME_Value;
 	count[5] = value;
 };
 
@@ -847,11 +811,8 @@ func void equip_itar_magicfighter()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-57);
-	};
-	if(Npc_IsPlayer(self))
-	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,-59);
+		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-57); // 1 HP za 3 sek. (dvojitý bonus: engine + tick_tock_timer, na Irdorathu jen engine)
+		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,-59); // 1 Mana za 1 sek. (dvojitý bonus: engine + tick_tock_timer, na Irdorathu jen engine)
 	};
 };
 
@@ -860,9 +821,6 @@ func void unequip_itar_magicfighter()
 	if(Npc_IsPlayer(self))
 	{
 		Npc_ChangeAttribute(self,ATR_REGENERATEHP,57);
-	};
-	if(Npc_IsPlayer(self))
-	{
 		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,59);
 	};
 };
@@ -870,7 +828,7 @@ func void unequip_itar_magicfighter()
 
 instance ITAR_DRAGONSS(C_Item)
 {
-	name = "Dračí růdná zbroj";
+	name = "Dračí rudná zbroj";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 140;
@@ -896,7 +854,7 @@ instance ITAR_DRAGONSS(C_Item)
 	count[3] = protection[PROT_FIRE];
 	text[4] = NAME_Prot_Magic;
 	count[4] = protection[PROT_MAGIC];
-	text[5] = "Cena";
+	text[5] = NAME_Value;
 	count[5] = value;
 };
 
@@ -905,7 +863,7 @@ func void equip_itar_dragonss()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-59);
+		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-59); // (dvojitý bonus: engine + tick_tock_timer, na Irdorathu jen engine)
 	};
 };
 
@@ -930,7 +888,7 @@ instance ITAR_JACK(C_Item)
 	protection[PROT_MAGIC] = 10;
 	value = 2000;
 	wear = WEAR_TORSO;
-	visual = "ItAr_PIR_L_ADDON.3ds";
+	visual = "ItAr_PIR_H_ADDON.3ds";
 	visual_change = "INUIT_M.ASC";
 	visual_skin = 0;
 	material = MAT_LEATHER;
@@ -949,7 +907,7 @@ instance ITAR_JACK(C_Item)
 
 instance ITAR_PALUP(C_Item)
 {
-	name = "Vylepšená Rytířská zbroj";
+	name = "Vylepšená rytířská zbroj";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 120;
@@ -975,21 +933,26 @@ instance ITAR_PALUP(C_Item)
 	count[3] = protection[PROT_FIRE];
 	text[4] = NAME_Prot_Magic;
 	count[4] = protection[PROT_MAGIC];
-	text[5] = "Cena";
+	text[5] = NAME_Value;
 	count[5] = value;
 };
 
 
 func void equip_itar_palup()
 {
-	Npc_ChangeAttribute(self,ATR_REGENERATEHP,-57);
+	if(Npc_IsPlayer(self))
+	{
+		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-57); // (dvojitý bonus: engine + tick_tock_timer, na Irdorathu jen engine)
+	};
 };
 
 func void unequip_itar_palup()
 {
-	Npc_ChangeAttribute(self,ATR_REGENERATEHP,57);
+	if(Npc_IsPlayer(self))
+	{
+		Npc_ChangeAttribute(self,ATR_REGENERATEHP,57);
+	};
 };
-
 
 instance ITAR_CRYPTOARM(C_Item)
 {
@@ -1003,7 +966,7 @@ instance ITAR_CRYPTOARM(C_Item)
 	protection[PROT_MAGIC] = 70;
 	value = 4000;
 	wear = WEAR_TORSO;
-	visual = "ItAr_KDW_L_ADDON.3ds";
+	visual = "ItAr_VLKBabe.3ds";
 	visual_change = "HUM_GURM_ARMOR.ASC";
 	visual_skin = 0;
 	material = MAT_LEATHER;
@@ -1022,7 +985,7 @@ instance ITAR_CRYPTOARM(C_Item)
 
 instance ITAR_DEMETORDEMON(C_Item)
 {
-	name = "Demonické roucho";
+	name = "Démonické roucho";
 	mainflag = ITEM_KAT_ARMOR;
 	flags = 0;
 	protection[PROT_EDGE] = 150;
@@ -1032,7 +995,7 @@ instance ITAR_DEMETORDEMON(C_Item)
 	protection[PROT_MAGIC] = 200;
 	value = 4000;
 	wear = WEAR_TORSO;
-	visual = "ItAr_KDW_L_ADDON.3ds";
+	visual = "ItAr_Xardas.3ds";
 	visual_change = "ITAR_DEMENTOR_MASTER.ASC";
 	visual_skin = 0;
 	material = MAT_LEATHER;
@@ -1061,10 +1024,10 @@ instance ITAR_HAGENPAL(C_Item)
 	protection[PROT_MAGIC] = 150;
 	value = 5000;
 	wear = WEAR_TORSO;
-	visual = "ItAr_Pal_M.3ds";
+	visual = "ItAr_Pal_H.3ds";
 	visual_change = "ARMOR_PAL_HLC.ASC";
 	visual_skin = 0;
-	material = MAT_LEATHER;
+	material = MAT_METAL;
 	description = name;
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
@@ -1202,11 +1165,17 @@ func void equip_itar_palinnos()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-59);
-	};
-	if(Npc_IsPlayer(self))
-	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,-57);
+		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-59); // (dvojitý bonus: engine + tick_tock_timer, na Irdorathu jen engine)
+		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,-57); // (dvojitý bonus: engine + tick_tock_timer, na Irdorathu jen engine)
+		PalArmor_Equipped = TRUE;
+		if(PalBelt_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] += BA_Bonus01;
+			self.protection[PROT_BLUNT] += BA_Bonus01;
+			self.protection[PROT_POINT] += BA_Bonus01;
+			self.protection[PROT_MAGIC] += BA_Bonus01;
+			self.protection[PROT_FIRE] += BA_Bonus01;
+		};
 	};
 };
 
@@ -1215,10 +1184,16 @@ func void unequip_itar_palinnos()
 	if(Npc_IsPlayer(self))
 	{
 		Npc_ChangeAttribute(self,ATR_REGENERATEHP,59);
-	};
-	if(Npc_IsPlayer(self))
-	{
 		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,57);
+		PalArmor_Equipped = FALSE;
+		if(PalBelt_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] -= BA_Bonus01;
+			self.protection[PROT_BLUNT] -= BA_Bonus01;
+			self.protection[PROT_POINT] -= BA_Bonus01;
+			self.protection[PROT_MAGIC] -= BA_Bonus01;
+			self.protection[PROT_FIRE] -= BA_Bonus01;
+		};
 	};
 };
 
@@ -1260,11 +1235,17 @@ func void equip_itar_palinnos2()
 {
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-59);
-	};
-	if(Npc_IsPlayer(self))
-	{
-		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,-57);
+		Npc_ChangeAttribute(self,ATR_REGENERATEHP,-59); // (dvojitý bonus: engine + tick_tock_timer, na Irdorathu jen engine)
+		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,-57); // (dvojitý bonus: engine + tick_tock_timer, na Irdorathu jen engine)
+		PalArmor_Equipped = TRUE;
+		if(PalBelt_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] += BA_Bonus01;
+			self.protection[PROT_BLUNT] += BA_Bonus01;
+			self.protection[PROT_POINT] += BA_Bonus01;
+			self.protection[PROT_MAGIC] += BA_Bonus01;
+			self.protection[PROT_FIRE] += BA_Bonus01;
+		};
 	};
 };
 
@@ -1273,10 +1254,16 @@ func void unequip_itar_palinnos2()
 	if(Npc_IsPlayer(self))
 	{
 		Npc_ChangeAttribute(self,ATR_REGENERATEHP,59);
-	};
-	if(Npc_IsPlayer(self))
-	{
 		Npc_ChangeAttribute(self,ATR_REGENERATEMANA,57);
+		PalArmor_Equipped = FALSE;
+		if(PalBelt_Equipped == TRUE)
+		{
+			self.protection[PROT_EDGE] -= BA_Bonus01;
+			self.protection[PROT_BLUNT] -= BA_Bonus01;
+			self.protection[PROT_POINT] -= BA_Bonus01;
+			self.protection[PROT_MAGIC] -= BA_Bonus01;
+			self.protection[PROT_FIRE] -= BA_Bonus01;
+		};
 	};
 };
 

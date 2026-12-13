@@ -34,66 +34,94 @@ instance ITSH_SHIELD(C_Item)
 
 func void equip_shield()
 {
-	if(SCATTY_TEACH_PERM1 == TRUE)
+	if (Npc_IsPlayer(self))
 	{
-		if(SCATTY_TEACH_PERM3 == TRUE)
+		if(self.aivar[AIV_ShieldTactic] > 0)
 		{
-			SHIELD_EQUIP = TRUE;
-			Mdl_ApplyOverlayMds(self,"HUMANS_1HST3SH.MDS");
+			Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
+			Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
+			Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+
+			if(self.aivar[AIV_ShieldTactic] == 3)
+			{
+				self.aivar[AIV_ShieldEquipped] = 1;
+				Mdl_ApplyOverlayMds(self,"HUMANS_1HST3SH.MDS");
+			}
+			else if(self.aivar[AIV_ShieldTactic] == 2)
+			{
+				self.aivar[AIV_ShieldEquipped] = 1;
+				Mdl_ApplyOverlayMds(self,"HUMANS_1HST2SH.MDS");
+			}
+			else
+			{
+				self.aivar[AIV_ShieldEquipped] = 1;
+				Mdl_ApplyOverlayMds(self,"HUMANS_1HST1SH.MDS");
+			};
 		}
-		else if(SCATTY_TEACH_PERM2 == TRUE)
+		else
 		{
-			SHIELD_EQUIP = TRUE;
-			Mdl_ApplyOverlayMds(self,"HUMANS_1HST2SH.MDS");
-		}
-		else if(SCATTY_TEACH_PERM1 == TRUE)
-		{
-			SHIELD_EQUIP = TRUE;
-			Mdl_ApplyOverlayMds(self,"HUMANS_1HST1SH.MDS");
+			AI_UnequipWeapons(self);
+			PrintScreen("Neumím používat štíty!",-1,-1,FONT_Screen,3);
 		};
 	}
-	else if(Npc_IsPlayer(self))
+	else
 	{
-		AI_UnequipWeapons(hero);
-		PrintScreen("Neumím používat štíty!",-1,-1,FONT_Screen,3);
+		Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
+		Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
+		Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+
+		if (Npc_GetTalentSkill(self, NPC_TALENT_1H) >= 3)
+		{
+			self.aivar[AIV_ShieldEquipped] = 1;
+			Mdl_ApplyOverlayMds(self,"HUMANS_1HST3SH.MDS");
+		}
+		else if (Npc_GetTalentSkill(self, NPC_TALENT_1H) >= 2)
+		{
+			self.aivar[AIV_ShieldEquipped] = 1;
+			Mdl_ApplyOverlayMds(self,"HUMANS_1HST2SH.MDS");
+		}
+		else
+		{
+			self.aivar[AIV_ShieldEquipped] = 1;
+			Mdl_ApplyOverlayMds(self,"HUMANS_1HST1SH.MDS");
+		};
+	};
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
 	};
 };
 
 func void unequip_shield()
 {
-	SHIELD_EQUIP = FALSE;
+	self.aivar[AIV_ShieldEquipped] = 0;
 	Mdl_RemoveOverlayMds(self,"HUMANS_1HST3SH.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_1HST2SH.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_1HST1SH.MDS");
-};
 
+	if(self.aivar[AIV_RapierEquipped] == 1)
+	{
+		if(self.HitChance[NPC_TALENT_1H] >= 90)
+		{
+			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
+		}
+		else if(self.HitChance[NPC_TALENT_1H] >= 60)
+		{
+			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
+		}
+		else if(self.HitChance[NPC_TALENT_1H] >= 30)
+		{
+			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+		};
+	};
 
-instance ITSH_AROW(C_Item)
-{
-	name = "Kulatý štít";
-	mainflag = ITEM_KAT_NF;
-	flags = ITEM_SHIELD;
-	material = MAT_METAL;
-	value = 200;
-	protection[PROT_EDGE] = 5;
-	protection[PROT_BLUNT] = 5;
-	protection[PROT_POINT] = 15;
-	protection[PROT_FIRE] = 0;
-	protection[PROT_MAGIC] = 0;
-	on_equip = equip_shield;
-	on_unequip = unequip_shield;
-	visual = "ITSL_BACKARROWSACK_01.3DS";
-	description = name;
-	text[1] = NAME_Prot_Edge;
-	count[1] = protection[PROT_EDGE];
-	text[2] = NAME_Prot_Point;
-	count[2] = protection[PROT_POINT];
-	text[3] = NAME_Prot_Fire;
-	count[3] = protection[PROT_FIRE];
-	text[4] = NAME_Prot_Magic;
-	count[4] = protection[PROT_MAGIC];
-	text[5] = NAME_Value;
-	count[5] = value;
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 instance ITSH_SHIELD_SWAMP(C_Item)
@@ -392,7 +420,7 @@ instance ITSH_5SHIELD(C_Item)
 	on_unequip = unequip_shield;
 	visual = "tarcza_rycerz2dark.3DS";
 	description = name;
-	text[0] = "Dost šipnavý, ale jinak v dobrém stavu.";
+	text[0] = "Dost špinavý, ale jinak v dobrém stavu.";
 	text[1] = NAME_Prot_Edge;
 	count[1] = protection[PROT_EDGE];
 	text[2] = NAME_Prot_Point;
@@ -435,7 +463,7 @@ instance ITSH_6SHIELD(C_Item)
 
 instance ITSH_7SHIELD(C_Item)
 {
-	name = "Paladinuv štít";
+	name = "Paladinův štít";
 	mainflag = ITEM_KAT_NF;
 	flags = ITEM_SHIELD;
 	material = MAT_METAL;
@@ -603,8 +631,14 @@ instance ITSH_12SHIELD(C_Item)
 	count[5] = value;
 };
 
-
 const int BLADE_DEX1 = 2;
+const int BLADE_DEX2 = 5;
+const int BLADE_DEX3 = 3;
+const int BLADE_DEX4 = 6;
+const int BLADE_DEX5 = 4;
+const int BLADE_DEX6 = 5;
+const int BLADE_DEX7 = 7;
+const int BLADE_DEX8 = 10;
 
 instance ITMW_SNEAK1(C_Item)
 {
@@ -632,23 +666,26 @@ instance ITMW_SNEAK1(C_Item)
 	count[5] = value;
 };
 
-
 func void equip_pir1()
 {
-	if(hero.aivar[REAL_TALENT_1H] >= 0)
+	if(self.HitChance[NPC_TALENT_1H] >= 0)
 	{
+		self.aivar[AIV_RapierEquipped] = 1;
 		Npc_ChangeAttribute(self,ATR_DEXTERITY,BLADE_DEX1);
-		if(hero.aivar[REAL_TALENT_1H] >= 90)
+		if(self.aivar[AIV_ShieldEquipped] == 0)
 		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 60)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 30)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			if(self.HitChance[NPC_TALENT_1H] >= 90)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 60)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 30)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			};
 		};
 	}
 	else if(Npc_IsPlayer(self))
@@ -656,18 +693,28 @@ func void equip_pir1()
 		AI_UnequipWeapons(hero);
 		PrintScreen("!",-1,-1,FONT_Screen,3);
 	};
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 func void unequip_pir1()
 {
+	self.aivar[AIV_RapierEquipped] = 0;
 	Npc_ChangeAttribute(self,ATR_DEXTERITY,-BLADE_DEX1);
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
-
-
-const int BLADE_DEX2 = 5;
 
 instance ITMW_SNEAK2(C_Item)
 {
@@ -681,8 +728,8 @@ instance ITMW_SNEAK2(C_Item)
 	range = 100;
 	cond_atr[2] = ATR_DEXTERITY;
 	cond_value[2] = 70;
-	on_equip = equip_pir2;
-	on_unequip = unequip_pir2;
+    on_equip = equip_pir2;
+    on_unequip = unequip_pir2;
 	visual = "ITMW_CHIEFRAPIER_05.3ds";
 	description = name;
 	text[2] = NAME_Damage;
@@ -695,23 +742,26 @@ instance ITMW_SNEAK2(C_Item)
 	count[5] = value;
 };
 
-
 func void equip_pir2()
 {
-	if(hero.aivar[REAL_TALENT_1H] >= 0)
+	if(self.HitChance[NPC_TALENT_1H] >= 0)
 	{
+		self.aivar[AIV_RapierEquipped] = 1;
 		Npc_ChangeAttribute(self,ATR_DEXTERITY,BLADE_DEX2);
-		if(hero.aivar[REAL_TALENT_1H] >= 90)
+		if(self.aivar[AIV_ShieldEquipped] == 0)
 		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 60)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 30)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			if(self.HitChance[NPC_TALENT_1H] >= 90)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 60)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 30)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			};
 		};
 	}
 	else if(Npc_IsPlayer(self))
@@ -719,18 +769,29 @@ func void equip_pir2()
 		AI_UnequipWeapons(hero);
 		PrintScreen("!",-1,-1,FONT_Screen,3);
 	};
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 func void unequip_pir2()
 {
+	self.aivar[AIV_RapierEquipped] = 0;
 	Npc_ChangeAttribute(self,ATR_DEXTERITY,-BLADE_DEX2);
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
-
-const int BLADE_DEX3 = 3;
 
 instance ITMW_SNEAK3(C_Item)
 {
@@ -744,8 +805,8 @@ instance ITMW_SNEAK3(C_Item)
 	range = 100;
 	cond_atr[2] = ATR_DEXTERITY;
 	cond_value[2] = 50;
-	on_equip = equip_pir3;
-	on_unequip = unequip_pir3;
+    on_equip = equip_pir3;
+    on_unequip = unequip_pir3;
 	visual = "ItMw_050_1h_Sword_Rapier_01.3ds";
 	description = name;
 	text[2] = NAME_Damage;
@@ -758,23 +819,26 @@ instance ITMW_SNEAK3(C_Item)
 	count[5] = value;
 };
 
-
 func void equip_pir3()
 {
-	if(hero.aivar[REAL_TALENT_1H] >= 0)
+	if(self.HitChance[NPC_TALENT_1H] >= 0)
 	{
+		self.aivar[AIV_RapierEquipped] = 1;
 		Npc_ChangeAttribute(self,ATR_DEXTERITY,BLADE_DEX3);
-		if(hero.aivar[REAL_TALENT_1H] >= 90)
+		if(self.aivar[AIV_ShieldEquipped] == 0)
 		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 60)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 30)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			if(self.HitChance[NPC_TALENT_1H] >= 90)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 60)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 30)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			};
 		};
 	}
 	else if(Npc_IsPlayer(self))
@@ -782,18 +846,28 @@ func void equip_pir3()
 		AI_UnequipWeapons(hero);
 		PrintScreen("!",-1,-1,FONT_Screen,3);
 	};
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 func void unequip_pir3()
 {
+	self.aivar[AIV_RapierEquipped] = 0;
 	Npc_ChangeAttribute(self,ATR_DEXTERITY,-BLADE_DEX3);
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
-
-
-const int BLADE_DEX4 = 6;
 
 instance ItMw_Rapier(C_Item)
 {
@@ -805,8 +879,8 @@ instance ItMw_Rapier(C_Item)
 	damageTotal = Damage_Rapier;
 	damagetype = DAM_EDGE;
 	range = Range_Rapier;
-	on_equip = equip_pir4;
-	on_unequip = unequip_pir4;
+    on_equip = equip_pir4;
+    on_unequip = unequip_pir4;
 	cond_atr[2] = ATR_DEXTERITY;
 	cond_value[2] = Condition_Rapier;
 	visual = "ITMW_065_1H_SWORDCANE_02.3ds";
@@ -821,23 +895,26 @@ instance ItMw_Rapier(C_Item)
 	count[5] = value;
 };
 
-
 func void equip_pir4()
 {
-	if(hero.aivar[REAL_TALENT_1H] >= 0)
+	if(self.HitChance[NPC_TALENT_1H] >= 0)
 	{
+		self.aivar[AIV_RapierEquipped] = 1;
 		Npc_ChangeAttribute(self,ATR_DEXTERITY,BLADE_DEX4);
-		if(hero.aivar[REAL_TALENT_1H] >= 90)
+		if(self.aivar[AIV_ShieldEquipped] == 0)
 		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 60)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 30)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			if(self.HitChance[NPC_TALENT_1H] >= 90)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 60)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 30)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			};
 		};
 	}
 	else if(Npc_IsPlayer(self))
@@ -845,18 +922,28 @@ func void equip_pir4()
 		AI_UnequipWeapons(hero);
 		PrintScreen("!",-1,-1,FONT_Screen,3);
 	};
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 func void unequip_pir4()
 {
+	self.aivar[AIV_RapierEquipped] = 0;
 	Npc_ChangeAttribute(self,ATR_DEXTERITY,-BLADE_DEX4);
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
-
-
-const int BLADE_DEX5 = 4;
 
 instance ITMW_SNEAK5(C_Item)
 {
@@ -870,8 +957,8 @@ instance ITMW_SNEAK5(C_Item)
 	range = 100;
 	cond_atr[2] = ATR_DEXTERITY;
 	cond_value[2] = 60;
-	on_equip = equip_pir5;
-	on_unequip = unequip_pir5;
+    on_equip = equip_pir5;
+    on_unequip = unequip_pir5;
 	visual = "ITMW_1H_SWORD_RAPIER_01.3ds";
 	description = name;
 	text[2] = NAME_Damage;
@@ -884,23 +971,26 @@ instance ITMW_SNEAK5(C_Item)
 	count[5] = value;
 };
 
-
 func void equip_pir5()
 {
-	if(hero.aivar[REAL_TALENT_1H] >= 0)
+	if(self.HitChance[NPC_TALENT_1H] >= 0)
 	{
+		self.aivar[AIV_RapierEquipped] = 1;
 		Npc_ChangeAttribute(self,ATR_DEXTERITY,BLADE_DEX5);
-		if(hero.aivar[REAL_TALENT_1H] >= 90)
+		if(self.aivar[AIV_ShieldEquipped] == 0)
 		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 60)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 30)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			if(self.HitChance[NPC_TALENT_1H] >= 90)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 60)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 30)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			};
 		};
 	}
 	else if(Npc_IsPlayer(self))
@@ -908,18 +998,28 @@ func void equip_pir5()
 		AI_UnequipWeapons(hero);
 		PrintScreen("!",-1,-1,FONT_Screen,3);
 	};
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 func void unequip_pir5()
 {
+	self.aivar[AIV_RapierEquipped] = 0;
 	Npc_ChangeAttribute(self,ATR_DEXTERITY,-BLADE_DEX5);
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
-
-
-const int BLADE_DEX6 = 5;
 
 instance ITMW_SNEAK6(C_Item)
 {
@@ -933,8 +1033,8 @@ instance ITMW_SNEAK6(C_Item)
 	range = 120;
 	cond_atr[2] = ATR_DEXTERITY;
 	cond_value[2] = 90;
-	on_equip = equip_pir6;
-	on_unequip = unequip_pir6;
+    on_equip = equip_pir6;
+    on_unequip = unequip_pir6;
 	visual = "ITMW_1H_SWORDCANE_01.3ds";
 	description = name;
 	text[2] = NAME_Damage;
@@ -947,23 +1047,26 @@ instance ITMW_SNEAK6(C_Item)
 	count[5] = value;
 };
 
-
 func void equip_pir6()
 {
-	if(hero.aivar[REAL_TALENT_1H] >= 0)
+	if(self.HitChance[NPC_TALENT_1H] >= 0)
 	{
+		self.aivar[AIV_RapierEquipped] = 1;
 		Npc_ChangeAttribute(self,ATR_DEXTERITY,BLADE_DEX6);
-		if(hero.aivar[REAL_TALENT_1H] >= 90)
+		if(self.aivar[AIV_ShieldEquipped] == 0)
 		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 60)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 30)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			if(self.HitChance[NPC_TALENT_1H] >= 90)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 60)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 30)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			};
 		};
 	}
 	else if(Npc_IsPlayer(self))
@@ -971,18 +1074,28 @@ func void equip_pir6()
 		AI_UnequipWeapons(hero);
 		PrintScreen("!",-1,-1,FONT_Screen,3);
 	};
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 func void unequip_pir6()
 {
+	self.aivar[AIV_RapierEquipped] = 0;
 	Npc_ChangeAttribute(self,ATR_DEXTERITY,-BLADE_DEX6);
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
-
-
-const int BLADE_DEX7 = 7;
 
 instance ItMw_Meisterdegen(C_Item)
 {
@@ -994,8 +1107,8 @@ instance ItMw_Meisterdegen(C_Item)
 	damageTotal = Damage_Meisterdegen;
 	damagetype = DAM_EDGE;
 	range = Range_Meisterdegen;
-	on_equip = equip_pir7;
-	on_unequip = unequip_pir7;
+    on_equip = equip_pir7;
+    on_unequip = unequip_pir7;
 	cond_atr[2] = ATR_DEXTERITY;
 	cond_value[2] = Condition_Meisterdegen;
 	visual = "ITMW_SPAGE_02.3ds";
@@ -1010,23 +1123,26 @@ instance ItMw_Meisterdegen(C_Item)
 	count[5] = value;
 };
 
-
 func void equip_pir7()
 {
-	if(hero.aivar[REAL_TALENT_1H] >= 0)
+	if(self.HitChance[NPC_TALENT_1H] >= 0)
 	{
+		self.aivar[AIV_RapierEquipped] = 1;
 		Npc_ChangeAttribute(self,ATR_DEXTERITY,BLADE_DEX7);
-		if(hero.aivar[REAL_TALENT_1H] >= 90)
+		if(self.aivar[AIV_ShieldEquipped] == 0)
 		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 60)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 30)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			if(self.HitChance[NPC_TALENT_1H] >= 90)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 60)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 30)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			};
 		};
 	}
 	else if(Npc_IsPlayer(self))
@@ -1034,18 +1150,28 @@ func void equip_pir7()
 		AI_UnequipWeapons(hero);
 		PrintScreen("!",-1,-1,FONT_Screen,3);
 	};
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 func void unequip_pir7()
 {
+	self.aivar[AIV_RapierEquipped] = 0;
 	Npc_ChangeAttribute(self,ATR_DEXTERITY,-BLADE_DEX7);
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
-
-
-const int BLADE_DEX8 = 10;
 
 instance ITMW_SNEAK8(C_Item)
 {
@@ -1059,8 +1185,8 @@ instance ITMW_SNEAK8(C_Item)
 	range = 140;
 	cond_atr[2] = ATR_DEXTERITY;
 	cond_value[2] = 100;
-	on_equip = equip_pir8;
-	on_unequip = unequip_pir8;
+    on_equip = equip_pir8;
+    on_unequip = unequip_pir8;
 	visual = "ITMW_1H_SWORDCANE_06.3ds";
 	description = name;
 	text[2] = NAME_Damage;
@@ -1073,23 +1199,26 @@ instance ITMW_SNEAK8(C_Item)
 	count[5] = value;
 };
 
-
 func void equip_pir8()
 {
-	if(hero.aivar[REAL_TALENT_1H] >= 0)
+	if(self.HitChance[NPC_TALENT_1H] >= 0)
 	{
+		self.aivar[AIV_RapierEquipped] = 1;
 		Npc_ChangeAttribute(self,ATR_DEXTERITY,BLADE_DEX8);
-		if(hero.aivar[REAL_TALENT_1H] >= 90)
+		if(self.aivar[AIV_ShieldEquipped] == 0)
 		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 60)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
-		}
-		else if(hero.aivar[REAL_TALENT_1H] >= 30)
-		{
-			Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			if(self.HitChance[NPC_TALENT_1H] >= 90)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 60)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
+			}
+			else if(self.HitChance[NPC_TALENT_1H] >= 30)
+			{
+				Mdl_ApplyOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
+			};
 		};
 	}
 	else if(Npc_IsPlayer(self))
@@ -1097,16 +1226,28 @@ func void equip_pir8()
 		AI_UnequipWeapons(hero);
 		PrintScreen("!",-1,-1,FONT_Screen,3);
 	};
+
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 func void unequip_pir8()
 {
+	self.aivar[AIV_RapierEquipped] = 0;
 	Npc_ChangeAttribute(self,ATR_DEXTERITY,-BLADE_DEX8);
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST3.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST2.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_RAPIER_ST1.MDS");
-};
 
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
+};
 
 instance ItMw_1h_Vlk_Dagger(C_Item)
 {
@@ -1894,6 +2035,29 @@ instance ItMw_2H_OrcSword_01(C_Item)
 	cond_atr[2] = ATR_STRENGTH;
 	cond_value[2] = Condition_Orkschwert;
 	visual = "ItMw_2H_OrcSword_01.3DS";
+	description = name;
+	text[2] = NAME_Damage;
+	count[2] = damageTotal;
+	text[3] = NAME_Str_needed;
+	count[3] = cond_value[2];
+	text[4] = NAME_TwoHanded;
+	text[5] = NAME_Value;
+	count[5] = value;
+};
+
+instance ItMw_2H_OrcSword_Ice_01(C_Item)
+{
+	name = "Ještěří ledový meč";
+	mainflag = ITEM_KAT_NF;
+	flags = ITEM_2HD_SWD;
+	material = MAT_METAL;
+	value = Value_Orkschwert;
+	damageTotal = Damage_Orkschwert;
+	damagetype = DAM_EDGE;
+	range = Range_Orkschwert;
+	cond_atr[2] = ATR_STRENGTH;
+	cond_value[2] = Condition_Orkschwert;
+	visual = "ItMw_2H_OrcSword_Ice_01.3DS";
 	description = name;
 	text[2] = NAME_Damage;
 	count[2] = damageTotal;
@@ -3518,4 +3682,3 @@ instance IT_FASTDEATH(C_Item)
 	text[5] = NAME_Value;
 	count[5] = value;
 };
-

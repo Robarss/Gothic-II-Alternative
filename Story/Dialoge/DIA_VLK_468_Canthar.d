@@ -127,7 +127,7 @@ instance DIA_Canthar_Hallo(C_Info)
 
 func int DIA_Canthar_Hallo_Condition()
 {
-	if(Npc_IsInState(self,ZS_Talk))
+	if(Npc_GetDistToWP(self,"NW_FARM1_PATH_CITY_SHEEP_05") < 1500)
 	{
 		return TRUE;
 	};
@@ -291,7 +291,7 @@ instance DIA_Canthar_TRADE(C_Info)
 
 func int DIA_Canthar_TRADE_Condition()
 {
-	if(Npc_KnowsInfo(other,DIA_Canthar_WhatOffer))
+	if(Npc_KnowsInfo(other,DIA_Canthar_WhatOffer) || (Canthar_InStadt == TRUE))
 	{
 		return TRUE;
 	};
@@ -318,7 +318,7 @@ instance DIA_Canthar_PAYPRICEINCITY(C_Info)
 
 func int DIA_Canthar_PAYPRICEINCITY_Condition()
 {
-	if((Canthar_InStadt == TRUE) && (Npc_IsDead(Sarah) == FALSE) && (Canthar_GotMe == TRUE))
+	if((Canthar_InStadt == TRUE) && (Npc_IsDead(Sarah) == FALSE))
 	{
 		return TRUE;
 	};
@@ -628,7 +628,7 @@ instance DIA_Canthar_MinenAnteil(C_Info)
 
 func int DIA_Canthar_MinenAnteil_Condition()
 {
-	if((hero.guild == GIL_KDF) && (MIS_Serpentes_MinenAnteil_KDF == LOG_Running) && Npc_KnowsInfo(other,DIA_Canthar_WhatOffer))
+	if((hero.guild == GIL_KDF) && (MIS_Serpentes_MinenAnteil_KDF == LOG_Running) && (Npc_KnowsInfo(other,DIA_Canthar_WhatOffer) || (Canthar_InStadt == TRUE)))
 	{
 		return TRUE;
 	};

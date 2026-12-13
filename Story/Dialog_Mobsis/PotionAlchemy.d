@@ -97,7 +97,7 @@ instance PC_Booze_Lou(C_Info)
 	condition = PC_Booze_Lou_Condition;
 	information = PC_Booze_Lou_Info;
 	permanent = TRUE;
-	description = "Zkus Louovo 'Kladivo' ... ";
+	description = "Zkus Louovo 'Kladivo'... ";
 };
 
 
@@ -135,7 +135,7 @@ instance PC_Booze_Schlaf(C_Info)
 	condition = PC_Booze_Schlaf_Condition;
 	information = PC_Booze_Schlaf_Info;
 	permanent = TRUE;
-	description = "Louovo 'Kladivo' s dvojitým množstvím rumu ";
+	description = "Louovo 'Kladivo' s dvojitým množstvím rumu";
 };
 
 
@@ -313,7 +313,7 @@ instance PC_ItPo_Mana_01(C_Info)
 	condition = PC_ItPo_Mana_01_Condition;
 	information = PC_ItPo_Mana_01_Info;
 	permanent = TRUE;
-	description = "Esence many (2 ohnivé kopřivy, 1 luční pohanka)";
+	description = "Esence many (2x ohnivé kopřivy, 1x luční pohanka)";
 };
 
 
@@ -349,7 +349,7 @@ instance PC_ItPo_Mana_02(C_Info)
 	condition = PC_ItPo_Mana_02_Condition;
 	information = PC_ItPo_Mana_02_Info;
 	permanent = TRUE;
-	description = "Extrakt many (2 ohnivé býlí, 1 luční pohanka) ";
+	description = "Extrakt many (2x ohnivé býlí, 1x luční pohanka) ";
 };
 
 
@@ -385,7 +385,7 @@ instance PC_ItPo_Mana_03(C_Info)
 	condition = PC_ItPo_Mana_03_Condition;
 	information = PC_ItPo_Mana_03_Info;
 	permanent = TRUE;
-	description = "Elixír many (2 ohnivé kořeny, 1 luční pohanka)";
+	description = "Elixír many (2x ohnivé kořeny, 1x luční pohanka)";
 };
 
 
@@ -421,7 +421,7 @@ instance PC_ItPo_Mana_04(C_Info)
 	condition = PC_ItPo_Mana_04_Condition;
 	information = PC_ItPo_Mana_04_Info;
 	permanent = TRUE;
-	description = "lektvar many (3 esence many, 1 luční pohanka)";
+	description = "lektvar many (3x esence many, 1x luční pohanka)";
 };
 
 
@@ -509,7 +509,7 @@ instance PC_ItPo_Health_01(C_Info)
 	condition = PC_ItPo_Health_01_Condition;
 	information = PC_ItPo_Health_01_Info;
 	permanent = TRUE;
-	description = "Esence hojivé síly (2 léčivé rostliny, 1 luční pohanka)";
+	description = "Esence hojivé síly (2x léčivé rostliny, 1x luční pohanka)";
 };
 
 
@@ -545,7 +545,7 @@ instance PC_ItPo_Health_02(C_Info)
 	condition = PC_ItPo_Health_02_Condition;
 	information = PC_ItPo_Health_02_Info;
 	permanent = TRUE;
-	description = "Extrakt hojivé síly (2 léčivé byliny, 1 luční pohanka)";
+	description = "Extrakt hojivé síly (2x léčivé byliny, 1x luční pohanka)";
 };
 
 
@@ -581,7 +581,7 @@ instance PC_ItPo_Health_03(C_Info)
 	condition = PC_ItPo_Health_03_Condition;
 	information = PC_ItPo_Health_03_Info;
 	permanent = TRUE;
-	description = "Elixír hojivé síly (2 léčivé kořeny, 1 luční pohanka)";
+	description = "Elixír hojivé síly (2x léčivé kořeny, 1x luční pohanka)";
 };
 
 
@@ -617,7 +617,7 @@ instance PC_ItPo_Health_04(C_Info)
 	condition = PC_ItPo_Health_04_Condition;
 	information = PC_ItPo_Health_04_Info;
 	permanent = TRUE;
-	description = "Léčivý lektvar (3 esence života, 1 luční pohanka)";
+	description = "Léčivý lektvar (3x esence života, 1x luční pohanka)";
 };
 
 
@@ -750,7 +750,7 @@ instance PC_ItPo_Perm_Health(C_Info)
 	condition = PC_ItPo_Perm_Health_Condition;
 	information = PC_ItPo_Perm_Health_Info;
 	permanent = TRUE;
-	description = "Elixír života (1 léčivý kořen, 1 královský šťovík)";
+	description = "Elixír života (1x léčivý kořen, 1x královský šťovík)";
 };
 
 
@@ -786,7 +786,7 @@ instance PC_ItPo_Perm_Mana(C_Info)
 	condition = PC_ItPo_Perm_Mana_Condition;
 	information = PC_ItPo_Perm_Mana_Info;
 	permanent = TRUE;
-	description = "Elixír ducha (1 ohnivý kořen, 1 královský šťovík)";
+	description = "Elixír ducha (1x ohnivý kořen, 1x královský šťovík)";
 };
 
 
@@ -822,7 +822,7 @@ instance PC_ItPo_Dex(C_Info)
 	condition = PC_ItPo_Dex_Condition;
 	information = PC_ItPo_Dex_Info;
 	permanent = TRUE;
-	description = "Lektvar obratnosti (1 gobliní bobule, 1 královský šťovík)";
+	description = "Lektvar obratnosti (1x gobliní bobule, 1x královský šťovík)";
 };
 
 
@@ -858,7 +858,7 @@ instance PC_ItPo_Strg(C_Info)
 	condition = PC_ItPo_Strg_Condition;
 	information = PC_ItPo_Strg_Info;
 	permanent = TRUE;
-	description = "Lektvar síly (1 dračí kořen, 1 královský šťovík)";
+	description = "Lektvar síly (1x dračí kořen, 1x královský šťovík)";
 };
 
 
@@ -886,33 +886,34 @@ func void PC_ItPo_Strg_Info()
 	};
 };
 
-instance PC_ItPo_Ancient(C_Info)
+
+instance PC_ITPO_ANCIENT(C_Info)
 {
 	nr = 38;
 	npc = PC_Hero;
-	condition = PC_ItPo_Ancient_Condition;
-	information = PC_ItPo_Ancient_Info;
+	condition = pc_itpo_ancient_condition;
+	information = pc_itpo_ancient_info;
 	permanent = TRUE;
-	description = "Prastarý lektvar (15x hlava kudlanky, 3x Srdce bažiného golema)";
+	description = "Prastarý lektvar (15x hlava kudlanky, 3x srdce bažiného golema)";
 };
 
 
-func int PC_ItPo_Ancient_Condition()
+func int pc_itpo_ancient_condition()
 {
-	if((PLAYER_MOBSI_PRODUCTION == MOBSI_PotionAlchemy) && (Knows_AncientLIXIER == TRUE) && (SpecialStart == TRUE))
+	if((PLAYER_MOBSI_PRODUCTION == MOBSI_PotionAlchemy) && (KNOWS_ANCIENTLIXIER == TRUE) && (SpecialStart == TRUE))
 	{
 		return TRUE;
 	};
 };
 
-func void PC_ItPo_Ancient_Info()
+func void pc_itpo_ancient_info()
 {
-	if((Npc_HasItems(hero,ItAt_Addon_BCKopf) >= 15) && (Npc_HasItems(hero,ItAt_SwampGolemHeart) >= 3) && (Npc_HasItems(hero,ItMi_Flask) >= 1))
+	if((Npc_HasItems(hero,ItAt_Addon_BCKopf) >= 15) && (Npc_HasItems(hero,itat_swampgolemheart) >= 3) && (Npc_HasItems(hero,ItMi_Flask) >= 1))
 	{
 		Npc_RemoveInvItems(hero,ItMi_Flask,1);
 		Npc_RemoveInvItems(hero,ItAt_Addon_BCKopf,15);
-		Npc_RemoveInvItems(hero,ItAt_SwampGolemHeart,3);
-		CreateInvItems(hero,ItPo_Perm_Ancient,1);
+		Npc_RemoveInvItems(hero,itat_swampgolemheart,3);
+		CreateInvItems(hero,itpo_perm_ancient,1);
 		Print(PRINT_AlchemySuccess);
 	}
 	else
@@ -929,7 +930,7 @@ instance PC_ItPo_Speed(C_Info)
 	condition = PC_ItPo_Speed_Condition;
 	information = PC_ItPo_Speed_Info;
 	permanent = TRUE;
-	description = "Lektvar rychlosti (1 chňapavčí býlí, 1 luční pohanka)";
+	description = "Lektvar rychlosti (1x chňapavčí býlí, 1x luční pohanka)";
 };
 
 
@@ -1017,7 +1018,7 @@ instance PC_ItMi_Joint(C_Info)
 	condition = PC_ItMi_Joint_Condition;
 	information = PC_ItMi_Joint_Info;
 	permanent = TRUE;
-	description = "Úprava trávy z bažin (1 stéblo)";
+	description = "Úprava trávy z bažin (1x stéblo)";
 };
 
 
@@ -1053,7 +1054,7 @@ instance PC_ItMi_Addon_Joint_01(C_Info)
 	condition = PC_ItMi_Addon_Joint_01_Condition;
 	information = PC_ItMi_Addon_Joint_01_Info;
 	permanent = TRUE;
-	description = "Udělat zelného novice (2 stébla trávy z bažin, 1 luční pohanka)";
+	description = "Udělat zelného novice (2x stébla trávy z bažin, 1x luční pohanka)";
 };
 
 
@@ -1155,7 +1156,7 @@ instance PC_ItPo_MegaDrink(C_Info)
 	condition = PC_ItPo_MegaDrink_Condition;
 	information = PC_ItPo_MegaDrink_Info;
 	permanent = TRUE;
-	description = "Lektvar z dračích vajec (10 dračích vajec, 1 černá perla, 1 síra)";
+	description = "Lektvar z dračích vajec (10x dračích vajec, 1x černá perla, 1x síra)";
 };
 
 
@@ -1192,13 +1193,13 @@ instance PC_COOKWIN(C_Info)
 	condition = pc_cookwin_condition;
 	information = pc_cookwin_info;
 	permanent = TRUE;
-	description = "Víno poznání(5x Hrozen a 1 Ohnivý kořen)";
+	description = "Víno poznání(5x Hrozen a 1x Ohnivý kořen)";
 };
 
 
 func int pc_cookwin_condition()
 {
-	if((PLAYER_MOBSI_PRODUCTION == MOBSI_PotionAlchemy) && (Knows_VINELIXIER == TRUE) && (SpecialStart == TRUE))
+	if((PLAYER_MOBSI_PRODUCTION == MOBSI_PotionAlchemy) && (KNOWS_VINELIXIER == TRUE) && (SpecialStart == TRUE))
 	{
 		return TRUE;
 	};

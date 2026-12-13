@@ -47,7 +47,7 @@ instance PC_MEATCOOK_START(C_Info)
 	condition = pc_meatcook_start_condition;
 	information = pc_meatcook_start_info;
 	permanent = TRUE;
-	description = "Opéct maso.";
+	description = "Opéct maso";
 };
 
 
@@ -114,7 +114,7 @@ func void pc_met_info()
 	{
 		Npc_RemoveInvItems(hero,ItFoMuttonRaw,1);
 		CreateInvItems(hero,ItFoMutton,1);
-		PrintScreen("Opekl jsi maso",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Opekl jsi maso!",-1,-1,FONT_ScreenSmall,2);
 	}
 	else
 	{
@@ -228,7 +228,7 @@ func void pc_metv_info()
 	{
 		Npc_RemoveInvItems(hero,ItFo_Fish,1);
 		CreateInvItems(hero,itfo_fish2,1);
-		PrintScreen("Opekl jsi Rybu",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Opekl jsi rybu",-1,-1,FONT_ScreenSmall,2);
 	}
 	else
 	{
@@ -278,7 +278,7 @@ func void pc_metvi_info()
 			{
 				Npc_RemoveInvItems(hero,ItFoMuttonRaw,ilost_maso);
 				CreateInvItems(hero,ItFoMutton,ilost_maso);
-				napis_maso = ConcatStrings(IntToString(ilost_maso)," Kusu masa opečeno.");
+				napis_maso = ConcatStrings(IntToString(ilost_maso)," kusů masa opečeno.");
 				PrintScreen(napis_maso,-1,70,FONT_ScreenSmall,2);
 			};
 		}

@@ -60,10 +60,9 @@ func int pc_fishsoup_condition()
 
 func void pc_fishsoup_info()
 {
-	if((Npc_HasItems(hero,ItFo_Fish) >= 1) && (Npc_HasItems(hero,ItFo_Fish) >= 1))
+	if(Npc_HasItems(hero,ItFo_Fish) >= 2)
 	{
-		Npc_RemoveInvItems(hero,ItFo_Fish,1);
-		Npc_RemoveInvItems(hero,ItFo_Fish,1);
+		Npc_RemoveInvItems(hero,ItFo_Fish,2);
 		CreateInvItems(hero,ItFo_FishSoup,1);
 		PrintScreen("Uvařil jsi: Rybí polévku!",-1,-1,FONT_ScreenSmall,2);
 	}
@@ -123,7 +122,7 @@ instance PC_COOKHPII(C_Info)
 	condition = pc_cookhpii_condition;
 	information = pc_cookhpii_info;
 	permanent = 1;
-	description = "Kompot z lučních bobulí (20x lesní bobule)";
+	description = "Kompot z lučních bobulí (20x Luční bobule)";
 };
 
 
@@ -161,7 +160,7 @@ instance PC_COOKSTR(C_Info)
 	condition = pc_cookstr_condition;
 	information = pc_cookstr_info;
 	permanent = 1;
-	description = "Specialní pokrm ze žravých štěnic (3x žravé štěnice, 20x boruvky, 1x dračí kořen)";
+	description = "Speciální pokrm ze žravých štěnic (3x žravé štěnice, 20x borůvky, 1x dračí kořen)";
 };
 
 
@@ -201,7 +200,7 @@ instance PC_COOKDEX(C_Info)
 	condition = pc_cookdex_condition;
 	information = pc_cookdex_info;
 	permanent = 1;
-	description = "Specialní polévka z ústřic (2x Maso ze škeble, 10x Chňapavčí býlí, 1x Gobliní bobule)";
+	description = "Speciální polévka z ústřic (2x Maso ze škeble, 10x Chňapavčí býlí, 1x Gobliní bobule)";
 };
 
 
@@ -221,7 +220,7 @@ func void pc_cookdex_info()
 		Npc_RemoveInvItems(hero,ItPl_Speed_Herb_01,10);
 		Npc_RemoveInvItems(hero,ItPl_Dex_Herb_01,1);
 		CreateInvItems(hero,itfo_cookdex,1);
-		PrintScreen("Uvařil jsi: Specialní polévka z ústřic!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Uvařil jsi: Speciální polévku z ústřic!",-1,-1,FONT_ScreenSmall,2);
 	}
 	else
 	{

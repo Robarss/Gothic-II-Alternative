@@ -29,12 +29,12 @@ instance DJG_713_Biff(Npc_Default)
 func void Rtn_PreStart_713()
 {
 	TA_Smalltalk(8,0,23,0,"OW_DJG_STARTCAMP_01");
-	TA_Smalltalk(23,0,8,0,"OW_DJG_STARTCAMP_01");  
+	TA_Smalltalk(23,0,8,0,"OW_DJG_STARTCAMP_01");
 };
 
 func void Rtn_Start_713()
-{ 
-	TA_Stand_ArmsCrossed(8,0,23,0,"OW_MOVEMENT_BGOBBO1"); //OW_DJG_STARTCAMP_01
+{
+	TA_Stand_ArmsCrossed(8,0,23,0,"OW_MOVEMENT_BGOBBO1");
 	TA_Stand_ArmsCrossed(23,0,8,0,"OW_MOVEMENT_BGOBBO1");
 };
 
@@ -76,7 +76,7 @@ func void Rtn_Stay_AwayFromOC_713()
 
 func void Rtn_RunsToPass_713()
 {
-	TA_RunToWP(8,0,23,0,"OW_DJG_STARTCAMP_01"); //START
+	TA_RunToWP(8,0,23,0,"OW_DJG_STARTCAMP_01");
 	TA_RunToWP(23,0,8,0,"OW_DJG_STARTCAMP_01");
 };
 

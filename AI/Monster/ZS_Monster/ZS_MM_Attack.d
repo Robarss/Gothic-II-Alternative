@@ -33,12 +33,11 @@ func void ZS_MM_Attack()
 
 func int ZS_MM_Attack_Loop()
 {
-	if(Hlp_GetInstanceID(other) == Hlp_GetInstanceID(Mil_310_Stadtwache)) || (Hlp_GetInstanceID(other) == Hlp_GetInstanceID(Mil_333_Stadtwache) || (Hlp_GetInstanceID(other) == Hlp_GetInstanceID(MIL_3333_STADTWACHE)))
-    {
-        
-        return LOOP_END;
-    };
 	var int drg_lh;
+	if((Hlp_GetInstanceID(other) == Hlp_GetInstanceID(Mil_310_Stadtwache)) || ((Hlp_GetInstanceID(other) == Hlp_GetInstanceID(Mil_333_Stadtwache)) || (Hlp_GetInstanceID(other) == Hlp_GetInstanceID(mil_3333_stadtwache))))
+	{
+		return LOOP_END;
+	};
 	Npc_GetTarget(self);
 	if(self.guild == GIL_DRAGON)
 	{
@@ -423,11 +422,14 @@ func int ZS_MM_Attack_Loop()
 				DRG_20 = TRUE;
 			};
 		};
-		self.aivar[AIV_TAPOSITION] += 1;
-		if((self.attribute[ATR_HITPOINTS] < self.attribute[ATR_HITPOINTS_MAX]) && (self.aivar[AIV_TAPOSITION] >= 2))
+		if((self.attribute[ATR_HITPOINTS] < self.attribute[ATR_HITPOINTS_MAX]) && (Npc_GetStateTime(self) > self.aivar[AIV_TAPOSITION]))
 		{
-			self.attribute[ATR_HITPOINTS] += 1;
-			self.aivar[AIV_TAPOSITION] = 0;
+			self.attribute[ATR_HITPOINTS] += 50;  //Regenerace Draků 50 Hp po 1 sek.
+			if(self.attribute[ATR_HITPOINTS] > self.attribute[ATR_HITPOINTS_MAX])
+			{
+				self.attribute[ATR_HITPOINTS] = self.attribute[ATR_HITPOINTS_MAX];
+			};
+			self.aivar[AIV_TAPOSITION] = Npc_GetStateTime(self);
 		};
 	};
 	if((RavenIsDead == TRUE) && (self.guild == GIL_Stoneguardian))

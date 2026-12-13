@@ -394,9 +394,9 @@ func int PC_ItMw_1H_Special_01_Condition()
 
 func void PC_ItMw_1H_Special_01_Info()
 {
-	if((Npc_HasItems(hero,ItMi_Nugget) >= 5) && (Npc_HasItems(hero,ItMiSwordrawhot) >= 1))
+	if((Npc_HasItems(hero,ItMi_Nugget) >= 5) && (Npc_HasItems(hero,ItMiSwordrawhot) >= 2))
 	{
-		Npc_RemoveInvItems(hero,ItMiSwordrawhot,1);
+		Npc_RemoveInvItems(hero,ItMiSwordrawhot,2);
 		Npc_RemoveInvItems(hero,ItMi_Nugget,5);
 		CreateInvItems(hero,ItMw_1H_Special_01,1);
 		Print(PRINT_SmithSuccess);

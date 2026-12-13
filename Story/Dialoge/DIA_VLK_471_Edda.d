@@ -192,18 +192,18 @@ func int dia_edda_learn_condition()
 
 func void dia_edda_learn_info()
 {
-	AI_Output(other,self,"DIA_Edda_Learn_15_00");	//Nauč mě vařit Rybí polévku.
+	AI_Output(other,self,"DIA_Edda_Learn_15_00");	//Nauč mě vařit rybí polévku.
 	if(hero.lp >= 1)
 	{
 		hero.lp = hero.lp - 1;
 		AI_Output(self,other,"DIA_Edda_Learn_12_01");	//Začni tím, že dáš vařit vodu a vložíš do hrnce 2 ryby a zeleninu.
-		AI_Output(self,other,"DIA_Edda_Learn_12_02");	//Jakmile se začne vařit, je důležité aby jsi směs pořád míchal a dochutil.
-		AI_Output(self,other,"DIA_Edda_Learn_12_04");	//Až bude polévka hotová poznáš to díky jehí vůni.
+		AI_Output(self,other,"DIA_Edda_Learn_12_02");	//Jakmile se začne vařit, je důležité, abys směs pořád míchal a dochutil.
+		AI_Output(self,other,"DIA_Edda_Learn_12_04");	//Až bude polévka hotová, poznáš to díky její vůni.
 		Log_CreateTopic(TOPIC_COOK,LOG_NOTE);
 		B_LogEntry(TOPIC_COOK,"Umím uvařit: Rybí polévku.");
-		B_LogEntry(TOPIC_COOK,"Ingredience jsou: 2 kusy Ryb.");
+		B_LogEntry(TOPIC_COOK,"Ingredience jsou: 2 kusy ryb.");
 		KNOWS_FISHSOUP = TRUE;
-		PrintScreen("Naučil ses uvařit: Rybí polévka",-1,-1,"FONT_OLD_20_WHITE.TGA",1);
+		PrintScreen("Naučil ses uvařit: Rybí polévku",-1,-1,"FONT_OLD_20_WHITE.TGA",1);
 	}
 	else
 	{

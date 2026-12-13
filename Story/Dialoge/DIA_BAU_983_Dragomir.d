@@ -295,7 +295,7 @@ instance DIA_DRAGOMIR_LEARNBOW1(C_Info)
 	condition = dia_dragomir_learnbow1_condition;
 	information = dia_dragomir_learnbow1_info;
 	permanent = TRUE;
-	description = "Zakladní výroba  (cena: 5 VB, 500 zlatých)";
+	description = "Základní výroba (cena: 5 VB, 500 zlatých)";
 };
 
 
@@ -309,17 +309,17 @@ func int dia_dragomir_learnbow1_condition()
 
 func void dia_dragomir_learnbow1_info()
 {
-	AI_Output(other,self,"DIA_Dragomir_Learnbow1_15_00");	//Nauč mě zakladní výrobu.
-	if((hero.lp >= 5) && (Npc_HasItems(other,ItMi_Gold) > 500))
+	AI_Output(other,self,"DIA_Dragomir_Learnbow1_15_00");	//Nauč mě základní výrobu.
+	if((hero.lp >= 5) && (Npc_HasItems(other,ItMi_Gold) >= 500))
 	{
 		hero.lp = hero.lp - 5;
 		Npc_RemoveInvItems(hero,ItMi_Gold,500);
 		B_TeachThiefTalent(self,other,NPC_TALENT_BOW_MAKER);
-		AI_Output(self,other,"DIA_Dragomir_Learnbow1_12_01");	//Začni tím, že si na dílně na luky připravíš věci na výrobu.
-		AI_Output(self,other,"DIA_Dragomir_Learnbow1_12_02");	//Potom uděláš tohle a tam to, zbytek pochopíš z nákresu.
+		AI_Output(self,other,"DIA_Dragomir_Learnbow1_12_01");	//Začni tím, že si v dílně na luky připravíš věci na výrobu.
+		AI_Output(self,other,"DIA_Dragomir_Learnbow1_12_02");	//Potom uděláš tohle a tamto, zbytek pochopíš z nákresu.
 		AI_Output(self,other,"DIA_Dragomir_Learnbow1_12_04");	//Nákresy můžeš zakoupit u Bospra a lze ten samý postup použít i na kuše.
 		Log_CreateTopic(TOPIC_BOWHUNT,LOG_NOTE);
-		B_LogEntry(TOPIC_BOWHUNT,"Umím vyrobit Základní luky a kuše.");
+		B_LogEntry(TOPIC_BOWHUNT,"Umím vyrobit základní luky a kuše.");
 		KNOWS_BOWSCROLLSI = TRUE;
 		PrintScreen("Umím vyrobit luky a kuše",-1,-1,"FONT_OLD_20_WHITE.TGA",1);
 	}
@@ -338,7 +338,7 @@ instance DIA_DRAGOMIR_BOWINFO(C_Info)
 	condition = dia_dragomir_bowinfo_condition;
 	information = dia_dragomir_bowinfo_info;
 	permanent = FALSE;
-	description = "Nevíš kde bych se mohl naučit pokročilou a další výrobu luků?";
+	description = "Nevíš, kde bych se mohl naučit pokročilou a další výrobu luků?";
 };
 
 
@@ -352,9 +352,9 @@ func int dia_dragomir_bowinfo_condition()
 
 func void dia_dragomir_bowinfo_info()
 {
-	AI_Output(other,self,"DIA_Dragomir_Bowinfo_12_00");	//Nevíš kde bych se mohl naučit pokročilou a další výrobu luků?
-	AI_Output(self,other,"DIA_Dragomir_Bowinfo_12_01");	//Já umím jen základní a tu mě naučil bosper ale ten učí jen lovce.
-	AI_Output(self,other,"DIA_Dragomir_Bowinfo_12_02");	//Zkus se poptat ostatních lovců po ostrově, třeba ti vyhový.
+	AI_Output(other,self,"DIA_Dragomir_Bowinfo_12_00");	//Nevíš, kde bych se mohl naučit pokročilou a další výrobu luků?
+	AI_Output(self,other,"DIA_Dragomir_Bowinfo_12_01");	//Já umím jen základní a tu mě naučil Bosper, ale ten učí jen lovce.
+	AI_Output(self,other,"DIA_Dragomir_Bowinfo_12_02");	//Zkus se poptat ostatních lovců po ostrově, třeba ti vyhoví.
 };
 
 

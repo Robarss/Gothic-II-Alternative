@@ -13,9 +13,9 @@ instance ITWR_TRAKTAT1(C_Item)
 	material = MAT_LEATHER;
 	scemeName = "MAPSEALED";
 	description = name;
-	text[0] = "Požadavky: 30% boj s jednoručními zbraněmi, cena 5 LP";
+	text[0] = "Požadavky: 30% boj s jednoručními zbraněmi, cena 5 VB";
 	text[2] = "Umožní boj se štítem";
-	text[3] = "Kap. I Obsahuje zakladní zkušenosti ze štítem";
+	text[3] = "Kap. I Obsahuje základní zkušenosti se štítem";
 	text[4] = "";
 	text[5] = NAME_Value;
 	count[5] = value;
@@ -25,16 +25,16 @@ instance ITWR_TRAKTAT1(C_Item)
 
 func void use_traktat1()
 {
-	if((SCATTY_TEACH_PERM1 == FALSE) && (Npc_GetTalentSkill(hero,NPC_TALENT_1H) >= 1) && (hero.lp >= 5))      //if((Cedric_Teach1H == TRUE) && (SCATTY_TEACH_PERM1 == FALSE)) // ((other.lp >= 5) && (Npc_GetTalentSkill(other,NPC_TALENT_1H) >= 1))
-	{
+	if((hero.aivar[AIV_ShieldTactic] == 0) && (hero.HitChance[NPC_TALENT_1H] >= 30) && (hero.lp >= 5)) {
 		hero.lp = hero.lp - 5;
-		SCATTY_TEACH_PERM1 = TRUE;
+		hero.aivar[AIV_ShieldTactic] = 1;
 		B_TeachThiefTalent(other,self,NPC_TALENT_SHIELDD);
 		PrintScreen("Naučil ses: Boj se štítem",-1,-1,FONT_Screen,3);
 		CreateInvItems(hero,itwr_traktat1,1);
-	}
-	else
-	{
+	} else if(hero.aivar[AIV_ShieldTactic] > 0) {
+        PrintScreen("Už to znám!",-1,-1,FONT_Screen,3);
+		CreateInvItems(hero,itwr_traktat1,1);
+    } else {
 		PrintScreen("Nejsem připraven!",-1,-1,FONT_Screen,3);
 		CreateInvItems(hero,itwr_traktat1,1);
 	};
@@ -51,9 +51,9 @@ instance ITWR_TRAKTAT2(C_Item)
 	material = MAT_LEATHER;
 	scemeName = "MAPSEALED";
 	description = name;
-	text[0] = "Požadavky: 60% boj s jednoručními zbraněmi, cena 10 LP";
+	text[0] = "Požadavky: 60% boj s jednoručními zbraněmi, cena 10 VB";
 	text[2] = "Umožní lépe bojovat se štítem.";
-	text[3] = "Kap. II Obsahuje cenné rady pro zkušené bojovníky se štítem. ";
+	text[3] = "Kap. II Obsahuje cenné rady pro bojovníky se štítem. ";
 	text[4] = "";
 	text[5] = NAME_Value;
 	count[5] = value;
@@ -63,17 +63,26 @@ instance ITWR_TRAKTAT2(C_Item)
 
 func void use_traktat2()
 {
-	if((SCATTY_TEACH_PERM2 == FALSE) && (SCATTY_TEACH_PERM1 == TRUE) && (hero.lp >= 10) && (Npc_GetTalentSkill(hero,NPC_TALENT_1H) >= 2)) //Alternativa: (hero.aivar[REAL_TALENT_1H] >= 60)
-	{
+	if((hero.aivar[AIV_ShieldTactic] == 1) && (hero.HitChance[NPC_TALENT_1H] >= 60) && (hero.lp >= 10)) {
 		hero.lp = hero.lp - 10;
-		SCATTY_TEACH_PERM2 = TRUE;
-		AI_UnequipWeapons(hero);
-		B_TeachThiefTalent(other,self,NPC_TALENT_SHIELDD);
+		hero.aivar[AIV_ShieldTactic] = 2;
+		Npc_SetTalentSkill(hero,NPC_TALENT_SHIELDD,2);
+		if(hero.aivar[AIV_ShieldEquipped] == 1)
+		{
+			Mdl_RemoveOverlayMds(hero,"HUMANS_1HST1SH.MDS");
+			Mdl_ApplyOverlayMds(hero,"HUMANS_1HST2SH.MDS");
+			if(hero.aivar[AIV_AcrobaticsEquipped] == 1)
+			{
+				Mdl_RemoveOverlayMds(hero,"Humans_Acrobatic2.MDS");
+				Mdl_ApplyOverlayMds(hero,"Humans_Acrobatic2.MDS");
+			};
+		};
 		PrintScreen("Naučil ses lépe bojovat se štítem",-1,-1,FONT_Screen,3);
 		CreateInvItems(hero,itwr_traktat2,1);
-	}
-	else
-	{
+	} else if(hero.aivar[AIV_ShieldTactic] > 1) {
+        PrintScreen("Už to znám!",-1,-1,FONT_Screen,3);
+		CreateInvItems(hero,itwr_traktat2,1);
+    } else {
 		PrintScreen("Nejsem připraven!",-1,-1,FONT_Screen,3);
 		CreateInvItems(hero,itwr_traktat2,1);
 	};
@@ -90,29 +99,37 @@ instance ITWR_TRAKTAT3(C_Item)
 	material = MAT_LEATHER;
 	scemeName = "MAPSEALED";
 	description = name;
-	text[0] = "Požadavky: 90% boj s jednoručními zbraněmi, cena 15 LP";
+	text[0] = "Požadavky: 90% boj s jednoručními zbraněmi, cena 15 VB";
 	text[2] = "Umožní lépe bojovat se štítem.";
-	text[3] = "Kap. III Obsahuje mistrovské rady pro zkušené bojovníky se štítem. ";
+	text[3] = "Kap. III Obsahuje mistrovské rady pro bojovníky se štítem. ";
 	text[4] = "";
 	text[5] = NAME_Value;
 	count[5] = value;
 	on_state[0] = use_traktat3;
 };
 
-
 func void use_traktat3()
 {
-	if((SCATTY_TEACH_PERM3 == FALSE) && (SCATTY_TEACH_PERM2 == TRUE) && (SCATTY_TEACH_PERM1 == TRUE) && (hero.lp >= 15) && (Npc_GetTalentSkill(hero,NPC_TALENT_1H) >= 3)) //Alternativa: (hero.aivar[REAL_TALENT_1H] >= 90)
-	{
+	if((hero.aivar[AIV_ShieldTactic] == 2) && (hero.HitChance[NPC_TALENT_1H] >= 90) && (hero.lp >= 15)) {
 		hero.lp = hero.lp - 15;
-		SCATTY_TEACH_PERM3 = TRUE;
-		AI_UnequipWeapons(hero);
-		B_TeachThiefTalent(other,self,NPC_TALENT_SHIELDD);
+		hero.aivar[AIV_ShieldTactic] = 3;
+		Npc_SetTalentSkill(hero,NPC_TALENT_SHIELDD,3);
+		if(hero.aivar[AIV_ShieldEquipped] == 1)
+		{
+			Mdl_RemoveOverlayMds(hero,"HUMANS_1HST2SH.MDS");
+			Mdl_ApplyOverlayMds(hero,"HUMANS_1HST3SH.MDS");
+			if(hero.aivar[AIV_AcrobaticsEquipped] == 1)
+			{
+				Mdl_RemoveOverlayMds(hero,"Humans_Acrobatic2.MDS");
+				Mdl_ApplyOverlayMds(hero,"Humans_Acrobatic2.MDS");
+			};
+		};
 		PrintScreen("Naučil ses mistrovsky bojovat se štítem",-1,-1,FONT_Screen,3);
 		CreateInvItems(hero,itwr_traktat3,1);
-	}
-	else
-	{
+	} else if(hero.aivar[AIV_ShieldTactic] > 2) {
+        PrintScreen("Už to znám!",-1,-1,FONT_Screen,3);
+		CreateInvItems(hero,itwr_traktat3,1);
+    } else {
 		PrintScreen("Nejsem připraven!",-1,-1,FONT_Screen,3);
 		CreateInvItems(hero,itwr_traktat3,1);
 	};
@@ -142,11 +159,18 @@ func void use_2x22()
 	var int nDocID;
 	if(Npc_IsPlayer(self))
 	{
-		if((hero.aivar[REAL_TALENT_1H] >= 80) && (hero.aivar[REAL_TALENT_2H] >= 80) && (Lerne_Einhand == TRUE))
+		if((hero.HitChance[NPC_TALENT_1H] >= 80) && (hero.HitChance[NPC_TALENT_2H] >= 80) && (Lerne_Einhand == TRUE) && (Lerne_Zweihand == TRUE))
 		{
-			TEACH_2X2_01 = TRUE;
-			B_TeachThiefTalent(other,self,NPC_TALENT_2X2WEAPONS);
-			Snd_Play("LevelUP");
+			if(TEACH_2X2_01 == FALSE)
+			{
+				TEACH_2X2_01 = TRUE;
+				B_TeachThiefTalent(other,self,NPC_TALENT_2X2WEAPONS);
+				Snd_Play("LevelUP");
+			};
+		}
+		else if(TEACH_2X2_01 == FALSE)
+		{
+			PrintScreen("Nesplňuješ požadavky (80 % 1H, 80 % 2H a obě knihy o umění boje).", -1, -1, FONT_ScreenSmall, 3);
 		};
 	};
 	nDocID = Doc_Create();
@@ -159,13 +183,13 @@ func void use_2x22()
 	Doc_PrintLines(nDocID,0,"Jižanské umění dvou zbraní");
 	Doc_SetFont(nDocID,0,FONT_Book);
 	Doc_PrintLine(nDocID,0,"");
-	Doc_PrintLines(nDocID,0,"K pochopení tohoto umění musí uživatel znát Jižanské umění obrany a být naprostý MISTR v jednoručními a obouručními zbraněmi.");
+	Doc_PrintLines(nDocID,0,"K pochopení tohoto umění musí uživatel znát jižanské umění obrany, blok obouruční zbraní a být naprostým mistrem v boji s jednoručními a obouručními zbraněmi.");
 	Doc_SetMargins(nDocID,-1,30,20,275,20,1);
 	Doc_SetFont(nDocID,1,FONT_BookHeadline);
 	Doc_PrintLine(nDocID,1,"");
 	Doc_SetFont(nDocID,1,FONT_Book);
 	Doc_PrintLine(nDocID,1,"");
-	Doc_PrintLines(nDocID,1,"Sepsal Ugrasal z ishtary, mistr dvou zbraní.");
+	Doc_PrintLines(nDocID,1,"Sepsal Ugrasal z Ishtary, mistr dvou zbraní.");
 	Doc_PrintLine(nDocID,1,"");
 	Doc_Show(nDocID);
 };
@@ -209,11 +233,21 @@ func void equip_twoh2()
 		AI_UnequipWeapons(hero);
 		PrintScreen("Neumím používat dvě zbraně!",-1,-1,FONT_Screen,3);
 	};
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 func void unequip_twoh2()
 {
 	Mdl_RemoveOverlayMds(self,"HUM_2X2.MDS");
+    if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 
@@ -645,7 +679,7 @@ instance IT82X28(C_Item)
 	cond_value[2] = 70;
 	on_equip = Equip_1H_06;
 	on_unequip = UnEquip_1H_06;
-	visual = "ItMw_065_1h_sword_bastard_04.3ds";
+	visual = "ItMw_045_1h_Sword_long_04.3ds";
 	description = name;
 	text[0] = "Pro pravou ruku";
 	text[2] = NAME_Damage;
@@ -812,4 +846,3 @@ instance IT2X33(C_Item)
 	text[5] = NAME_Value;
 	count[5] = value;
 };
-

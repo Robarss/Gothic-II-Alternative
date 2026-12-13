@@ -32,8 +32,8 @@ instance ItMW_Addon_Stab01(C_Item)
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
 	value = Value_Stab01;
-	damageTotal = Damage_Stab01;
-	damagetype = DAM_BLUNT;
+	damagetype = DAM_MAGIC;
+	damage[DAM_INDEX_MAGIC] = Damage_Stab01;
 	range = Range_Stab01;
 	on_equip = equip_tab01;
 	on_unequip = unequip_tab01;
@@ -42,10 +42,10 @@ instance ItMW_Addon_Stab01(C_Item)
 	visual = "ITMW_ADDON_STAB01_NEW.3DS";
 	effect = "";
 	description = "Hůl mágů Ohně";
-	text[0] = NAME_Damage;
-	count[0] = damageTotal;
+	text[1] = "Magické poškození:";
+	count[1] = damage[DAM_INDEX_MAGIC];
 	text[2] = NAME_Bonus_Mana;
-	count[2] = 80;
+	count[2] = 50;
 	text[3] = NAME_Mana_needed;
 	count[3] = cond_value[2];
 	text[4] = NAME_TwoHanded;
@@ -56,33 +56,40 @@ instance ItMW_Addon_Stab01(C_Item)
 
 func void equip_tab01()
 {
+	self.aivar[AIV_StaffEquipped] = 1;
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_MANA_MAX,80);
-		Npc_ChangeAttribute(self,ATR_MANA,80);
+		Npc_ChangeAttribute(self,ATR_MANA_MAX,50);
+		Npc_ChangeAttribute(self,ATR_MANA,50);
 	};
-	if(hero.aivar[REAL_TALENT_2H] >= 90)
+	if(self.HitChance[NPC_TALENT_2H] >= 90)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_SPST2.MDS");
 	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 60)
+	else if(self.HitChance[NPC_TALENT_2H] >= 60)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_2HST3.MDS");
 	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 30)
+	else if(self.HitChance[NPC_TALENT_2H] >= 30)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_SPST1.MDS");
+	};
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
 	};
 };
 
 func void unequip_tab01()
 {
+	self.aivar[AIV_StaffEquipped] = 0;
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_MANA_MAX,-80);
-		if(self.attribute[ATR_MANA] >= 80)
+		Npc_ChangeAttribute(self,ATR_MANA_MAX,-50);
+		if(self.attribute[ATR_MANA] >= 50)
 		{
-			Npc_ChangeAttribute(self,ATR_MANA,-80);
+			Npc_ChangeAttribute(self,ATR_MANA,-50);
 		}
 		else
 		{
@@ -92,6 +99,11 @@ func void unequip_tab01()
 	Mdl_RemoveOverlayMds(self,"HUMANS_SPST2.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_2HST3.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_SPST1.MDS");
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 
@@ -102,8 +114,8 @@ instance ItMW_Addon_Stab02(C_Item)
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
 	value = Value_Stab02;
-	damageTotal = Damage_Stab02;
-	damagetype = DAM_BLUNT;
+	damagetype = DAM_MAGIC;
+	damage[DAM_INDEX_MAGIC] = Damage_Stab02;
 	range = Range_Stab02;
 	on_equip = Equip_Zauberstab;
 	on_unequip = UnEquip_Zauberstab;
@@ -112,10 +124,10 @@ instance ItMW_Addon_Stab02(C_Item)
 	visual = "ItMW_MageStaff_Good_2H_02.3DS";
 	effect = "SPELLFX_MAGESTAFF2";
 	description = name;
-	text[0] = NAME_Damage;
-	count[0] = damageTotal;
+	text[1] = "Magické poškození:";
+	count[1] = damage[DAM_INDEX_MAGIC];
 	text[2] = NAME_Bonus_Mana;
-	count[2] = 30;
+	count[2] = 15;
 	text[3] = NAME_Mana_needed;
 	count[3] = cond_value[2];
 	text[4] = NAME_TwoHanded;
@@ -126,33 +138,40 @@ instance ItMW_Addon_Stab02(C_Item)
 
 func void Equip_Zauberstab()
 {
+	self.aivar[AIV_StaffEquipped] = 1;
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_MANA_MAX,30);
-		Npc_ChangeAttribute(self,ATR_MANA,30);
+		Npc_ChangeAttribute(self,ATR_MANA_MAX,15);
+		Npc_ChangeAttribute(self,ATR_MANA,15);
 	};
-	if(hero.aivar[REAL_TALENT_2H] >= 90)
+	if(self.HitChance[NPC_TALENT_2H] >= 90)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_SPST2.MDS");
 	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 60)
+	else if(self.HitChance[NPC_TALENT_2H] >= 60)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_2HST3.MDS");
 	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 30)
+	else if(self.HitChance[NPC_TALENT_2H] >= 30)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_SPST1.MDS");
+	};
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
 	};
 };
 
 func void UnEquip_Zauberstab()
 {
+	self.aivar[AIV_StaffEquipped] = 0;
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_MANA_MAX,-30);
-		if(self.attribute[ATR_MANA] >= 30)
+		Npc_ChangeAttribute(self,ATR_MANA_MAX,-15);
+		if(self.attribute[ATR_MANA] >= 15)
 		{
-			Npc_ChangeAttribute(self,ATR_MANA,-30);
+			Npc_ChangeAttribute(self,ATR_MANA,-15);
 		}
 		else
 		{
@@ -162,6 +181,11 @@ func void UnEquip_Zauberstab()
 	Mdl_RemoveOverlayMds(self,"HUMANS_SPST2.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_2HST3.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_SPST1.MDS");
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 
@@ -199,8 +223,8 @@ instance ItMW_Addon_Stab04(C_Item)
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
 	value = Value_Stab04;
-	damageTotal = Damage_Stab04;
-	damagetype = DAM_BLUNT;
+	damagetype = DAM_MAGIC;
+	damage[DAM_INDEX_MAGIC] = Damage_Stab04;
 	range = Range_Stab04;
 	on_equip = equip_tab04;
 	on_unequip = unequip_tab04;
@@ -209,148 +233,8 @@ instance ItMW_Addon_Stab04(C_Item)
 	visual = "FIRE_STAFF.3DS";
 	effect = "SPELLFX_WEAKGLIMMER";
 	description = "Hůl světla";
-	text[0] = NAME_Damage;
-	count[0] = damageTotal;
-	text[2] = NAME_Bonus_Mana;
-	count[2] = 120;
-	text[3] = NAME_Mana_needed;
-	count[3] = cond_value[2];
-	text[4] = NAME_TwoHanded;
-	text[5] = NAME_Value;
-	count[5] = value;
-};
-
-
-func void equip_tab04()
-{
-	if(Npc_IsPlayer(self))
-	{
-		Npc_ChangeAttribute(self,ATR_MANA_MAX,120);
-		Npc_ChangeAttribute(self,ATR_MANA,120);
-	};
-	if(hero.aivar[REAL_TALENT_2H] >= 90)
-	{
-		Mdl_ApplyOverlayMds(self,"HUMANS_SPST2.MDS");
-	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 60)
-	{
-		Mdl_ApplyOverlayMds(self,"HUMANS_2HST3.MDS");
-	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 30)
-	{
-		Mdl_ApplyOverlayMds(self,"HUMANS_SPST1.MDS");
-	};
-};
-
-func void unequip_tab04()
-{
-	if(Npc_IsPlayer(self))
-	{
-		Npc_ChangeAttribute(self,ATR_MANA_MAX,-120);
-		if(self.attribute[ATR_MANA] >= 120)
-		{
-			Npc_ChangeAttribute(self,ATR_MANA,-120);
-		}
-		else
-		{
-			self.attribute[ATR_MANA] = 0;
-		};
-	};
-	Mdl_RemoveOverlayMds(self,"HUMANS_SPST2.MDS");
-	Mdl_RemoveOverlayMds(self,"HUMANS_2HST3.MDS");
-	Mdl_RemoveOverlayMds(self,"HUMANS_SPST1.MDS");
-};
-
-
-instance ITMW_ADDON_STAFFB(C_Item)
-{
-	name = "Hůl Temnoty";
-	mainflag = ITEM_KAT_NF;
-	flags = ITEM_2HD_AXE;
-	material = MAT_WOOD;
-	value = Value_Stab04;
-	damageTotal = Damage_Stab04;
-	damagetype = DAM_BLUNT;
-	range = Range_Stab04;
-	on_equip = equip_staffb;
-	on_unequip = unequip_staffb;
-	cond_atr[2] = ATR_MANA_MAX;
-	cond_value[2] = Condition_Stab04;
-	visual = "STAFF_BELIAR.3DS";
-	effect = "SPELLFX_FIRESWORDBLACK";
-	description = "Hůl Temnoty";
-	text[0] = NAME_Damage;
-	count[0] = damageTotal;
-	text[2] = NAME_Bonus_Mana;
-	count[2] = 120;
-	text[3] = NAME_Mana_needed;
-	count[3] = cond_value[2];
-	text[4] = NAME_TwoHanded;
-	text[5] = NAME_Value;
-	count[5] = value;
-};
-
-
-func void equip_staffb()
-{
-	if(Npc_IsPlayer(self))
-	{
-		Npc_ChangeAttribute(self,ATR_MANA_MAX,120);
-		Npc_ChangeAttribute(self,ATR_MANA,120);
-	};
-	if(hero.aivar[REAL_TALENT_2H] >= 90)
-	{
-		Mdl_ApplyOverlayMds(self,"HUMANS_SPST2.MDS");
-	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 60)
-	{
-		Mdl_ApplyOverlayMds(self,"HUMANS_2HST3.MDS");
-	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 30)
-	{
-		Mdl_ApplyOverlayMds(self,"HUMANS_SPST1.MDS");
-	};
-};
-
-func void unequip_staffb()
-{
-	if(Npc_IsPlayer(self))
-	{
-		Npc_ChangeAttribute(self,ATR_MANA_MAX,-120);
-		if(self.attribute[ATR_MANA] >= 120)
-		{
-			Npc_ChangeAttribute(self,ATR_MANA,-120);
-		}
-		else
-		{
-			self.attribute[ATR_MANA] = 0;
-		};
-	};
-	Mdl_RemoveOverlayMds(self,"HUMANS_SPST2.MDS");
-	Mdl_RemoveOverlayMds(self,"HUMANS_2HST3.MDS");
-	Mdl_RemoveOverlayMds(self,"HUMANS_SPST1.MDS");
-};
-
-
-instance ItMW_Addon_Stab05(C_Item)
-{
-	name = "Hůl Arcimága vody";
-	mainflag = ITEM_KAT_NF;
-	flags = ITEM_2HD_AXE;
-	material = MAT_WOOD;
-	value = Value_Stab05;
-	damageTotal = Damage_Stab05;
-	damagetype = DAM_BLUNT;
-	range = Range_Stab05;
-	on_equip = equip_tab05;
-	on_unequip = unequip_tab05;
-	cond_atr[2] = ATR_MANA_MAX;
-	cond_value[2] = Condition_Stab05;
-	visual = "WATER_STAFF.3DS";
-	effect = "SPELLFX_MAGESTAFF5";
-	description = name;
-	text[0] = NAME_Damage;
-	count[0] = damageTotal;
+	text[1] = "Magické poškození:";
+	count[1] = damage[DAM_INDEX_MAGIC];
 	text[2] = NAME_Bonus_Mana;
 	count[2] = 80;
 	text[3] = NAME_Mana_needed;
@@ -361,29 +245,36 @@ instance ItMW_Addon_Stab05(C_Item)
 };
 
 
-func void equip_tab05()
+func void equip_tab04()
 {
+	self.aivar[AIV_StaffEquipped] = 1;
 	if(Npc_IsPlayer(self))
 	{
 		Npc_ChangeAttribute(self,ATR_MANA_MAX,80);
 		Npc_ChangeAttribute(self,ATR_MANA,80);
 	};
-	if(hero.aivar[REAL_TALENT_2H] >= 90)
+	if(self.HitChance[NPC_TALENT_2H] >= 90)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_SPST2.MDS");
 	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 60)
+	else if(self.HitChance[NPC_TALENT_2H] >= 60)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_2HST3.MDS");
 	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 30)
+	else if(self.HitChance[NPC_TALENT_2H] >= 30)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_SPST1.MDS");
 	};
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
-func void unequip_tab05()
+func void unequip_tab04()
 {
+	self.aivar[AIV_StaffEquipped] = 0;
 	if(Npc_IsPlayer(self))
 	{
 		Npc_ChangeAttribute(self,ATR_MANA_MAX,-80);
@@ -399,6 +290,175 @@ func void unequip_tab05()
 	Mdl_RemoveOverlayMds(self,"HUMANS_SPST2.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_2HST3.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_SPST1.MDS");
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
+};
+
+
+instance ITMW_ADDON_STAFFB(C_Item)
+{
+	name = "Hůl Temnoty";
+	mainflag = ITEM_KAT_NF;
+	flags = ITEM_2HD_AXE;
+	material = MAT_WOOD;
+	value = Value_Stab04;
+	damagetype = DAM_MAGIC;
+	damage[DAM_INDEX_MAGIC] = Damage_Stab04;
+	range = Range_Stab04;
+	on_equip = equip_staffb;
+	on_unequip = unequip_staffb;
+	cond_atr[2] = ATR_MANA_MAX;
+	cond_value[2] = Condition_Stab04;
+	visual = "STAFF_BELIAR.3DS";
+	effect = "SPELLFX_FIRESWORDBLACK";
+	description = "Hůl Temnoty";
+	text[1] = "Magické poškození:";
+	count[1] = damage[DAM_INDEX_MAGIC];
+	text[2] = NAME_Bonus_Mana;
+	count[2] = 100;
+	text[3] = NAME_Mana_needed;
+	count[3] = cond_value[2];
+	text[4] = NAME_TwoHanded;
+	text[5] = NAME_Value;
+	count[5] = value;
+};
+
+
+func void equip_staffb()
+{
+	self.aivar[AIV_StaffEquipped] = 1;
+	if(Npc_IsPlayer(self))
+	{
+		Npc_ChangeAttribute(self,ATR_MANA_MAX,100);
+		Npc_ChangeAttribute(self,ATR_MANA,100);
+	};
+	if(self.HitChance[NPC_TALENT_2H] >= 90)
+	{
+		Mdl_ApplyOverlayMds(self,"HUMANS_SPST2.MDS");
+	}
+	else if(self.HitChance[NPC_TALENT_2H] >= 60)
+	{
+		Mdl_ApplyOverlayMds(self,"HUMANS_2HST3.MDS");
+	}
+	else if(self.HitChance[NPC_TALENT_2H] >= 30)
+	{
+		Mdl_ApplyOverlayMds(self,"HUMANS_SPST1.MDS");
+	};
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
+};
+
+func void unequip_staffb()
+{
+	self.aivar[AIV_StaffEquipped] = 0;
+	if(Npc_IsPlayer(self))
+	{
+		Npc_ChangeAttribute(self,ATR_MANA_MAX,-100);
+		if(self.attribute[ATR_MANA] >= 100)
+		{
+			Npc_ChangeAttribute(self,ATR_MANA,-100);
+		}
+		else
+		{
+			self.attribute[ATR_MANA] = 0;
+		};
+	};
+	Mdl_RemoveOverlayMds(self,"HUMANS_SPST2.MDS");
+	Mdl_RemoveOverlayMds(self,"HUMANS_2HST3.MDS");
+	Mdl_RemoveOverlayMds(self,"HUMANS_SPST1.MDS");
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
+};
+
+
+instance ItMW_Addon_Stab05(C_Item)
+{
+	name = "Hůl Arcimága vody";
+	mainflag = ITEM_KAT_NF;
+	flags = ITEM_2HD_AXE;
+	material = MAT_WOOD;
+	value = Value_Stab05;
+	damagetype = DAM_MAGIC;
+	damage[DAM_INDEX_MAGIC] = Damage_Stab05;
+	range = Range_Stab05;
+	on_equip = equip_tab05;
+	on_unequip = unequip_tab05;
+	cond_atr[2] = ATR_MANA_MAX;
+	cond_value[2] = Condition_Stab05;
+	visual = "WATER_STAFF.3DS";
+	effect = "SPELLFX_MAGESTAFF5";
+	description = name;
+	text[1] = "Magické poškození:";
+	count[1] = damage[DAM_INDEX_MAGIC];
+	text[2] = NAME_Bonus_Mana;
+	count[2] = 80;
+	text[3] = NAME_Mana_needed;
+	count[3] = cond_value[2];
+	text[4] = NAME_TwoHanded;
+	text[5] = NAME_Value;
+	count[5] = value;
+};
+
+
+func void equip_tab05()
+{
+	self.aivar[AIV_StaffEquipped] = 1;
+	if(Npc_IsPlayer(self))
+	{
+		Npc_ChangeAttribute(self,ATR_MANA_MAX,80);
+		Npc_ChangeAttribute(self,ATR_MANA,80);
+	};
+	if(self.HitChance[NPC_TALENT_2H] >= 90)
+	{
+		Mdl_ApplyOverlayMds(self,"HUMANS_SPST2.MDS");
+	}
+	else if(self.HitChance[NPC_TALENT_2H] >= 60)
+	{
+		Mdl_ApplyOverlayMds(self,"HUMANS_2HST3.MDS");
+	}
+	else if(self.HitChance[NPC_TALENT_2H] >= 30)
+	{
+		Mdl_ApplyOverlayMds(self,"HUMANS_SPST1.MDS");
+	};
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
+};
+
+func void unequip_tab05()
+{
+	self.aivar[AIV_StaffEquipped] = 0;
+	if(Npc_IsPlayer(self))
+	{
+		Npc_ChangeAttribute(self,ATR_MANA_MAX,-80);
+		if(self.attribute[ATR_MANA] >= 80)
+		{
+			Npc_ChangeAttribute(self,ATR_MANA,-80);
+		}
+		else
+		{
+			self.attribute[ATR_MANA] = 0;
+		};
+	};
+	Mdl_RemoveOverlayMds(self,"HUMANS_SPST2.MDS");
+	Mdl_RemoveOverlayMds(self,"HUMANS_2HST3.MDS");
+	Mdl_RemoveOverlayMds(self,"HUMANS_SPST1.MDS");
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 
@@ -409,8 +469,8 @@ instance ITMW_ADDON_STAB06(C_Item)
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
 	value = VALUE_STAB06;
-	damageTotal = DAMAGE_STAB06;
-	damagetype = DAM_BLUNT;
+	damagetype = DAM_MAGIC;
+	damage[DAM_INDEX_MAGIC] = DAMAGE_STAB06;
 	range = RANGE_STAB06;
 	on_equip = equip_tab06;
 	on_unequip = unequip_tab06;
@@ -419,8 +479,8 @@ instance ITMW_ADDON_STAB06(C_Item)
 	visual = "ITMW_ADDON_STAB04_NEW.3DS";
 	effect = "";
 	description = name;
-	text[0] = NAME_Damage;
-	count[0] = damageTotal;
+	text[1] = "Magické poškození:";
+	count[1] = damage[DAM_INDEX_MAGIC];
 	text[2] = NAME_Bonus_Mana;
 	count[2] = 50;
 	text[3] = NAME_Mana_needed;
@@ -433,27 +493,34 @@ instance ITMW_ADDON_STAB06(C_Item)
 
 func void equip_tab06()
 {
+	self.aivar[AIV_StaffEquipped] = 1;
 	if(Npc_IsPlayer(self))
 	{
 		Npc_ChangeAttribute(self,ATR_MANA_MAX,50);
 		Npc_ChangeAttribute(self,ATR_MANA,50);
 	};
-	if(hero.aivar[REAL_TALENT_2H] >= 90)
+	if(self.HitChance[NPC_TALENT_2H] >= 90)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_SPST2.MDS");
 	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 60)
+	else if(self.HitChance[NPC_TALENT_2H] >= 60)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_2HST3.MDS");
 	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 30)
+	else if(self.HitChance[NPC_TALENT_2H] >= 30)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_SPST1.MDS");
+	};
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
 	};
 };
 
 func void unequip_tab06()
 {
+	self.aivar[AIV_StaffEquipped] = 0;
 	if(Npc_IsPlayer(self))
 	{
 		Npc_ChangeAttribute(self,ATR_MANA_MAX,-50);
@@ -469,6 +536,11 @@ func void unequip_tab06()
 	Mdl_RemoveOverlayMds(self,"HUMANS_SPST2.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_2HST3.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_SPST1.MDS");
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 
@@ -479,8 +551,8 @@ instance ITMW_ADDON_STAB07(C_Item)
 	flags = ITEM_2HD_AXE;
 	material = MAT_WOOD;
 	value = VALUE_STAB07;
-	damageTotal = DAMAGE_STAB07;
-	damagetype = DAM_BLUNT;
+	damagetype = DAM_MAGIC;
+	damage[DAM_INDEX_MAGIC] = DAMAGE_STAB07;
 	range = RANGE_STAB07;
 	on_equip = equip_tab07;
 	on_unequip = unequip_tab07;
@@ -489,10 +561,10 @@ instance ITMW_ADDON_STAB07(C_Item)
 	visual = "ITMW_2H_G3_STAFFFIRE_01.3DS";
 	effect = "";
 	description = "Magická hůl ohně ";
-	text[0] = NAME_Damage;
-	count[0] = damageTotal;
+	text[1] = "Magické poškození:";
+	count[1] = damage[DAM_INDEX_MAGIC];
 	text[2] = NAME_Bonus_Mana;
-	count[2] = 60;
+	count[2] = 35;
 	text[3] = NAME_Mana_needed;
 	count[3] = cond_value[2];
 	text[4] = NAME_TwoHanded;
@@ -503,33 +575,40 @@ instance ITMW_ADDON_STAB07(C_Item)
 
 func void equip_tab07()
 {
+	self.aivar[AIV_StaffEquipped] = 1;
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_MANA_MAX,60);
-		Npc_ChangeAttribute(self,ATR_MANA,60);
+		Npc_ChangeAttribute(self,ATR_MANA_MAX,35);
+		Npc_ChangeAttribute(self,ATR_MANA,35);
 	};
-	if(hero.aivar[REAL_TALENT_2H] >= 90)
+	if(self.HitChance[NPC_TALENT_2H] >= 90)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_SPST2.MDS");
 	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 60)
+	else if(self.HitChance[NPC_TALENT_2H] >= 60)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_2HST3.MDS");
 	}
-	else if(hero.aivar[REAL_TALENT_2H] >= 30)
+	else if(self.HitChance[NPC_TALENT_2H] >= 30)
 	{
 		Mdl_ApplyOverlayMds(self,"HUMANS_SPST1.MDS");
+	};
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
 	};
 };
 
 func void unequip_tab07()
 {
+	self.aivar[AIV_StaffEquipped] = 0;
 	if(Npc_IsPlayer(self))
 	{
-		Npc_ChangeAttribute(self,ATR_MANA_MAX,-60);
-		if(self.attribute[ATR_MANA] >= 60)
+		Npc_ChangeAttribute(self,ATR_MANA_MAX,-35);
+		if(self.attribute[ATR_MANA] >= 35)
 		{
-			Npc_ChangeAttribute(self,ATR_MANA,-60);
+			Npc_ChangeAttribute(self,ATR_MANA,-35);
 		}
 		else
 		{
@@ -539,6 +618,11 @@ func void unequip_tab07()
 	Mdl_RemoveOverlayMds(self,"HUMANS_SPST2.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_2HST3.MDS");
 	Mdl_RemoveOverlayMds(self,"HUMANS_SPST1.MDS");
+	if(self.aivar[AIV_AcrobaticsEquipped] == 1)
+	{
+		Mdl_RemoveOverlayMds(self,"Humans_Acrobatic2.MDS");
+		Mdl_ApplyOverlayMds(self,"Humans_Acrobatic2.MDS");
+	};
 };
 
 

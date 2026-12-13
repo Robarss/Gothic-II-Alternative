@@ -196,7 +196,7 @@ instance DIA_Biff_ARBEITEN(C_Info)
 
 func int DIA_Biff_ARBEITEN_Condition()
 {
-	if((DJG_BiffParty == FALSE) && Npc_KnowsInfo(other,DIA_Biff_HALLO) && Npc_KnowsInfo(other,DIA_Garond_BACKINKAP4) && (DJG_Biff_Stay == FALSE)) 
+	if((DJG_BiffParty == FALSE) && Npc_KnowsInfo(other,DIA_Biff_HALLO) && Npc_KnowsInfo(other,DIA_Garond_BACKINKAP4) && (DJG_Biff_Stay == FALSE))
 	{
 		return TRUE;
 	};

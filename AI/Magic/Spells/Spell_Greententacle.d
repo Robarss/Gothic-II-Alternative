@@ -8,7 +8,7 @@ instance Spell_Greententacle(C_Spell_Proto)
 	damage_per_level = 30;
 	targetCollectAlgo = TARGET_COLLECT_FOCUS;
 	targetCollectRange = 1500;
-	spellType = SPELL_NEUTRAL;	
+	spellType = SPELL_NEUTRAL;
 };
 
 

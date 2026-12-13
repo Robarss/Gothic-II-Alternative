@@ -743,8 +743,8 @@ func int dia_xardas_sellwhat_condition()
 func void dia_xardas_sellwhat_info()
 {
 	AI_Output(other,self,"DIA_Xardas_SellWhat_15_00");	//Nemohl bys pro mě zjednodušit teleportaci?
-	AI_Output(self,other,"DIA_Xardas_SellWhat_09_01");	//Asi vím co myslíš, vytvořím růnu která si bude pamatovat ostatní teleportační růny, jen my přines obyčejnou růnu a máš to mít.
-	AI_Output(self,other,"DIA_Xardas_SellWhat_09_02");	//Potom stačí jen použít novou růnu a tvá růna si to zapamatuje, takže už nebudeš muset hledat jiné růnové kameny.
+	AI_Output(self,other,"DIA_Xardas_SellWhat_09_01");	//Asi vím, co myslíš. Vytvořím runu, která si bude pamatovat ostatní teleportační runy. Jen mi přines obyčejnou runu a máš to mít
+	AI_Output(self,other,"DIA_Xardas_SellWhat_09_02");	//Potom stačí jen použít novou runu a tvá runa si to zapamatuje, takže už nebudeš muset hledat jiné runové kameny.
 };
 
 
@@ -757,7 +757,7 @@ instance DIA_XARDAS_TELRUN(C_Info)
 	condition = dia_xardas_telrun_condition;
 	information = dia_xardas_telrun_info;
 	permanent = TRUE;
-	description = "Vylepšit růnovou telepotraci (1x růnový kámen)";
+	description = "Vylepšit runovou teleportaci (1x runový kámen)";
 };
 
 
@@ -771,17 +771,17 @@ func int dia_xardas_telrun_condition()
 
 func void dia_xardas_telrun_info()
 {
-	AI_Output(other,self,"DIA_Xardas_TELRUN_15_00");	//Tak tady je růnoví kámen.
+	AI_Output(other,self,"DIA_Xardas_TELRUN_15_00");	//Tak tady je runový kámen.
 	if(B_GiveInvItems(other,self,ItMi_RuneBlank,1))
 	{
-		AI_Output(self,other,"DIA_Xardas_TELRUN_09_01");	//Hlavně to nestrať není to samořejmost.
+		AI_Output(self,other,"DIA_Xardas_TELRUN_09_01");	//Hlavně to neztrať, není to samozřejmost.
 		CreateInvItems(other,ItRu_TeleportOWDemonTower,1);
 		AI_PrintScreen("Teleportační růna získána.",-1,YPOS_ItemTaken,FONT_ScreenSmall,2);
 		XARDAS_LEATHERBOUGHT = TRUE;
 	}
 	else
 	{
-		AI_Output(self,other,"DIA_Xardas_TELRUN_09_02");	//Bez obyčejného růnového kamene ti jí nevyrobím.
+		AI_Output(self,other,"DIA_Xardas_TELRUN_09_02");	//Bez obyčejného runového kamene ti ji nevyrobím.
 	};
 };
 

@@ -1050,7 +1050,7 @@ func void DIA_Andre_JOIN_Yes()
 	Npc_ExchangeRoutine(Lothar,"START");
 	AI_Output(self,other,"DIA_Andre_JOIN_Yes_08_02");	//Tady máš svou zbroj a helmu.
 	B_GiveInvItems(self,other,ITAR_Mil_L,1);
-	B_GiveInvItems(self,other,ITHL_HELMx22,1);
+	B_GiveInvItems(self,other,ithl_helmx22,1);
 	AI_Output(self,other,"DIA_Andre_JOIN_Yes_08_03");	//Nos ji hrdě a důstojně.
 	SLD_Aufnahme = LOG_OBSOLETE;
 	KDF_Aufnahme = LOG_OBSOLETE;

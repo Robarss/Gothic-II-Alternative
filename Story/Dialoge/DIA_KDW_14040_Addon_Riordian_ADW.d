@@ -662,7 +662,7 @@ func void DIA_Riordian_ADW_TeachAlchemy_Info()
 	};
 	if(PLAYER_TALENT_ALCHEMY[POTION_Perm_STR] == FALSE)
 	{
-		Info_AddChoice(DIA_Riordian_ADW_TeachAlchemy,B_BuildLearnString("Elixír síly",B_GetLearnCostTalent(other,NPC_TALENT_ALCHEMY,POTION_Perm_STR)),DIA_Riordian_ADW_TeachAlchemy_Perm_STR);
+		Info_AddChoice(DIA_Riordian_ADW_TeachAlchemy,B_BuildLearnString("Elixír síly",B_GetLearnCostTalent(other,NPC_TALENT_ALCHEMY,POTION_Perm_STR)),dia_riordian_adw_teachalchemy_perm_str);
 		talente = talente + 1;
 	};
 	if(talente > 0)
@@ -727,7 +727,7 @@ func void DIA_Riordian_ADW_TeachAlchemy_Perm_Mana()
 	Info_ClearChoices(DIA_Riordian_ADW_TeachAlchemy);
 };
 
-func void DIA_Riordian_ADW_TeachAlchemy_Perm_STR()
+func void dia_riordian_adw_teachalchemy_perm_str()
 {
 	B_TeachPlayerTalentAlchemy(self,other,POTION_Perm_STR);
 	Info_ClearChoices(DIA_Riordian_ADW_TeachAlchemy);

@@ -43,4 +43,9 @@ func void Rtn_Follow_602()
 	TA_Follow_Player(8,0,20,0,"NW_TROLLAREA_PATH_13");
 	TA_Follow_Player(20,0,8,0,"NW_TROLLAREA_PATH_13");
 };
+func void Rtn_Taverne_602()
+{
+	TA_Stand_Drinking(8,0,20,0,"NW_TAVERNE_IN_03");
+	TA_Stand_Drinking(20,0,8,0,"NW_TAVERNE_IN_03");
+};
 

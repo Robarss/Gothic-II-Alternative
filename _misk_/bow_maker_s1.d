@@ -51,7 +51,7 @@ instance PC_BOW1(C_Info)
 	condition = pc_bow1_condition;
 	information = pc_bow1_info;
 	permanent = 1;
-	description = "Luk Měsíc (1x Dřevo na výrobu, 1x Tětiva, 2x priskyřice)";
+	description = "Luk Měsíc (1x Dřevo na výrobu, 1x Tětiva, 2x Pryskyřice)";
 };
 
 
@@ -71,11 +71,11 @@ func void pc_bow1_info()
 		Npc_RemoveInvItems(hero,itmi_woodmaker02,1);
 		Npc_RemoveInvItems(hero,ItMi_Pitch,2);
 		CreateInvItems(hero,itrw_bowmaker1,1);
-		PrintScreen("Vyrobil jsi: Měsíc!",-1,-1,FONT_ScreenSmall,2);  
+		PrintScreen("Vyrobil jsi: Měsíc!",-1,-1,FONT_ScreenSmall,2);
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -91,7 +91,7 @@ instance PC_BOW2(C_Info)
 	condition = pc_bow2_condition;
 	information = pc_bow2_info;
 	permanent = 1;
-	description = "Luk Vítr (1x Dřevo na výrobu, 1x Tětiva, 2x zuby)";
+	description = "Luk Vítr (1x Dřevo na výrobu, 1x Tětiva, 2x Zuby)";
 };
 
 
@@ -115,7 +115,7 @@ func void pc_bow2_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -155,7 +155,7 @@ func void pc_bow3_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -195,7 +195,7 @@ func void pc_bow4_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -231,11 +231,11 @@ func void pc_bow5_info()
 		Npc_RemoveInvItems(hero,itmi_woodmaker02,3);
 		Npc_RemoveInvItems(hero,itmi_smar,1);
 		CreateInvItems(hero,itrw_bowmaker5,1);
-		PrintScreen("Vyrobil jsi: Tichá smrt!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Vyrobil jsi: Tichou smrt!",-1,-1,FONT_ScreenSmall,2);
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -275,7 +275,7 @@ func void pc_bow6_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -311,11 +311,11 @@ func void pc_crossbow1_info()
 		Npc_RemoveInvItems(hero,itmi_woodmaker02,1);
 		Npc_RemoveInvItems(hero,ItAt_Claw,2);
 		CreateInvItems(hero,itrw_crosmaker1,1);
-		PrintScreen("Vyrobil jsi: Ochrana!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Vyrobil jsi: Ochranu!",-1,-1,FONT_ScreenSmall,2);
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -355,7 +355,7 @@ func void pc_crossbow2_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -395,7 +395,7 @@ func void pc_crossbow3_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,FONT_ScreenSmall,2);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,FONT_ScreenSmall,2);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;

@@ -32,7 +32,7 @@ func void B_GiveTradeInv_Bosper(var C_Npc slf)
 	if((Kapitel >= 2) && (Bosper_ItemsGiven_Chapter_2 == FALSE))
 	{
 		CreateInvItems(slf,ItMi_Gold,100);
-		CreateInvItems(slf,ItRw_Arrow,200);
+		CreateInvItems(slf,ItRw_Arrow,300);
 		CreateInvItems(slf,ItBe_Addon_DEX_5,1);
 		CreateInvItems(slf,ItRw_Bow_M_01,1);
 		CreateInvItems(slf,ItRw_Bow_M_02,1);
@@ -48,7 +48,7 @@ func void B_GiveTradeInv_Bosper(var C_Npc slf)
 	{
 		CreateInvItems(slf,ItMi_Gold,100);
 		CreateInvItems(slf,itrw_bow_cobra,1);
-		CreateInvItems(slf,ItRw_Arrow,200);
+		CreateInvItems(slf,ItRw_Arrow,300);
 		CreateInvItems(slf,ItBe_Addon_DEX_10,1);
 		CreateInvItems(slf,itwr_bow6,1);
 		CreateInvItems(slf,itwr_crossbow3,1);
@@ -62,7 +62,7 @@ func void B_GiveTradeInv_Bosper(var C_Npc slf)
 	if((Kapitel >= 4) && (Bosper_ItemsGiven_Chapter_4 == FALSE))
 	{
 		CreateInvItems(slf,ItMi_Gold,150);
-		CreateInvItems(slf,ItRw_Arrow,100);
+		CreateInvItems(slf,ItRw_Arrow,300);
 		CreateInvItems(slf,ItRw_Bow_H_01,1);
 		CreateInvItems(slf,ItRw_Bow_H_02,1);
 		CreateInvItems(slf,ItRw_Bow_H_03,1);

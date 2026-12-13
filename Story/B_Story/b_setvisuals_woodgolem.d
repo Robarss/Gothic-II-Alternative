@@ -1,5 +1,5 @@
 
-prototype Mst_Default_WoodGolem(C_Npc)
+prototype MST_DEFAULT_WOODGOLEM(C_Npc)
 {
 	name[0] = "Lesní golem";
 	guild = GIL_ICEGOLEM;
@@ -18,16 +18,16 @@ prototype Mst_Default_WoodGolem(C_Npc)
 	protection[PROT_FLY] = 150;
 	protection[PROT_MAGIC] = 50;
 	damagetype = DAM_FLY;
-	fight_tactic = FAI_STONEGOLEM;  
-	senses = SENSE_HEAR | SENSE_SEE | SENSE_SMELL;   
+	fight_tactic = FAI_STONEGOLEM;
+	senses = SENSE_HEAR | SENSE_SEE | SENSE_SMELL;
 	senses_range = PERC_DIST_MONSTER_ACTIVE_MAX;
 	aivar[AIV_MM_FollowTime] = FOLLOWTIME_MEDIUM;
-	aivar[AIV_MM_FollowInWater] = true;
+	aivar[AIV_MM_FollowInWater] = TRUE;
 	start_aistate = ZS_MM_AllScheduler;
 	aivar[AIV_MM_RestStart] = OnlyRoutine;
 };
 
-func void B_SetVisuals_WoodGolem()
+func void b_setvisuals_woodgolem()
 {
 	Mdl_SetVisual(self,"Golem.mds");
 	Mdl_ApplyOverlayMds(self,"WoodGolem.mds");
@@ -35,7 +35,7 @@ func void B_SetVisuals_WoodGolem()
 };
 
 
-instance WoodGolem(Mst_Default_WoodGolem)
+instance WOODGOLEM(MST_DEFAULT_WOODGOLEM)
 {
 	b_setvisuals_woodgolem();
 	Npc_SetToFistMode(self);

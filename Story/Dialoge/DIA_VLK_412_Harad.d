@@ -676,7 +676,7 @@ func void DIA_Harad_SellBlades_Info()
 		concatText = ConcatStrings(IntToString(gesamt),PRINT_ItemsGegeben);
 		AI_PrintScreen(concatText,-1,YPOS_ItemGiven,FONT_ScreenSmall,2);
 		AI_Output(self,other,"DIA_Harad_SellBlades_12_03");	//Tak, a tady máš výplatu.
-				Npc_RemoveInvItems(other,ItMw_1H_Common_01,anzahl_common);
+		Npc_RemoveInvItems(other,ItMw_1H_Common_01,anzahl_common);
 		Npc_RemoveInvItems(other,ItMw_Schwert1,anzahl_schwert1);
 		Npc_RemoveInvItems(other,ItMw_Schwert4,anzahl_schwert4);
 		Npc_RemoveInvItems(other,ItMw_Rubinklinge,anzahl_rubinklinge);

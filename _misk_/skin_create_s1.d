@@ -51,7 +51,7 @@ instance PC_TRLBLARM(C_Info)
 	condition = pc_trlblarm_condition;
 	information = pc_trlblarm_info;
 	permanent = 1;
-	description = "Zbroj z kůže černého trola (2x kůže černého trola, 3x Trolí tesák)";
+	description = "Zbroj z kůže černého trolla (2x Kůže černého trolla, 3x Trollí tesák)";
 };
 
 
@@ -70,11 +70,11 @@ func void pc_trlblarm_info()
 		Npc_RemoveInvItems(hero,ItAt_TrollBlackFur,2);
 		Npc_RemoveInvItems(hero,ItAt_TrollTooth,3);
 		CreateInvItems(hero,itar_huntroll,1);
-		PrintScreen("Vyrobil jsi: Zbroj z kůže černého trola!",-1,-1,"font_old_20_white.tga",1);
+		PrintScreen("Vyrobil jsi: Zbroj z kůže černého trolla!",-1,-1,"font_old_20_white.tga",1);
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,"font_old_20_white.tga",1);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,"font_old_20_white.tga",1);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -90,7 +90,7 @@ instance PC_WOLFARM(C_Info)
 	condition = pc_wolfarm_condition;
 	information = pc_wolfarm_info;
 	permanent = 1;
-	description = "Zbroj z kůže skřetího psa  (10x kůže skřetího psa, 10x drápy)";
+	description = "Zbroj z kůže skřetího psa (10x Kůže skřetího psa, 10x drápy)";
 };
 
 
@@ -109,11 +109,11 @@ func void pc_wolfarm_info()
 		Npc_RemoveInvItems(hero,ItAt_WargFur,10);
 		Npc_RemoveInvItems(hero,ItAt_Claw,10);
 		CreateInvItems(hero,itar_hunarm,1);
-		PrintScreen("Vyrobil jsi: Zbroj z kuže skřetího psa!",-1,-1,"font_old_20_white.tga",1);
+		PrintScreen("Vyrobil jsi: Zbroj z kůže skřetího psa!",-1,-1,"font_old_20_white.tga",1);
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,"font_old_20_white.tga",1);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,"font_old_20_white.tga",1);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
@@ -152,7 +152,7 @@ func void pc_skinarm_info()
 	}
 	else
 	{
-		PrintScreen("Nemáš potřebný material!",-1,-1,"font_old_20_white.tga",1);
+		PrintScreen("Nemáš potřebný materiál!",-1,-1,"font_old_20_white.tga",1);
 		AI_StopProcessInfos(self);
 		PLAYER_MOBSI_PRODUCTION = MOBSI_NONE;
 		self.aivar[AIV_INVINCIBLE] = FALSE;
